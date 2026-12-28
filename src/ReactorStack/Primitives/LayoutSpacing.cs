@@ -1,9 +1,9 @@
-namespace ReactorStack.Layout.ScrollView;
+namespace ReactorStack.Primitives;
 
 /// <summary>
 /// A step on the theme spacing scale. None adds no padding.
 /// </summary>
-public enum ScrollSpacing
+public enum LayoutSpacing
 {
     /// <summary>
     /// No padding class.

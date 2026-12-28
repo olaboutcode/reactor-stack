@@ -88,30 +88,6 @@ public sealed class GridTests
     }
 
     [Fact]
-    public void Flowing_cell_has_no_placement() => Assert.Null(GridClasses.CellStyle(null, null, 1, 1));
-
-    [Fact]
-    public void Spans_and_indexes_map_to_css_grid_lines()
-    {
-        Assert.Equal("grid-column: span 2;", GridClasses.CellStyle(null, null, 2, 1));
-        Assert.Equal("grid-row: span 3;", GridClasses.CellStyle(null, null, 1, 3));
-        Assert.Equal("grid-column: 1 / span 2;", GridClasses.CellStyle(0, null, 2, 1));
-        Assert.Equal("grid-row: 2;", GridClasses.CellStyle(null, 1, 1, 1));
-        Assert.Equal(
-            "grid-column: 3 / span 2; grid-row: 1 / span 2;",
-            GridClasses.CellStyle(2, 0, 2, 2));
-    }
-
-    [Theory]
-    [InlineData(-1, 1)]
-    [InlineData(0, 0)]
-    public void Invalid_cell_placement_throws(int column, int columnSpan)
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
-            GridClasses.CellStyle(column, null, columnSpan, 1));
-    }
-
-    [Fact]
     public void Column_definitions_replace_equal_columns()
     {
         var classes = GridClasses.Build(
@@ -138,7 +114,7 @@ public sealed class GridTests
             LayoutOptions.Fill,
             " h-40 ",
             "Auto, *, 4rem",
-            GridSpacing.Sm);
+            LayoutSpacing.Sm);
 
         Assert.Equal(
             "grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_4rem] justify-self-stretch self-stretch gap-y-[var(--spacing-md)] p-[var(--spacing-sm)] h-40",
@@ -169,6 +145,17 @@ public sealed class GridTests
     }
 
     [Fact]
+    public void Space_separated_definitions_match_commas()
+    {
+        var commas = GridClasses.Build("*,2*,Auto", GridSpacing.None, GridSpacing.None, LayoutOptions.Fill, LayoutOptions.Fill, null);
+        var spaces = GridClasses.Build("*  2* Auto", GridSpacing.None, GridSpacing.None, LayoutOptions.Fill, LayoutOptions.Fill, null);
+        var mixed = GridClasses.Build("*,, 2*,,Auto", GridSpacing.None, GridSpacing.None, LayoutOptions.Fill, LayoutOptions.Fill, null);
+
+        Assert.Equal(commas, spaces);
+        Assert.Equal(commas, mixed);
+    }
+
+    [Fact]
     public void Blank_columns_stay_one_star_column()
     {
         var classes = GridClasses.Build(
@@ -186,7 +173,7 @@ public sealed class GridTests
 
     [Theory]
     [InlineData("foo")]
-    [InlineData("*,,auto")]
+    [InlineData(",")]
     [InlineData("-1")]
     [InlineData("-2*")]
     [InlineData("1.2.3px")]
@@ -198,10 +185,10 @@ public sealed class GridTests
     }
 
     [Theory]
-    [InlineData(GridSpacing.Xs, "p-[var(--spacing-xs)]")]
-    [InlineData(GridSpacing.Md, "p-[var(--spacing-md)]")]
-    [InlineData(GridSpacing.Xl, "p-[var(--spacing-xl)]")]
-    public void Padding_reads_the_matching_theme_step(GridSpacing padding, string expected)
+    [InlineData(LayoutSpacing.Xs, "p-[var(--spacing-xs)]")]
+    [InlineData(LayoutSpacing.Md, "p-[var(--spacing-md)]")]
+    [InlineData(LayoutSpacing.Xl, "p-[var(--spacing-xl)]")]
+    public void Padding_reads_the_matching_theme_step(LayoutSpacing padding, string expected)
     {
         var classes = GridClasses.Build(
             null,
@@ -228,6 +215,6 @@ public sealed class GridTests
                 LayoutOptions.Fill,
                 null,
                 null,
-                (GridSpacing)99));
+                (LayoutSpacing)99));
     }
 }

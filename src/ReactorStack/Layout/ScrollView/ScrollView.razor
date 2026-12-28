@@ -1,7 +1,8 @@
+@inherits ReactorStack.Primitives.Layout
 @using Microsoft.JSInterop
 @implements IAsyncDisposable
 
-<div @attributes="AdditionalAttributes" class="@ScrollClasses.Frame(Horizontal, Vertical, Padding, Class)">
+<div @attributes="AdditionalAttributes" inert="@(!IsEnabled)" class="@ScrollClasses.Frame(Horizontal, Vertical, Padding, Class)" style="@FrameStyle">
     <div @ref="_port" class="@ScrollClasses.Port(Orientation, HorizontalScrollBarVisibility, VerticalScrollBarVisibility)">
         @ChildContent
     </div>
@@ -31,92 +32,16 @@
     public ScrollBarVisibility VerticalScrollBarVisibility { get; set; } = ScrollBarVisibility.Default;
 
     /// <summary>
-    /// Place on both axes at the center. An axis flag on one side replaces this for that side.
-    /// </summary>
-    [Parameter]
-    public bool Center { get; set; }
-
-    /// <summary>
-    /// Place at the horizontal start.
-    /// </summary>
-    [Parameter]
-    public bool HStart { get; set; }
-
-    /// <summary>
-    /// Place at the horizontal center.
-    /// </summary>
-    [Parameter]
-    public bool HCenter { get; set; }
-
-    /// <summary>
-    /// Place at the horizontal end.
-    /// </summary>
-    [Parameter]
-    public bool HEnd { get; set; }
-
-    /// <summary>
-    /// Stretch across the horizontal axis. This is also the default when no horizontal flag is set.
-    /// </summary>
-    [Parameter]
-    public bool HFill { get; set; }
-
-    /// <summary>
-    /// Place at the vertical start.
-    /// </summary>
-    [Parameter]
-    public bool VStart { get; set; }
-
-    /// <summary>
-    /// Place at the vertical center.
-    /// </summary>
-    [Parameter]
-    public bool VCenter { get; set; }
-
-    /// <summary>
-    /// Place at the vertical end.
-    /// </summary>
-    [Parameter]
-    public bool VEnd { get; set; }
-
-    /// <summary>
-    /// Stretch across the vertical axis. This is also the default when no vertical flag is set.
-    /// </summary>
-    [Parameter]
-    public bool VFill { get; set; }
-
-    /// <summary>
-    /// Padding inside the scroll view, on every side. The default is <see cref="ScrollSpacing.None"/>.
-    /// </summary>
-    [Parameter]
-    public ScrollSpacing Padding { get; set; } = ScrollSpacing.None;
-
-    /// <summary>
-    /// Extra Tailwind classes appended after the frame classes.
-    /// </summary>
-    [Parameter]
-    public string? Class { get; set; }
-
-    /// <summary>
     /// Raised when the scroll position changes. Includes programmatic scrolls.
     /// </summary>
     [Parameter]
     public EventCallback<ScrolledEventArgs> Scrolled { get; set; }
 
     /// <summary>
-    /// Extra attributes written on the root element.
-    /// </summary>
-    [Parameter(CaptureUnmatchedValues = true)]
-    public Dictionary<string, object>? AdditionalAttributes { get; set; }
-
-    /// <summary>
     /// The single child. A Maui ScrollView hosts one view.
     /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
-
-    private LayoutOptions Horizontal => LayoutAlign.Horizontal(Center, HStart, HCenter, HEnd, HFill);
-
-    private LayoutOptions Vertical => LayoutAlign.Vertical(Center, VStart, VCenter, VEnd, VFill);
 
     /// <summary>
     /// Horizontal scroll position, in pixels. A browser may report a negative value while overscrolling.

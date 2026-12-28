@@ -18,7 +18,7 @@ internal static class GridClasses
         LayoutOptions vertical,
         string? extra,
         string? rows = null,
-        GridSpacing padding = GridSpacing.None)
+        LayoutSpacing padding = LayoutSpacing.None)
     {
         string?[] parts =
         [
@@ -35,16 +35,6 @@ internal static class GridClasses
         return string.Join(' ', parts.OfType<string>());
     }
 
-    /// <summary>
-    /// CSS placement for one cell. Indexes are zero-based, matching Maui Grid. A null index flows with the other children.
-    /// </summary>
-    public static string? CellStyle(int? column, int? row, int columnSpan, int rowSpan)
-    {
-        var columnStyle = Axis("grid-column", column, columnSpan, nameof(column), nameof(columnSpan));
-        var rowStyle = Axis("grid-row", row, rowSpan, nameof(row), nameof(rowSpan));
-        return columnStyle is null ? rowStyle : rowStyle is null ? columnStyle : $"{columnStyle} {rowStyle}";
-    }
-
     private static string Columns(string? definitions) =>
         string.IsNullOrWhiteSpace(definitions)
             ? "grid-cols-[repeat(1,minmax(0,1fr))]"
@@ -55,14 +45,16 @@ internal static class GridClasses
 
     private static string Template(string definitions)
     {
-        var tokens = definitions.Split(',');
+        var tokens = definitions.Split([' ', ','], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        if (tokens.Length == 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(definitions), definitions, "A grid definition cannot be empty.");
+        }
+
         var tracks = new string[tokens.Length];
         for (var index = 0; index < tokens.Length; index++)
         {
-            var token = tokens[index].Trim();
-            tracks[index] = token.Length == 0
-                ? throw new ArgumentOutOfRangeException(nameof(definitions), definitions, "A grid definition cannot be empty.")
-                : Track(token);
+            tracks[index] = Track(tokens[index]);
         }
 
         return string.Join('_', tracks);
@@ -145,27 +137,6 @@ internal static class GridClasses
             or "svh" or "dvh" or "lvh" or "svw" or "dvw" or "lvw" or "cqw" or "cqh";
     }
 
-    private static string? Axis(string property, int? index, int span, string indexName, string spanName)
-    {
-        if (index is < 0)
-        {
-            throw new ArgumentOutOfRangeException(indexName, index, "Index cannot be negative.");
-        }
-
-        if (span < 1)
-        {
-            throw new ArgumentOutOfRangeException(spanName, span, "Span must be at least 1.");
-        }
-
-        if (index is null)
-        {
-            return span == 1 ? null : $"{property}: span {span};";
-        }
-
-        var start = index.Value + 1;
-        return span == 1 ? $"{property}: {start};" : $"{property}: {start} / span {span};";
-    }
-
     private static string Align(string kind, LayoutOptions options) => options.Alignment switch
     {
         LayoutAlignment.Start => $"{kind}-start",
@@ -186,14 +157,14 @@ internal static class GridClasses
         _ => throw new ArgumentOutOfRangeException(nameof(spacing), spacing, "Spacing is not a theme step."),
     };
 
-    private static string? Pad(GridSpacing spacing) => spacing switch
+    private static string? Pad(LayoutSpacing spacing) => spacing switch
     {
-        GridSpacing.None => null,
-        GridSpacing.Xs => "p-[var(--spacing-xs)]",
-        GridSpacing.Sm => "p-[var(--spacing-sm)]",
-        GridSpacing.Md => "p-[var(--spacing-md)]",
-        GridSpacing.Lg => "p-[var(--spacing-lg)]",
-        GridSpacing.Xl => "p-[var(--spacing-xl)]",
+        LayoutSpacing.None => null,
+        LayoutSpacing.Xs => "p-[var(--spacing-xs)]",
+        LayoutSpacing.Sm => "p-[var(--spacing-sm)]",
+        LayoutSpacing.Md => "p-[var(--spacing-md)]",
+        LayoutSpacing.Lg => "p-[var(--spacing-lg)]",
+        LayoutSpacing.Xl => "p-[var(--spacing-xl)]",
         _ => throw new ArgumentOutOfRangeException(nameof(spacing), spacing, "Padding is not a theme step."),
     };
 }

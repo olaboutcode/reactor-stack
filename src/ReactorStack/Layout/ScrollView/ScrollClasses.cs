@@ -7,7 +7,7 @@ namespace ReactorStack.Layout.ScrollView;
 /// </summary>
 internal static class ScrollClasses
 {
-    public static string Frame(LayoutOptions horizontal, LayoutOptions vertical, ScrollSpacing padding, string? extra)
+    public static string Frame(LayoutOptions horizontal, LayoutOptions vertical, LayoutSpacing padding, string? extra)
     {
         string?[] parts =
         [
@@ -106,14 +106,14 @@ internal static class ScrollClasses
         _ => throw new ArgumentOutOfRangeException(nameof(position), position, "Position is not a scroll position."),
     };
 
-    private static string? Pad(ScrollSpacing spacing) => spacing switch
+    private static string? Pad(LayoutSpacing spacing) => spacing switch
     {
-        ScrollSpacing.None => null,
-        ScrollSpacing.Xs => "p-[var(--spacing-xs)]",
-        ScrollSpacing.Sm => "p-[var(--spacing-sm)]",
-        ScrollSpacing.Md => "p-[var(--spacing-md)]",
-        ScrollSpacing.Lg => "p-[var(--spacing-lg)]",
-        ScrollSpacing.Xl => "p-[var(--spacing-xl)]",
+        LayoutSpacing.None => null,
+        LayoutSpacing.Xs => "p-[var(--spacing-xs)]",
+        LayoutSpacing.Sm => "p-[var(--spacing-sm)]",
+        LayoutSpacing.Md => "p-[var(--spacing-md)]",
+        LayoutSpacing.Lg => "p-[var(--spacing-lg)]",
+        LayoutSpacing.Xl => "p-[var(--spacing-xl)]",
         _ => throw new ArgumentOutOfRangeException(nameof(spacing), spacing, "Padding is not a theme step."),
     };
 

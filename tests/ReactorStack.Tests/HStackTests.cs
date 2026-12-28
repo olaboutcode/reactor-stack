@@ -12,7 +12,7 @@ public sealed class HStackTests
             StackSpacing.None,
             LayoutOptions.Fill,
             LayoutOptions.Fill,
-            StackSpacing.None,
+            LayoutSpacing.None,
             null);
 
         Assert.Equal("grid grid-flow-col grid-rows-1 justify-self-stretch self-stretch", classes);
@@ -25,7 +25,7 @@ public sealed class HStackTests
             StackSpacing.Md,
             LayoutOptions.End,
             LayoutOptions.Center,
-            StackSpacing.Sm,
+            LayoutSpacing.Sm,
             " w-full ");
 
         Assert.Equal(
@@ -40,7 +40,7 @@ public sealed class HStackTests
     [InlineData(StackSpacing.Xl, "gap-[var(--spacing-xl)]")]
     public void Spacing_reads_the_matching_theme_step(StackSpacing spacing, string expected)
     {
-        var classes = StackClasses.Row(spacing, LayoutOptions.Fill, LayoutOptions.Fill, StackSpacing.None, null);
+        var classes = StackClasses.Row(spacing, LayoutOptions.Fill, LayoutOptions.Fill, LayoutSpacing.None, null);
 
         Assert.Contains(expected, classes);
     }
@@ -52,7 +52,7 @@ public sealed class HStackTests
     [InlineData(LayoutAlignment.Fill, "justify-self-stretch")]
     public void Horizontal_alignment_places_the_stack_in_its_parent(LayoutAlignment alignment, string expected)
     {
-        var classes = StackClasses.Row(StackSpacing.None, new LayoutOptions(alignment, false), LayoutOptions.Fill, StackSpacing.None, null);
+        var classes = StackClasses.Row(StackSpacing.None, new LayoutOptions(alignment, false), LayoutOptions.Fill, LayoutSpacing.None, null);
 
         Assert.Contains(expected, classes);
         Assert.DoesNotContain("w-full", classes);
@@ -65,7 +65,7 @@ public sealed class HStackTests
     [InlineData(LayoutAlignment.Fill, " self-stretch")]
     public void Vertical_alignment_places_the_stack_in_its_parent(LayoutAlignment alignment, string expected)
     {
-        var classes = StackClasses.Row(StackSpacing.None, LayoutOptions.Fill, new LayoutOptions(alignment, false), StackSpacing.None, null);
+        var classes = StackClasses.Row(StackSpacing.None, LayoutOptions.Fill, new LayoutOptions(alignment, false), LayoutSpacing.None, null);
 
         Assert.Contains(expected, classes);
         Assert.DoesNotContain("items-", classes);
@@ -75,14 +75,14 @@ public sealed class HStackTests
     public void Unknown_spacing_throws()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            StackClasses.Row((StackSpacing)99, LayoutOptions.Fill, LayoutOptions.Fill, StackSpacing.None, null));
+            StackClasses.Row((StackSpacing)99, LayoutOptions.Fill, LayoutOptions.Fill, LayoutSpacing.None, null));
     }
 
     [Fact]
     public void Expands_does_not_change_the_stack_classes()
     {
         var expands = new LayoutOptions(LayoutAlignment.End, true);
-        var classes = StackClasses.Row(StackSpacing.None, LayoutOptions.Fill, expands, StackSpacing.None, null);
+        var classes = StackClasses.Row(StackSpacing.None, LayoutOptions.Fill, expands, LayoutSpacing.None, null);
 
         Assert.Contains("justify-self-stretch", classes);
         Assert.Contains(" self-end", classes);

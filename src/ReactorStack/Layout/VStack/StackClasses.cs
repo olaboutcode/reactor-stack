@@ -11,7 +11,7 @@ internal static class StackClasses
         StackSpacing spacing,
         LayoutOptions horizontal,
         LayoutOptions vertical,
-        StackSpacing padding,
+        LayoutSpacing padding,
         string? extra)
     {
         string?[] parts =
@@ -39,14 +39,14 @@ internal static class StackClasses
         _ => throw new ArgumentOutOfRangeException(nameof(spacing), spacing, "Spacing is not a theme step."),
     };
 
-    private static string? Pad(StackSpacing spacing) => spacing switch
+    private static string? Pad(LayoutSpacing spacing) => spacing switch
     {
-        StackSpacing.None => null,
-        StackSpacing.Xs => "p-[var(--spacing-xs)]",
-        StackSpacing.Sm => "p-[var(--spacing-sm)]",
-        StackSpacing.Md => "p-[var(--spacing-md)]",
-        StackSpacing.Lg => "p-[var(--spacing-lg)]",
-        StackSpacing.Xl => "p-[var(--spacing-xl)]",
+        LayoutSpacing.None => null,
+        LayoutSpacing.Xs => "p-[var(--spacing-xs)]",
+        LayoutSpacing.Sm => "p-[var(--spacing-sm)]",
+        LayoutSpacing.Md => "p-[var(--spacing-md)]",
+        LayoutSpacing.Lg => "p-[var(--spacing-lg)]",
+        LayoutSpacing.Xl => "p-[var(--spacing-xl)]",
         _ => throw new ArgumentOutOfRangeException(nameof(spacing), spacing, "Padding is not a theme step."),
     };
 
