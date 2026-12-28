@@ -1,4 +1,4 @@
-<div @attributes="AdditionalAttributes" class="@BoxClasses.Build(HorizontalAlignment, VerticalAlignment, Color, CornerRadius, Width, Height, Class)" style="@BoxClasses.Style(HorizontalAlignment, VerticalAlignment, Width, Height)">
+<div @attributes="AdditionalAttributes" class="@BoxClasses.Build(HorizontalAlignment, VerticalAlignment, Color, CornerRadius, Width, Height, Class, Fill, Radius)" style="@BoxClasses.Style(HorizontalAlignment, VerticalAlignment, Width, Height, Fill)">
     @ChildContent
 </div>
 
@@ -10,19 +10,33 @@
     public BoxColor Color { get; set; } = BoxColor.Primary;
 
     /// <summary>
-    /// Corner radius. The default is <see cref="BoxRadius.None"/>, a square.
+    /// Corner radius on the theme scale. The default is <see cref="BoxRadius.None"/>, a square.
+    /// <see cref="Radius"/> replaces this.
     /// </summary>
     [Parameter]
     public BoxRadius CornerRadius { get; set; } = BoxRadius.None;
 
     /// <summary>
-    /// Width request, as a CSS length. Fill without a width takes the parent's width.
+    /// Maui corner radius: one CSS length, or four lengths for the top-left, top-right, bottom-left, and bottom-right.
+    /// A number is pixels. When set, this replaces <see cref="CornerRadius"/>.
+    /// </summary>
+    [Parameter]
+    public string? Radius { get; set; }
+
+    /// <summary>
+    /// Brush painted in the box. A CSS color or a CSS gradient. When set, this replaces <see cref="Color"/>.
+    /// </summary>
+    [Parameter]
+    public string? Fill { get; set; }
+
+    /// <summary>
+    /// Width request, as a CSS length. <see cref="BoxAlignment.Fill"/> without a width takes the parent's width.
     /// </summary>
     [Parameter]
     public string? Width { get; set; }
 
     /// <summary>
-    /// Height request, as a CSS length. Fill without a height takes the parent's height.
+    /// Height request, as a CSS length. <see cref="BoxAlignment.Fill"/> without a height takes the parent's height.
     /// </summary>
     [Parameter]
     public string? Height { get; set; }

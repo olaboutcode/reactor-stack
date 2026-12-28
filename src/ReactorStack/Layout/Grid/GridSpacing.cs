@@ -1,7 +1,7 @@
 namespace ReactorStack.Layout.Grid;
 
 /// <summary>
-/// A step on the theme spacing scale. None adds no row or column gap.
+/// A step on the theme spacing scale. None adds no gap or padding.
 /// </summary>
 public enum GridSpacing
 {

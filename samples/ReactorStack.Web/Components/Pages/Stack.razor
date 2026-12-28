@@ -11,7 +11,7 @@
         <VStack Spacing="VStackSpacing.Sm">
             <h1 class="text-3xl font-semibold tracking-tight">Stack</h1>
             <p class="text-[hsl(var(--muted-foreground))]">
-                Spacing, padding, and Maui alignment. A view's HorizontalAlignment and VerticalAlignment are Start, Center, End, or Fill.
+                Spacing, padding, and Maui alignment. A view's HorizontalAlignment and VerticalAlignment are Start, Center, End, or Fill. BoxView shows its color, corner radius, and fill.
                 A VStack honors horizontal options and stacks from the top. An HStack honors vertical options and stacks from the start.
             </p>
         </VStack>
@@ -279,6 +279,70 @@
                         <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">A</BoxView>
                     </HStack>
                 </VStack>
+            </div>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">BoxView color</h2>
+            <div class="flex flex-wrap gap-[var(--spacing-lg)]">
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Primary</span>
+                    <BoxView Color="BoxColor.Primary" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" />
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Muted</span>
+                    <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" />
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Foreground</span>
+                    <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" />
+                </VStack>
+            </div>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">BoxView corner radius</h2>
+            <div class="flex flex-wrap gap-[var(--spacing-lg)]">
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
+                    <BoxView CornerRadius="BoxRadius.None" Width="4rem" Height="2.5rem" />
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Sm</span>
+                    <BoxView CornerRadius="BoxRadius.Sm" Width="4rem" Height="2.5rem" />
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Md</span>
+                    <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" />
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Lg</span>
+                    <BoxView CornerRadius="BoxRadius.Lg" Width="4rem" Height="2.5rem" />
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Full</span>
+                    <BoxView CornerRadius="BoxRadius.Full" Width="4rem" Height="2.5rem" />
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">16</span>
+                    <BoxView Radius="16" Width="4rem" Height="2.5rem" />
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">60, 20, 20, 60</span>
+                    <BoxView Radius="60,20,20,60" Width="8rem" Height="4rem" />
+                </VStack>
+            </div>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">BoxView fill</h2>
+            <p class="text-sm text-[hsl(var(--muted-foreground))]">
+                Fill is a CSS color or gradient. It replaces Color. Radius replaces CornerRadius, in top-left, top-right, bottom-left, bottom-right order.
+            </p>
+            <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
+                <BoxView Color="BoxColor.Primary" Fill="#64748b" Radius="10" Width="6rem" Height="3rem" Class="text-white">Fill</BoxView>
+                <BoxView Fill="linear-gradient(90deg, #6d28d9, #f97316, #dc2626)" Radius="60,20,20,60" Width="12rem" Height="4rem" Class="text-white">Linear</BoxView>
+                <BoxView Fill="radial-gradient(circle, #facc15, #16a34a)" Width="6rem" Height="6rem" Class="text-white">Radial</BoxView>
             </div>
         </VStack>
 

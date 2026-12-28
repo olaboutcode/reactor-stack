@@ -8,7 +8,7 @@
         <VStack Spacing="VStackSpacing.Sm">
             <h1 class="text-3xl font-semibold tracking-tight">Grid</h1>
             <p class="text-[hsl(var(--muted-foreground))]">
-                Column counts, row and column gaps, spans, placed cells, and both axes of alignment. A Grid honors HorizontalAlignment and VerticalAlignment on each child.
+                Column counts, column and row definitions, gaps, padding, spans, placed cells, and both axes of alignment. A Grid honors HorizontalAlignment and VerticalAlignment on each child.
             </p>
         </VStack>
 
@@ -79,6 +79,81 @@
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3.5rem">Five</BoxView>
                 <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">Six</BoxView>
             </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Column definitions</h2>
+            <p class="text-sm text-[hsl(var(--muted-foreground))]">
+                2*, *, and 6rem. Star tracks share the leftover width. A length stays fixed.
+            </p>
+            <Grid ColumnDefinitions="2*,*,6rem" ColumnSpacing="GridSpacing.Sm">
+                <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">2*</BoxView>
+                <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3.5rem">*</BoxView>
+                <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="3.5rem">6rem</BoxView>
+            </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Auto column</h2>
+            <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="GridSpacing.Sm">
+                <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">*</BoxView>
+                <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="5rem" Height="3.5rem">Auto</BoxView>
+                <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="3.5rem">*</BoxView>
+            </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Row definitions</h2>
+            <p class="text-sm text-[hsl(var(--muted-foreground))]">
+                Auto, *, and 4rem. The star row takes the leftover height.
+            </p>
+            <Grid Columns="1" RowDefinitions="Auto,*,4rem" RowSpacing="GridSpacing.Sm" Class="h-64">
+                <BoxView CornerRadius="BoxRadius.Md" Height="2.5rem">Auto</BoxView>
+                <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md">*</BoxView>
+                <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md">4rem</BoxView>
+            </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Padding</h2>
+            <div class="flex flex-wrap gap-[var(--spacing-lg)]">
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
+                    <Grid Padding="GridSpacing.None" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
+                    </Grid>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Xs</span>
+                    <Grid Padding="GridSpacing.Xs" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
+                    </Grid>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Sm</span>
+                    <Grid Padding="GridSpacing.Sm" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
+                    </Grid>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Md</span>
+                    <Grid Padding="GridSpacing.Md" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
+                    </Grid>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Lg</span>
+                    <Grid Padding="GridSpacing.Lg" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
+                    </Grid>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Xl</span>
+                    <Grid Padding="GridSpacing.Xl" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
+                    </Grid>
+                </VStack>
+            </div>
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">

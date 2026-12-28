@@ -1,13 +1,28 @@
-<div @attributes="AdditionalAttributes" class="@GridClasses.Build(Columns, RowSpacing, ColumnSpacing, HorizontalAlignment, VerticalAlignment, Class)">
+<div @attributes="AdditionalAttributes" class="@GridClasses.Build(Columns, RowSpacing, ColumnSpacing, HorizontalAlignment, VerticalAlignment, Class, ColumnDefinitions, RowDefinitions, Padding)">
     @ChildContent
 </div>
 
 @code {
     /// <summary>
-    /// Number of columns. Children flow across a row, then onto the next. The default is 1.
+    /// Number of equal star columns. Children flow across a row, then onto the next. The default is 1.
+    /// <see cref="ColumnDefinitions"/> replaces this.
     /// </summary>
     [Parameter]
     public int Columns { get; set; } = 1;
+
+    /// <summary>
+    /// Column widths in Maui shorthand, comma-separated: <c>*</c>, <c>2*</c>, <c>Auto</c>, a number of pixels, or a CSS length.
+    /// When set, this replaces <see cref="Columns"/>.
+    /// </summary>
+    [Parameter]
+    public string? ColumnDefinitions { get; set; }
+
+    /// <summary>
+    /// Row heights in the same shorthand as <see cref="ColumnDefinitions"/>.
+    /// Leave unset and rows stay implicit, so children keep flowing.
+    /// </summary>
+    [Parameter]
+    public string? RowDefinitions { get; set; }
 
     /// <summary>
     /// Gap between rows. The default is <see cref="GridSpacing.None"/>.
@@ -32,6 +47,12 @@
     /// </summary>
     [Parameter]
     public GridAlignment VerticalAlignment { get; set; } = GridAlignment.Fill;
+
+    /// <summary>
+    /// Padding inside the grid, on every side. The default is <see cref="GridSpacing.None"/>.
+    /// </summary>
+    [Parameter]
+    public GridSpacing Padding { get; set; } = GridSpacing.None;
 
     /// <summary>
     /// Extra Tailwind classes appended after the grid classes.

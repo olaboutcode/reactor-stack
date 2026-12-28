@@ -127,4 +127,145 @@ public sealed class GridTests
         Assert.Throws<ArgumentOutOfRangeException>(() =>
             GridClasses.CellStyle(column, null, columnSpan, 1));
     }
+
+    [Fact]
+    public void Column_definitions_replace_equal_columns()
+    {
+        var classes = GridClasses.Build(
+            1,
+            GridSpacing.None,
+            GridSpacing.None,
+            GridAlignment.Fill,
+            GridAlignment.Fill,
+            null,
+            "*, 2*, Auto, 300, 6rem");
+
+        Assert.Equal(
+            "grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto_300px_6rem] justify-self-stretch self-stretch",
+            classes);
+    }
+
+    [Fact]
+    public void Row_definitions_and_padding_read_through_to_the_class()
+    {
+        var classes = GridClasses.Build(
+            2,
+            GridSpacing.Md,
+            GridSpacing.None,
+            GridAlignment.Fill,
+            GridAlignment.Fill,
+            " h-40 ",
+            null,
+            "Auto, *, 4rem",
+            GridSpacing.Sm);
+
+        Assert.Equal(
+            "grid grid-cols-[repeat(2,minmax(0,1fr))] grid-rows-[auto_minmax(0,1fr)_4rem] justify-self-stretch self-stretch gap-y-[var(--spacing-md)] p-[var(--spacing-sm)] h-40",
+            classes);
+    }
+
+    [Theory]
+    [InlineData("*", "minmax(0,1fr)")]
+    [InlineData("1*", "minmax(0,1fr)")]
+    [InlineData("2.5*", "minmax(0,2.5fr)")]
+    [InlineData("auto", "auto")]
+    [InlineData("AUTO", "auto")]
+    [InlineData("0", "0px")]
+    [InlineData("12.5", "12.5px")]
+    [InlineData("var(--spacing-md)", "var(--spacing-md)")]
+    public void Definition_tokens_map_to_css_tracks(string definition, string expected)
+    {
+        var classes = GridClasses.Build(
+            9,
+            GridSpacing.None,
+            GridSpacing.None,
+            GridAlignment.Fill,
+            GridAlignment.Fill,
+            null,
+            definition);
+
+        Assert.Contains($"grid-cols-[{expected}]", classes);
+        Assert.DoesNotContain("repeat(", classes);
+    }
+
+    [Fact]
+    public void Blank_definitions_keep_the_column_count()
+    {
+        var classes = GridClasses.Build(
+            3,
+            GridSpacing.None,
+            GridSpacing.None,
+            GridAlignment.Fill,
+            GridAlignment.Fill,
+            null,
+            "  ",
+            "  ");
+
+        Assert.Contains("grid-cols-[repeat(3,minmax(0,1fr))]", classes);
+        Assert.DoesNotContain("grid-rows-", classes);
+    }
+
+    [Fact]
+    public void Definitions_do_not_require_a_column_count()
+    {
+        var classes = GridClasses.Build(
+            0,
+            GridSpacing.None,
+            GridSpacing.None,
+            GridAlignment.Fill,
+            GridAlignment.Fill,
+            null,
+            "*");
+
+        Assert.Contains("grid-cols-[minmax(0,1fr)]", classes);
+    }
+
+    [Theory]
+    [InlineData("foo")]
+    [InlineData("*,,auto")]
+    [InlineData("-1")]
+    [InlineData("-2*")]
+    [InlineData("1.2.3px")]
+    [InlineData("10 px")]
+    public void Invalid_definitions_throw(string definitions)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            GridClasses.Build(1, GridSpacing.None, GridSpacing.None, GridAlignment.Fill, GridAlignment.Fill, null, definitions));
+    }
+
+    [Theory]
+    [InlineData(GridSpacing.Xs, "p-[var(--spacing-xs)]")]
+    [InlineData(GridSpacing.Md, "p-[var(--spacing-md)]")]
+    [InlineData(GridSpacing.Xl, "p-[var(--spacing-xl)]")]
+    public void Padding_reads_the_matching_theme_step(GridSpacing padding, string expected)
+    {
+        var classes = GridClasses.Build(
+            1,
+            GridSpacing.None,
+            GridSpacing.None,
+            GridAlignment.Fill,
+            GridAlignment.Fill,
+            null,
+            null,
+            null,
+            padding);
+
+        Assert.Contains(expected, classes);
+    }
+
+    [Fact]
+    public void Unknown_padding_throws()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            GridClasses.Build(
+                1,
+                GridSpacing.None,
+                GridSpacing.None,
+                GridAlignment.Fill,
+                GridAlignment.Fill,
+                null,
+                null,
+                null,
+                (GridSpacing)99));
+    }
 }

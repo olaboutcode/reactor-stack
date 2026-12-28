@@ -80,4 +80,146 @@ public sealed class BoxViewTests
         Assert.Throws<ArgumentOutOfRangeException>(() =>
             BoxClasses.Build(BoxAlignment.Fill, BoxAlignment.Fill, BoxColor.Primary, (BoxRadius)99, null, null, null));
     }
+
+    [Fact]
+    public void Radius_replaces_the_theme_corner()
+    {
+        var classes = BoxClasses.Build(
+            BoxAlignment.Fill,
+            BoxAlignment.Fill,
+            BoxColor.Primary,
+            BoxRadius.Md,
+            null,
+            null,
+            null,
+            null,
+            "16");
+
+        Assert.Contains("rounded-[16px]", classes);
+        Assert.DoesNotContain("rounded-[var(--radius)]", classes);
+    }
+
+    [Fact]
+    public void Four_lengths_follow_maui_corner_order()
+    {
+        var classes = BoxClasses.Build(
+            BoxAlignment.Fill,
+            BoxAlignment.Fill,
+            BoxColor.Primary,
+            BoxRadius.None,
+            null,
+            null,
+            null,
+            null,
+            "60, 20, 20, 60");
+
+        Assert.Contains(
+            "rounded-tl-[60px] rounded-tr-[20px] rounded-bl-[20px] rounded-br-[60px]",
+            classes);
+    }
+
+    [Fact]
+    public void Spaced_lengths_match_commas()
+    {
+        var commas = BoxClasses.Build(
+            BoxAlignment.Fill,
+            BoxAlignment.Fill,
+            BoxColor.Primary,
+            BoxRadius.None,
+            null,
+            null,
+            null,
+            null,
+            "60,20,20,60");
+        var spaces = BoxClasses.Build(
+            BoxAlignment.Fill,
+            BoxAlignment.Fill,
+            BoxColor.Primary,
+            BoxRadius.None,
+            null,
+            null,
+            null,
+            null,
+            "60 20 20 60");
+
+        Assert.Equal(commas, spaces);
+    }
+
+    [Theory]
+    [InlineData("0.5rem", "rounded-[0.5rem]")]
+    [InlineData("var(--radius-lg)", "rounded-[var(--radius-lg)]")]
+    public void Radius_keeps_a_css_length(string radius, string expected)
+    {
+        var classes = BoxClasses.Build(
+            BoxAlignment.Fill,
+            BoxAlignment.Fill,
+            BoxColor.Primary,
+            BoxRadius.None,
+            null,
+            null,
+            null,
+            null,
+            radius);
+
+        Assert.Contains(expected, classes);
+    }
+
+    [Theory]
+    [InlineData("10,20")]
+    [InlineData("-4")]
+    [InlineData("nope")]
+    [InlineData("60,,20,0")]
+    public void Invalid_radius_throws(string radius)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            BoxClasses.Build(
+                BoxAlignment.Fill,
+                BoxAlignment.Fill,
+                BoxColor.Primary,
+                BoxRadius.None,
+                null,
+                null,
+                null,
+                null,
+                radius));
+    }
+
+    [Fact]
+    public void Fill_replaces_the_theme_color()
+    {
+        var classes = BoxClasses.Build(
+            BoxAlignment.Fill,
+            BoxAlignment.Fill,
+            BoxColor.Primary,
+            BoxRadius.None,
+            "4rem",
+            "2.5rem",
+            null,
+            " linear-gradient(90deg, #6d28d9, #dc2626) ");
+
+        Assert.DoesNotContain("bg-[hsl(var(--primary))]", classes);
+        Assert.Equal(
+            "width: 4rem; height: 2.5rem; background: linear-gradient(90deg, #6d28d9, #dc2626);",
+            BoxClasses.Style(
+                BoxAlignment.Fill,
+                BoxAlignment.Fill,
+                "4rem",
+                "2.5rem",
+                " linear-gradient(90deg, #6d28d9, #dc2626) "));
+    }
+
+    [Fact]
+    public void Unsafe_fill_throws()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            BoxClasses.Build(
+                BoxAlignment.Fill,
+                BoxAlignment.Fill,
+                BoxColor.Primary,
+                BoxRadius.None,
+                null,
+                null,
+                null,
+                "red; color: blue"));
+    }
 }

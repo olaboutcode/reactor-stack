@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace ReactorStack.Controls.BoxView;
 
 /// <summary>
@@ -14,8 +16,11 @@ internal static class BoxClasses
         BoxRadius radius,
         string? width,
         string? height,
-        string? extra)
+        string? extra,
+        string? fill = null,
+        string? cornerRadius = null)
     {
+        var paint = Paint(fill);
         string?[] parts =
         [
             Place("justify-self", horizontal, width),
@@ -23,8 +28,8 @@ internal static class BoxClasses
             "flex",
             "items-center",
             "justify-center",
-            Color(color),
-            Radius(radius),
+            paint is null ? Color(color) : null,
+            Corner(radius, cornerRadius),
             "text-sm",
             "font-medium",
             string.IsNullOrWhiteSpace(extra) ? null : extra.Trim(),
@@ -32,11 +37,20 @@ internal static class BoxClasses
         return string.Join(' ', parts.OfType<string>());
     }
 
-    public static string? Style(BoxAlignment horizontal, BoxAlignment vertical, string? width, string? height)
+    public static string? Style(
+        BoxAlignment horizontal,
+        BoxAlignment vertical,
+        string? width,
+        string? height,
+        string? fill = null)
     {
         var widthStyle = SizeStyle("width", Resolve(horizontal, width));
         var heightStyle = SizeStyle("height", Resolve(vertical, height));
-        return widthStyle is null ? heightStyle : heightStyle is null ? widthStyle : $"{widthStyle} {heightStyle}";
+        var paint = Paint(fill);
+        var fillStyle = paint is null ? null : $"background: {paint};";
+        string?[] parts = [widthStyle, heightStyle, fillStyle];
+        var style = string.Join(' ', parts.OfType<string>());
+        return style.Length == 0 ? null : style;
     }
 
     private static string? Resolve(BoxAlignment alignment, string? size) =>
@@ -73,4 +87,108 @@ internal static class BoxClasses
         BoxRadius.Full => "rounded-[var(--radius-full)]",
         _ => throw new ArgumentOutOfRangeException(nameof(radius), radius, "Radius is not a box radius."),
     };
+
+    private static string? Corner(BoxRadius radius, string? lengths) =>
+        string.IsNullOrWhiteSpace(lengths) ? Radius(radius) : Lengths(lengths);
+
+    private static string Lengths(string lengths)
+    {
+        var parts = lengths.Contains(',')
+            ? lengths.Split(',')
+            : lengths.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+        var trimmed = new string[parts.Length];
+        for (var index = 0; index < parts.Length; index++)
+        {
+            trimmed[index] = parts[index].Trim();
+            if (trimmed[index].Length == 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(lengths), lengths, "Radius needs one length or four lengths.");
+            }
+        }
+
+        return trimmed.Length switch
+        {
+            1 => $"rounded-[{Length(trimmed[0])}]",
+            4 => $"rounded-tl-[{Length(trimmed[0])}] rounded-tr-[{Length(trimmed[1])}] rounded-bl-[{Length(trimmed[2])}] rounded-br-[{Length(trimmed[3])}]",
+            _ => throw new ArgumentOutOfRangeException(nameof(lengths), lengths, "Radius needs one length or four lengths."),
+        };
+    }
+
+    private static string Length(string token) =>
+        double.TryParse(token, NumberStyles.Float, CultureInfo.InvariantCulture, out var pixels)
+            ? pixels >= 0 && double.IsFinite(pixels)
+                ? $"{Number(pixels)}px"
+                : throw new ArgumentOutOfRangeException(nameof(token), token, "Radius is not a CSS length.")
+            : IsCssLength(token)
+                ? token
+                : throw new ArgumentOutOfRangeException(nameof(token), token, "Radius is not a CSS length.");
+
+    private static string Number(double value)
+    {
+        var text = value.ToString("0.########", CultureInfo.InvariantCulture);
+        var dot = text.IndexOf('.', StringComparison.Ordinal);
+        return dot < 0 ? text : text.TrimEnd('0').TrimEnd('.');
+    }
+
+    private static bool IsCssLength(string value)
+    {
+        if (value.StartsWith("var(--", StringComparison.Ordinal) && value.EndsWith(')') && value.Length > "var(--)".Length)
+        {
+            var name = value["var(--".Length..^1];
+            return name.Length > 0 && name.All(static character => char.IsAsciiLetterOrDigit(character) || character is '-' or '_');
+        }
+
+        var index = 0;
+        var sawDigit = false;
+        var sawDot = false;
+        while (index < value.Length && (char.IsAsciiDigit(value[index]) || value[index] == '.'))
+        {
+            if (value[index] == '.')
+            {
+                if (sawDot)
+                {
+                    return false;
+                }
+
+                sawDot = true;
+            }
+            else
+            {
+                sawDigit = true;
+            }
+
+            index++;
+        }
+
+        if (!sawDigit || index == value.Length || value[index - 1] == '.')
+        {
+            return false;
+        }
+
+        var unit = value[index..];
+        return unit is "px" or "rem" or "em" or "%" or "ch" or "ex" or "vw" or "vh" or "vmin" or "vmax"
+            or "svh" or "dvh" or "lvh" or "svw" or "dvw" or "lvw" or "cqw" or "cqh";
+    }
+
+    private static string? Paint(string? fill)
+    {
+        if (string.IsNullOrWhiteSpace(fill))
+        {
+            return null;
+        }
+
+        var value = fill.Trim();
+        foreach (var character in value)
+        {
+            if (character is (>= 'a' and <= 'z') or (>= 'A' and <= 'Z') or (>= '0' and <= '9')
+                or ' ' or '#' or '(' or ')' or ',' or '.' or '%' or '/' or '-' or '_')
+            {
+                continue;
+            }
+
+            throw new ArgumentOutOfRangeException(nameof(fill), fill, "Fill is not a CSS color or gradient.");
+        }
+
+        return value;
+    }
 }
