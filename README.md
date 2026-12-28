@@ -5,9 +5,11 @@
 
 Blazor components with a [MauiReactor](https://github.com/adospace/reactorui-maui) shape. Layout and controls that make sense on the web stay declarative. Theme values live in C#. Tailwind reads them as CSS custom properties. A component is a small Razor file you can own and edit.
 
+Base primitives come first. Later components are composed from them and follow the shadcn look.
+
 The package id is `Reactor.Stack`. The root namespace is `ReactorStack`, and each folder adds a segment (`ReactorStack.Theme`). The library targets `net11.0`.
 
-`AppTheme` and `ThemeProvider` ship in this first cut. Layout, controls, and overlays are the open [New Component](https://github.com/olaboutcode/reactor-stack/issues?q=is%3Aopen+label%3A%22New%20Component%22) issues.
+`AppTheme`, `ThemeProvider`, and `VStack` ship now. The other layout, controls, and overlays are the open [New Component](https://github.com/olaboutcode/reactor-stack/issues?q=is%3Aopen+label%3A%22New%20Component%22) issues.
 
 ## Structure
 
@@ -18,7 +20,7 @@ samples/ReactorStack.Web/     Blazor Web App, Interactive Server
 tests/ReactorStack.Tests/
 ```
 
-Components land in `Layout`, `Controls`, and `Overlays`. Theme types live in `Theme`. The namespace matches that folder: `ReactorStack.Layout`, `ReactorStack.Controls`, `ReactorStack.Overlays`, and `ReactorStack.Theme`.
+Theme types live in `Theme` (`ReactorStack.Theme`). Each component lives in its own directory under `Layout`, `Controls`, or `Overlays`, and that directory is the namespace. `VStack` is `ReactorStack.Layout.VStack`.
 
 ## Run the sample
 
@@ -32,6 +34,14 @@ The sample loads Tailwind from the CDN and wraps the page in `ThemeProvider`.
 <ThemeProvider Theme="AppTheme.Default">
     @Body
 </ThemeProvider>
+```
+
+`VStack` stacks its children vertically. `Spacing` and `Padding` read the theme scale.
+
+```razor
+<VStack Spacing="StackSpacing.Sm" HorizontalAlignment="StackAlignment.Start">
+    <h1>ReactorStack</h1>
+</VStack>
 ```
 
 `AppTheme.Default` writes HSL channels such as `--primary: 221 83% 53%`. A component reads them with Tailwind, for example `bg-[hsl(var(--primary))]`.

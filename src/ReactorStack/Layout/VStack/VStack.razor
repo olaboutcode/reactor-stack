@@ -1,0 +1,41 @@
+<div @attributes="AdditionalAttributes" class="@StackClasses.Column(Spacing, HorizontalAlignment, Padding, Class)">
+    @ChildContent
+</div>
+
+@code {
+    /// <summary>
+    /// Gap between children. The default is <see cref="StackSpacing.None"/>.
+    /// </summary>
+    [Parameter]
+    public StackSpacing Spacing { get; set; } = StackSpacing.None;
+
+    /// <summary>
+    /// Horizontal alignment of the children. The default is <see cref="StackAlignment.Stretch"/>.
+    /// </summary>
+    [Parameter]
+    public StackAlignment HorizontalAlignment { get; set; } = StackAlignment.Stretch;
+
+    /// <summary>
+    /// Padding inside the stack, on every side. The default is <see cref="StackSpacing.None"/>.
+    /// </summary>
+    [Parameter]
+    public StackSpacing Padding { get; set; } = StackSpacing.None;
+
+    /// <summary>
+    /// Extra Tailwind classes appended after the stack classes.
+    /// </summary>
+    [Parameter]
+    public string? Class { get; set; }
+
+    /// <summary>
+    /// Extra attributes written on the root element.
+    /// </summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    /// <summary>
+    /// Children stacked on the vertical axis.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

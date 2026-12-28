@@ -1,6 +1,8 @@
 # Reactor.Stack
 
-ReactorStack is a Blazor component library. It maps Maui and MauiReactor components that make sense on the web. Layout stays declarative. Theme values live in C# and become CSS custom properties. Tailwind styles the components. A component is a readable Razor file, in the same spirit as owning a Shadcn component.
+ReactorStack is a Blazor component library. It maps Maui and MauiReactor components that make sense on the web. Layout stays declarative. Theme values live in C# and become CSS custom properties. Tailwind styles the components.
+
+The library builds base primitives first: stacks, text, buttons, and the other small controls. Complex components come later. They are composed from those primitives and take the shadcn look. A component stays a readable Razor file.
 
 `README.md` is the public landing page. `docs/PLAN.md` is the scope note. Open issues are the component backlog.
 
@@ -11,7 +13,7 @@ ReactorStack is a Blazor component library. It maps Maui and MauiReactor compone
 - `tests/ReactorStack.Tests` is xUnit on `net11.0`.
 - `Directory.Packages.props` holds package versions. `global.json` pins the SDK to `11.0.100` with `rollForward` `latestFeature`.
 
-The namespace follows the folder under `src/ReactorStack`. `Theme/AppTheme.cs` is `ReactorStack.Theme`. `Layout/VStack.razor` is `ReactorStack.Layout`. `Controls/Button.razor` is `ReactorStack.Controls`. `Overlays/Dialog.razor` is `ReactorStack.Overlays`. Leave `@namespace` off a Razor file so the folder is the namespace. A C# file declares that same namespace.
+The namespace follows the folder under `src/ReactorStack`. Theme types stay together in `Theme` (`ReactorStack.Theme`). Each component has its own directory, and the types that exist for that component live there. `Layout/VStack/VStack.razor` is `ReactorStack.Layout.VStack`. `Layout/Grid/Grid.razor` is `ReactorStack.Layout.Grid`. `Controls/Button/Button.razor` is `ReactorStack.Controls.Button`. `Overlays/Dialog/Dialog.razor` is `ReactorStack.Overlays.Dialog`. Leave `@namespace` off a Razor file so the folder is the namespace. A C# file declares that same namespace.
 
 ## Names
 
@@ -31,7 +33,7 @@ Color values omit the `hsl()` wrapper. Spacing and radius values are CSS lengths
 
 A new component starts as a GitHub issue titled `Add <Component>`. The issue names the Maui or MauiReactor analogue, the file path, and the behavior. Implement that issue. Do not add a component so a sample page can be written.
 
-The sample shows a behavior the library already has. Today that is `ThemeProvider` around the page.
+The sample shows a behavior the library already has. Today that is `ThemeProvider` around the page and a `VStack` on the home page.
 
 Keep the Razor file small enough to read. Prefer parameters a MauiReactor user already knows, such as `Spacing`, over a new option set.
 
@@ -70,6 +72,10 @@ Leave each doc describing the behavior the code now has.
 
 ## Changes
 
-A new component starts as a GitHub issue. Read the issue before editing. Work for that issue happens on a branch. `main` stays free of the unmerged work.
+A component starts as a GitHub issue. Read the issue before editing.
+
+Create a branch from `main` named `{issue}-{slug}`, for example `1-add-vstack`. Do the work on that branch. `main` stays free of the unmerged work.
+
+When the branch is merged, delete it locally and on origin, and close the issue.
 
 Do not commit, push, or merge unless the user asks.
