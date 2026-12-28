@@ -1,7 +1,21 @@
 ﻿@inherits LayoutComponentBase
+@using HStackSpacing = ReactorStack.Layout.HStack.StackSpacing
+@using HStackAlignment = ReactorStack.Layout.HStack.StackAlignment
 
 <ThemeProvider Theme="AppTheme.Default">
-    @Body
+    <div class="min-h-dvh">
+        <header class="border-b border-[hsl(var(--border))]">
+            <HStack Spacing="HStackSpacing.Lg" VerticalAlignment="HStackAlignment.Center" Class="mx-auto max-w-2xl px-6 py-4">
+                <NavLink href="" Match="NavLinkMatch.All" class="text-sm font-medium text-[hsl(var(--muted-foreground))]" ActiveClass="text-[hsl(var(--foreground))]">
+                    ReactorStack
+                </NavLink>
+                <NavLink href="stack" class="text-sm font-medium text-[hsl(var(--muted-foreground))]" ActiveClass="text-[hsl(var(--foreground))]">
+                    Stack
+                </NavLink>
+            </HStack>
+        </header>
+        @Body
+    </div>
 </ThemeProvider>
 
 <div id="blazor-error-ui" data-nosnippet>

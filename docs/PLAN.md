@@ -6,4 +6,4 @@ ReactorStack maps Maui and MauiReactor components that make sense on the web to 
 
 Base primitives come first. Complex components are composed from them and follow the shadcn look.
 
-The sample is `samples/ReactorStack.Web`. It hosts `ThemeProvider` and does not invent a component the library does not have.
+The sample is `samples/ReactorStack.Web`. It hosts `ThemeProvider`. Related components share a page, such as `/stack` for `VStack` and `HStack`. A page is added when the first component in that family exists. The sample does not invent a component the library does not have.

@@ -33,7 +33,7 @@ Color values omit the `hsl()` wrapper. Spacing and radius values are CSS lengths
 
 A new component starts as a GitHub issue titled `Add <Component>`. The issue names the Maui or MauiReactor analogue, the file path, and the behavior. Implement that issue. Do not add a component so a sample page can be written.
 
-The sample shows a behavior the library already has. Today that is `ThemeProvider` around the page, with a `VStack` and an `HStack` on the home page.
+The sample shows a behavior the library already has. Related components share a page. Stacks are on `/stack` (`Components/Pages/Stack.razor`). A grid goes on `/grid` when `Grid` exists. Add that page with the first component in the family. The home page links to the pages that exist. Today that is `ThemeProvider` around the app and the stack examples.
 
 Keep the Razor file small enough to read. Prefer parameters a MauiReactor user already knows, such as `Spacing`, over a new option set.
 

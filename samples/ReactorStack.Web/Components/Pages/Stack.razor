@@ -1,0 +1,36 @@
+@page "/stack"
+@using HStackSpacing = ReactorStack.Layout.HStack.StackSpacing
+@using HStackAlignment = ReactorStack.Layout.HStack.StackAlignment
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+@using VStackAlignment = ReactorStack.Layout.VStack.StackAlignment
+
+<PageTitle>Stack</PageTitle>
+
+<main>
+    <VStack Spacing="VStackSpacing.Xl" HorizontalAlignment="VStackAlignment.Start" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="VStackSpacing.Sm">
+            <h1 class="text-3xl font-semibold tracking-tight">Stack</h1>
+            <p class="text-[hsl(var(--muted-foreground))]">
+                VStack and HStack. Spacing reads the theme scale.
+            </p>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">VStack</h2>
+            <VStack Spacing="VStackSpacing.Md" HorizontalAlignment="VStackAlignment.Start">
+                <div class="flex h-14 w-40 items-center rounded-[var(--radius)] bg-[hsl(var(--primary))] px-4 text-sm font-medium text-[hsl(var(--primary-foreground))]">Primary</div>
+                <div class="flex h-14 w-40 items-center rounded-[var(--radius)] bg-[hsl(var(--muted))] px-4 text-sm font-medium text-[hsl(var(--foreground))]">Muted</div>
+                <div class="flex h-14 w-40 items-center rounded-[var(--radius)] bg-[hsl(var(--foreground))] px-4 text-sm font-medium text-[hsl(var(--background))]">Foreground</div>
+            </VStack>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">HStack</h2>
+            <HStack Spacing="HStackSpacing.Md" VerticalAlignment="HStackAlignment.Center">
+                <div class="flex h-16 w-24 items-center justify-center rounded-[var(--radius)] bg-[hsl(var(--primary))] text-sm font-medium text-[hsl(var(--primary-foreground))]">Primary</div>
+                <div class="flex h-16 w-24 items-center justify-center rounded-[var(--radius)] bg-[hsl(var(--muted))] text-sm font-medium text-[hsl(var(--foreground))]">Muted</div>
+                <div class="flex h-16 w-24 items-center justify-center rounded-[var(--radius)] bg-[hsl(var(--foreground))] text-sm font-medium text-[hsl(var(--background))]">Foreground</div>
+            </HStack>
+        </VStack>
+    </VStack>
+</main>
