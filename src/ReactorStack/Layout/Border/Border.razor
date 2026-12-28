@@ -1,0 +1,38 @@
+@inherits ReactorStack.Primitives.View
+
+<div @attributes="AdditionalAttributes" inert="@(!IsEnabled)" class="@BorderClasses.Build(Horizontal, Vertical, Padding, Stroke, StrokeThickness, StrokeShape, Class)" style="@Frame.Join(BorderClasses.Style(Stroke, StrokeThickness), FrameStyle)">
+    @ChildContent
+</div>
+
+@code {
+    /// <summary>
+    /// Padding inside the border, on every side. The default is <see cref="LayoutSpacing.None"/>.
+    /// </summary>
+    [Parameter]
+    public LayoutSpacing Padding { get; set; } = LayoutSpacing.None;
+
+    /// <summary>
+    /// Stroke color. A CSS color. Leave unset and the stroke reads <c>--border</c>.
+    /// </summary>
+    [Parameter]
+    public string? Stroke { get; set; }
+
+    /// <summary>
+    /// Stroke width in pixels. The default is 1.
+    /// </summary>
+    [Parameter]
+    public double StrokeThickness { get; set; } = 1;
+
+    /// <summary>
+    /// Corner radius. One CSS length, or four lengths for the top-left, top-right, bottom-left, and bottom-right.
+    /// A number is pixels. Leave unset and the radius reads <c>--radius</c>.
+    /// </summary>
+    [Parameter]
+    public string? StrokeShape { get; set; }
+
+    /// <summary>
+    /// The single child.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

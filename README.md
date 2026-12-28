@@ -9,7 +9,7 @@ Base primitives come first. Later components are composed from them and follow t
 
 The package id is `Reactor.Stack`. The root namespace is `ReactorStack`, and each folder adds a segment (`ReactorStack.Theme`). The library targets `net11.0`.
 
-`AppTheme`, `ThemeProvider`, `VStack`, `HStack`, `Grid`, `ScrollView`, `VScrollView`, `HScrollView`, and `BoxView` ship now. `View`, `Layout`, and `InputView` are the shared bases. The other layout, controls, and overlays are the open [New Component](https://github.com/olaboutcode/reactor-stack/issues?q=is%3Aopen+label%3A%22New%20Component%22) issues.
+`AppTheme`, `ThemeProvider`, `VStack`, `HStack`, `Grid`, `ScrollView`, `VScrollView`, `HScrollView`, `BoxView`, and `Border` ship now. `View`, `Layout`, and `InputView` are the shared bases. The other layout, controls, and overlays are the open [New Component](https://github.com/olaboutcode/reactor-stack/issues?q=is%3Aopen+label%3A%22New%20Component%22) issues.
 
 ## Structure
 
@@ -20,7 +20,7 @@ samples/ReactorStack.Web/     Blazor Web App, Interactive Server
 tests/ReactorStack.Tests/
 ```
 
-Theme types live in `Theme` (`ReactorStack.Theme`). `View`, `Layout`, `InputView`, `LayoutOptions`, `LayoutAlignment`, and `LayoutSpacing` live in `Primitives` (`ReactorStack.Primitives`). `View` does not render. `Layout` adds `Padding`. `InputView` adds the shared text members. Each component lives in its own directory under `Layout`, `Controls`, or `Overlays`, and that directory is the namespace. `VStack` is `ReactorStack.Layout.VStack`. `HStack` is `ReactorStack.Layout.HStack`. `Grid` is `ReactorStack.Layout.Grid`. `ScrollView`, `VScrollView`, and `HScrollView` are `ReactorStack.Layout.ScrollView`. The oriented scroll views inherit `ScrollView` and set the orientation. `BoxView` is `ReactorStack.Controls.BoxView`.
+Theme types live in `Theme` (`ReactorStack.Theme`). `View`, `Layout`, `InputView`, `LayoutOptions`, `LayoutAlignment`, and `LayoutSpacing` live in `Primitives` (`ReactorStack.Primitives`). `View` does not render. `Layout` adds `Padding`. `InputView` adds the shared text members. Each component lives in its own directory under `Layout`, `Controls`, or `Overlays`, and that directory is the namespace. `VStack` is `ReactorStack.Layout.VStack`. `HStack` is `ReactorStack.Layout.HStack`. `Grid` is `ReactorStack.Layout.Grid`. `ScrollView`, `VScrollView`, and `HScrollView` are `ReactorStack.Layout.ScrollView`. The oriented scroll views inherit `ScrollView` and set the orientation. `BoxView` is `ReactorStack.Controls.BoxView`. `Border` is `ReactorStack.Layout.Border`.
 
 ## Run the sample
 
@@ -28,7 +28,7 @@ Theme types live in `Theme` (`ReactorStack.Theme`). `View`, `Layout`, `InputView
 dotnet run --project samples/ReactorStack.Web
 ```
 
-The sample loads Tailwind from the CDN, sets Lexend as the typeface, and wraps the page in `ThemeProvider`. Related components share a page. Stacks are at `/stack`. The grid is at `/grid`. The scroll view is at `/scroll`.
+The sample loads Tailwind from the CDN, sets Lexend as the typeface, and wraps the page in `ThemeProvider`. Related components share a page. Stacks are at `/stack`. The grid is at `/grid`. The scroll view is at `/scroll`. The border is at `/border`.
 
 ```razor
 <ThemeProvider Theme="AppTheme.Default">
@@ -63,7 +63,15 @@ Alignment is `HStart`, `HCenter`, `HEnd`, `HFill`, `VStart`, `VCenter`, `VEnd`, 
 </VScrollView>
 ```
 
-`Grid` places children in column order. `Columns` and `Rows` are tracks separated by a comma or a space: `*` and `2*` are star tracks, `Auto` sizes to the content, and a number is pixels. A CSS length such as `6rem` is also a track. Leave `Columns` unset for one star column. Leave `Rows` unset and rows stay implicit, so children keep flowing. `RowSpacing` and `ColumnSpacing` read the theme scale. `Padding` is `LayoutSpacing`. A child sets `GridColumn`, `GridRow`, `GridColumnSpan`, and `GridRowSpan` on itself. `/stack`, `/grid`, and `/scroll` show every spacing, alignment, padding, track list, gap, span, box color, radius, fill, and scroll direction.
+`Grid` places children in column order. `Columns` and `Rows` are tracks separated by a comma or a space: `*` and `2*` are star tracks, `Auto` sizes to the content, and a number is pixels. A CSS length such as `6rem` is also a track. Leave `Columns` unset for one star column. Leave `Rows` unset and rows stay implicit, so children keep flowing. `RowSpacing` and `ColumnSpacing` read the theme scale. `Padding` is `LayoutSpacing`. A child sets `GridColumn`, `GridRow`, `GridColumnSpan`, and `GridRowSpan` on itself. `/stack`, `/grid`, `/scroll`, and `/border` show every spacing, alignment, padding, track list, gap, span, box color, radius, fill, scroll direction, and border.
+
+`Border` wraps one child. `Padding` is `LayoutSpacing`. `Stroke` is a CSS color and defaults to `--border`. `StrokeThickness` is the width in pixels and defaults to 1. `StrokeShape` is one corner length, or four lengths for the top-left, top-right, bottom-left, and bottom-right. A number is pixels. Leave it unset and the radius reads `--radius`.
+
+```razor
+<Border Padding="LayoutSpacing.Md" StrokeThickness="2" StrokeShape="1rem">
+    <BoxView Height="2.5rem">Inside</BoxView>
+</Border>
+```
 
 ```razor
 <Grid Columns="* * *" RowSpacing="GridSpacing.Md" ColumnSpacing="GridSpacing.Md">
