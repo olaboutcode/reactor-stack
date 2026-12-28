@@ -7,260 +7,312 @@
 <PageTitle>Stack</PageTitle>
 
 <main>
-    <VStack Spacing="VStackSpacing.Xl" HorizontalAlignment="VStackAlignment.Start" Class="mx-auto max-w-2xl px-6 py-16">
+    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
             <h1 class="text-3xl font-semibold tracking-tight">Stack</h1>
             <p class="text-[hsl(var(--muted-foreground))]">
-                Every spacing step, alignment, and padding for VStack and HStack.
+                Spacing, padding, and Maui alignment. A view's HorizontalAlignment and VerticalAlignment are Start, Center, End, or Fill.
+                A VStack honors horizontal options and stacks from the top. An HStack honors vertical options and stacks from the start.
             </p>
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
             <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">VStack spacing</h2>
-            <HStack Spacing="HStackSpacing.Lg" VerticalAlignment="HStackAlignment.Start" Class="flex-wrap">
-                <VStack Spacing="VStackSpacing.Xs" HorizontalAlignment="VStackAlignment.Start">
+            <div class="flex flex-wrap gap-[var(--spacing-lg)]">
+                <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
                     <VStack Spacing="VStackSpacing.None">
-                        <DemoBox Class="h-10 w-16">A</DemoBox>
-                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-16">B</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">B</BoxView>
                     </VStack>
                 </VStack>
-                <VStack Spacing="VStackSpacing.Xs" HorizontalAlignment="VStackAlignment.Start">
+                <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Xs</span>
                     <VStack Spacing="VStackSpacing.Xs">
-                        <DemoBox Class="h-10 w-16">A</DemoBox>
-                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-16">B</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">B</BoxView>
                     </VStack>
                 </VStack>
-                <VStack Spacing="VStackSpacing.Xs" HorizontalAlignment="VStackAlignment.Start">
+                <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Sm</span>
                     <VStack Spacing="VStackSpacing.Sm">
-                        <DemoBox Class="h-10 w-16">A</DemoBox>
-                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-16">B</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">B</BoxView>
                     </VStack>
                 </VStack>
-                <VStack Spacing="VStackSpacing.Xs" HorizontalAlignment="VStackAlignment.Start">
+                <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Md</span>
                     <VStack Spacing="VStackSpacing.Md">
-                        <DemoBox Class="h-10 w-16">A</DemoBox>
-                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-16">B</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">B</BoxView>
                     </VStack>
                 </VStack>
-                <VStack Spacing="VStackSpacing.Xs" HorizontalAlignment="VStackAlignment.Start">
+                <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Lg</span>
                     <VStack Spacing="VStackSpacing.Lg">
-                        <DemoBox Class="h-10 w-16">A</DemoBox>
-                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-16">B</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">B</BoxView>
                     </VStack>
                 </VStack>
-                <VStack Spacing="VStackSpacing.Xs" HorizontalAlignment="VStackAlignment.Start">
+                <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Xl</span>
                     <VStack Spacing="VStackSpacing.Xl">
-                        <DemoBox Class="h-10 w-16">A</DemoBox>
-                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-16">B</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">B</BoxView>
                     </VStack>
                 </VStack>
-            </HStack>
+            </div>
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">VStack alignment</h2>
-            <HStack Spacing="HStackSpacing.Lg" VerticalAlignment="HStackAlignment.Start" Class="flex-wrap">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">VStack horizontal</h2>
+            <div class="flex flex-wrap gap-[var(--spacing-lg)]">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Start</span>
-                    <VStack HorizontalAlignment="VStackAlignment.Start" Spacing="VStackSpacing.Sm" Class="w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
-                        <DemoBox Class="h-8 w-12">A</DemoBox>
-                        <DemoBox Tone="DemoTone.Foreground" Class="h-8 w-20">B</DemoBox>
+                    <VStack Spacing="VStackSpacing.Sm" Class="w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <BoxView HorizontalAlignment="BoxAlignment.Start" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+                        <BoxView Color="BoxColor.Foreground" HorizontalAlignment="BoxAlignment.Start" CornerRadius="BoxRadius.Md" Width="5rem" Height="2rem">B</BoxView>
                     </VStack>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Center</span>
-                    <VStack HorizontalAlignment="VStackAlignment.Center" Spacing="VStackSpacing.Sm" Class="w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
-                        <DemoBox Class="h-8 w-12">A</DemoBox>
-                        <DemoBox Tone="DemoTone.Foreground" Class="h-8 w-20">B</DemoBox>
+                    <VStack Spacing="VStackSpacing.Sm" Class="w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <BoxView HorizontalAlignment="BoxAlignment.Center" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+                        <BoxView Color="BoxColor.Foreground" HorizontalAlignment="BoxAlignment.Center" CornerRadius="BoxRadius.Md" Width="5rem" Height="2rem">B</BoxView>
                     </VStack>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">End</span>
-                    <VStack HorizontalAlignment="VStackAlignment.End" Spacing="VStackSpacing.Sm" Class="w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
-                        <DemoBox Class="h-8 w-12">A</DemoBox>
-                        <DemoBox Tone="DemoTone.Foreground" Class="h-8 w-20">B</DemoBox>
+                    <VStack Spacing="VStackSpacing.Sm" Class="w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <BoxView HorizontalAlignment="BoxAlignment.End" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+                        <BoxView Color="BoxColor.Foreground" HorizontalAlignment="BoxAlignment.End" CornerRadius="BoxRadius.Md" Width="5rem" Height="2rem">B</BoxView>
                     </VStack>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
-                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Stretch</span>
-                    <VStack HorizontalAlignment="VStackAlignment.Stretch" Spacing="VStackSpacing.Sm" Class="w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
-                        <DemoBox Class="h-8">A</DemoBox>
-                        <DemoBox Tone="DemoTone.Foreground" Class="h-8">B</DemoBox>
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Fill</span>
+                    <VStack Spacing="VStackSpacing.Sm" Class="w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <BoxView HorizontalAlignment="BoxAlignment.Fill" CornerRadius="BoxRadius.Md" Height="2rem">A</BoxView>
+                        <BoxView Color="BoxColor.Foreground" HorizontalAlignment="BoxAlignment.Fill" CornerRadius="BoxRadius.Md" Height="2rem">B</BoxView>
                     </VStack>
                 </VStack>
-            </HStack>
+            </div>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">VStack ignores vertical options</h2>
+            <VStack Spacing="VStackSpacing.Sm" Class="h-36 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                <BoxView VerticalAlignment="BoxAlignment.Start" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">Start</BoxView>
+                <BoxView Color="BoxColor.Muted" VerticalAlignment="BoxAlignment.Center" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">Center</BoxView>
+                <BoxView Color="BoxColor.Foreground" VerticalAlignment="BoxAlignment.End" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">End</BoxView>
+            </VStack>
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
             <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">VStack padding</h2>
-            <HStack Spacing="HStackSpacing.Lg" VerticalAlignment="HStackAlignment.Start" Class="flex-wrap">
+            <div class="flex flex-wrap gap-[var(--spacing-lg)]">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
                     <VStack Padding="VStackSpacing.None" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <DemoBox Class="h-8 w-14">A</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
                     </VStack>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Xs</span>
                     <VStack Padding="VStackSpacing.Xs" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <DemoBox Class="h-8 w-14">A</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
                     </VStack>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Sm</span>
                     <VStack Padding="VStackSpacing.Sm" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <DemoBox Class="h-8 w-14">A</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
                     </VStack>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Md</span>
                     <VStack Padding="VStackSpacing.Md" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <DemoBox Class="h-8 w-14">A</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
                     </VStack>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Lg</span>
                     <VStack Padding="VStackSpacing.Lg" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <DemoBox Class="h-8 w-14">A</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
                     </VStack>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Xl</span>
                     <VStack Padding="VStackSpacing.Xl" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <DemoBox Class="h-8 w-14">A</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
                     </VStack>
                 </VStack>
-            </HStack>
+            </div>
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
             <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">HStack spacing</h2>
-            <HStack Spacing="HStackSpacing.Lg" VerticalAlignment="HStackAlignment.Start" Class="flex-wrap">
+            <div class="flex flex-wrap gap-[var(--spacing-lg)]">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
                     <HStack Spacing="HStackSpacing.None">
-                        <DemoBox Class="h-10 w-10">A</DemoBox>
-                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-10">B</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">B</BoxView>
                     </HStack>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Xs</span>
                     <HStack Spacing="HStackSpacing.Xs">
-                        <DemoBox Class="h-10 w-10">A</DemoBox>
-                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-10">B</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">B</BoxView>
                     </HStack>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Sm</span>
                     <HStack Spacing="HStackSpacing.Sm">
-                        <DemoBox Class="h-10 w-10">A</DemoBox>
-                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-10">B</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">B</BoxView>
                     </HStack>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Md</span>
                     <HStack Spacing="HStackSpacing.Md">
-                        <DemoBox Class="h-10 w-10">A</DemoBox>
-                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-10">B</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">B</BoxView>
                     </HStack>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Lg</span>
                     <HStack Spacing="HStackSpacing.Lg">
-                        <DemoBox Class="h-10 w-10">A</DemoBox>
-                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-10">B</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">B</BoxView>
                     </HStack>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Xl</span>
                     <HStack Spacing="HStackSpacing.Xl">
-                        <DemoBox Class="h-10 w-10">A</DemoBox>
-                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-10">B</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">B</BoxView>
                     </HStack>
                 </VStack>
-            </HStack>
+            </div>
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">HStack alignment</h2>
-            <HStack Spacing="HStackSpacing.Lg" VerticalAlignment="HStackAlignment.Start" Class="flex-wrap">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">HStack vertical</h2>
+            <div class="flex flex-wrap gap-[var(--spacing-lg)]">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Start</span>
-                    <HStack VerticalAlignment="HStackAlignment.Start" Spacing="HStackSpacing.Sm" Class="h-24 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
-                        <DemoBox Class="h-8 w-10">A</DemoBox>
-                        <DemoBox Tone="DemoTone.Foreground" Class="h-16 w-10">B</DemoBox>
+                    <HStack Spacing="HStackSpacing.Sm" Class="h-24 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <BoxView VerticalAlignment="BoxAlignment.Start" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">A</BoxView>
+                        <BoxView Color="BoxColor.Foreground" VerticalAlignment="BoxAlignment.Start" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="4rem">B</BoxView>
                     </HStack>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Center</span>
-                    <HStack VerticalAlignment="HStackAlignment.Center" Spacing="HStackSpacing.Sm" Class="h-24 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
-                        <DemoBox Class="h-8 w-10">A</DemoBox>
-                        <DemoBox Tone="DemoTone.Foreground" Class="h-16 w-10">B</DemoBox>
+                    <HStack Spacing="HStackSpacing.Sm" Class="h-24 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <BoxView VerticalAlignment="BoxAlignment.Center" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">A</BoxView>
+                        <BoxView Color="BoxColor.Foreground" VerticalAlignment="BoxAlignment.Center" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="4rem">B</BoxView>
                     </HStack>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">End</span>
-                    <HStack VerticalAlignment="HStackAlignment.End" Spacing="HStackSpacing.Sm" Class="h-24 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
-                        <DemoBox Class="h-8 w-10">A</DemoBox>
-                        <DemoBox Tone="DemoTone.Foreground" Class="h-16 w-10">B</DemoBox>
+                    <HStack Spacing="HStackSpacing.Sm" Class="h-24 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <BoxView VerticalAlignment="BoxAlignment.End" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">A</BoxView>
+                        <BoxView Color="BoxColor.Foreground" VerticalAlignment="BoxAlignment.End" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="4rem">B</BoxView>
                     </HStack>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
-                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Stretch</span>
-                    <HStack VerticalAlignment="HStackAlignment.Stretch" Spacing="HStackSpacing.Sm" Class="h-24 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
-                        <DemoBox Class="w-10">A</DemoBox>
-                        <DemoBox Tone="DemoTone.Foreground" Class="w-10">B</DemoBox>
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Fill</span>
+                    <HStack Spacing="HStackSpacing.Sm" Class="h-24 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <BoxView VerticalAlignment="BoxAlignment.Fill" CornerRadius="BoxRadius.Md" Width="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Foreground" VerticalAlignment="BoxAlignment.Fill" CornerRadius="BoxRadius.Md" Width="2.5rem">B</BoxView>
                     </HStack>
                 </VStack>
+            </div>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">HStack ignores horizontal options</h2>
+            <HStack Spacing="HStackSpacing.Sm" Class="h-16 w-full rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                <BoxView HorizontalAlignment="BoxAlignment.Start" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">Start</BoxView>
+                <BoxView Color="BoxColor.Muted" HorizontalAlignment="BoxAlignment.Center" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">Center</BoxView>
+                <BoxView Color="BoxColor.Foreground" HorizontalAlignment="BoxAlignment.End" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">End</BoxView>
             </HStack>
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
             <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">HStack padding</h2>
-            <HStack Spacing="HStackSpacing.Lg" VerticalAlignment="HStackAlignment.Start" Class="flex-wrap">
+            <div class="flex flex-wrap gap-[var(--spacing-lg)]">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
                     <HStack Padding="HStackSpacing.None" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <DemoBox Class="h-8 w-10">A</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">A</BoxView>
                     </HStack>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Xs</span>
                     <HStack Padding="HStackSpacing.Xs" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <DemoBox Class="h-8 w-10">A</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">A</BoxView>
                     </HStack>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Sm</span>
                     <HStack Padding="HStackSpacing.Sm" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <DemoBox Class="h-8 w-10">A</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">A</BoxView>
                     </HStack>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Md</span>
                     <HStack Padding="HStackSpacing.Md" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <DemoBox Class="h-8 w-10">A</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">A</BoxView>
                     </HStack>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Lg</span>
                     <HStack Padding="HStackSpacing.Lg" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <DemoBox Class="h-8 w-10">A</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">A</BoxView>
                     </HStack>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Xl</span>
                     <HStack Padding="HStackSpacing.Xl" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <DemoBox Class="h-8 w-10">A</DemoBox>
+                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">A</BoxView>
                     </HStack>
                 </VStack>
-            </HStack>
+            </div>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Both axes</h2>
+            <p class="text-sm text-[hsl(var(--muted-foreground))]">
+                Center on both options places the view in the middle of a parent that honors both axes. A Grid does. The view stays its own size.
+            </p>
+            <div class="flex flex-wrap gap-[var(--spacing-lg)]">
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">BoxView</span>
+                    <Grid Columns="1" Class="h-28 w-48 grid-rows-1 rounded-[var(--radius)] border border-[hsl(var(--border))]">
+                        <BoxView HorizontalAlignment="BoxAlignment.Center" VerticalAlignment="BoxAlignment.Center" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">Box</BoxView>
+                    </Grid>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">VStack</span>
+                    <Grid Columns="1" Class="h-36 w-48 grid-rows-1 rounded-[var(--radius)] border border-[hsl(var(--border))]">
+                        <VStack HorizontalAlignment="VStackAlignment.Center" VerticalAlignment="VStackAlignment.Center" Spacing="VStackSpacing.Sm">
+                            <BoxView CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+                            <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Width="5rem" Height="2rem">B</BoxView>
+                        </VStack>
+                    </Grid>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">HStack</span>
+                    <Grid Columns="1" Class="h-24 w-48 grid-rows-1 rounded-[var(--radius)] border border-[hsl(var(--border))]">
+                        <HStack HorizontalAlignment="HStackAlignment.Center" VerticalAlignment="HStackAlignment.Center" Spacing="HStackSpacing.Sm">
+                            <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">A</BoxView>
+                            <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="3.5rem">B</BoxView>
+                        </HStack>
+                    </Grid>
+                </VStack>
+            </div>
         </VStack>
     </VStack>
 </main>

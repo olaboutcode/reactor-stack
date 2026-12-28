@@ -1,9 +1,9 @@
-namespace ReactorStack.Web.Components;
+namespace ReactorStack.Controls.BoxView;
 
 /// <summary>
-/// Surface color for a sample box.
+/// Theme color for a <see cref="BoxView"/>.
 /// </summary>
-public enum DemoTone
+public enum BoxColor
 {
     /// <summary>
     /// Theme primary.
@@ -16,7 +16,7 @@ public enum DemoTone
     Muted,
 
     /// <summary>
-    /// Theme foreground, with the background color as the text.
+    /// Theme foreground.
     /// </summary>
     Foreground,
 }

@@ -1,4 +1,4 @@
-<div @attributes="AdditionalAttributes" class="@StackClasses.Row(Spacing, VerticalAlignment, Padding, Class)">
+<div @attributes="AdditionalAttributes" class="@StackClasses.Row(Spacing, HorizontalAlignment, VerticalAlignment, Padding, Class)">
     @ChildContent
 </div>
 
@@ -10,10 +10,16 @@
     public StackSpacing Spacing { get; set; } = StackSpacing.None;
 
     /// <summary>
-    /// Vertical alignment of the children. The default is <see cref="StackAlignment.Stretch"/>.
+    /// Horizontal placement of this stack in its parent. The default is <see cref="StackAlignment.Fill"/>.
     /// </summary>
     [Parameter]
-    public StackAlignment VerticalAlignment { get; set; } = StackAlignment.Stretch;
+    public StackAlignment HorizontalAlignment { get; set; } = StackAlignment.Fill;
+
+    /// <summary>
+    /// Vertical placement of this stack in its parent. The default is <see cref="StackAlignment.Fill"/>.
+    /// </summary>
+    [Parameter]
+    public StackAlignment VerticalAlignment { get; set; } = StackAlignment.Fill;
 
     /// <summary>
     /// Padding inside the stack, on every side. The default is <see cref="StackSpacing.None"/>.

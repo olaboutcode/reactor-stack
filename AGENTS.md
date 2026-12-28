@@ -33,7 +33,9 @@ Color values omit the `hsl()` wrapper. Spacing and radius values are CSS lengths
 
 A new component starts as a GitHub issue titled `Add <Component>`. The issue names the Maui or MauiReactor analogue, the file path, and the behavior. Implement that issue. Do not add a component so a sample page can be written.
 
-The sample shows a behavior the library already has. Related components share a page. Stacks are on `/stack` (`Components/Pages/Stack.razor`). `Grid` and `GridCell` are on `/grid` (`Components/Pages/GridPage.razor`). `Center` is on `/center` (`Components/Pages/CenterPage.razor`). A page shows every visual option of the components on it. Add a family page with the first component in that family. The home page links to the pages that exist.
+The sample shows a behavior the library already has. Related components share a page. Stacks are on `/stack` (`Components/Pages/Stack.razor`). `Grid` and `GridCell` are on `/grid` (`Components/Pages/GridPage.razor`). A page shows every visual option of the components on it. Add a family page with the first component in that family. The home page links to the pages that exist.
+
+`HorizontalAlignment` and `VerticalAlignment` match Maui `HorizontalOptions` and `VerticalOptions` on that view: `Start`, `Center`, `End`, and `Fill`. The default is `Fill`. Tailwind is only the class layer: horizontal is `justify-self-*`, vertical is `self-*`. A `VStack` honors horizontal options on its children and stacks from the top. An `HStack` honors vertical options on its children and stacks from the start. A `Grid` honors both, inside the cell. `Fill` takes the space the parent gives that axis. `Start`, `Center`, and `End` keep the view at its size and place that box in the parent. There is no `Center` component. Put the view in a parent that honors both axes, such as `Grid`, and set both alignments to `Center`. `BoxView` is the colored rectangle used in the sample.
 
 Keep the Razor file small enough to read. Prefer parameters a MauiReactor user already knows, such as `Spacing`, over a new option set.
 

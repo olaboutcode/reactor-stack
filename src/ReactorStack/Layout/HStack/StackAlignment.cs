@@ -1,27 +1,27 @@
 namespace ReactorStack.Layout.HStack;
 
 /// <summary>
-/// Cross-axis alignment for a stack.
+/// Where this stack sits in its parent. Matches Maui <c>LayoutAlignment</c>.
 /// </summary>
 public enum StackAlignment
 {
     /// <summary>
-    /// Pack children at the start of the cross axis.
+    /// Pack at the start of the parent.
     /// </summary>
     Start,
 
     /// <summary>
-    /// Center children on the cross axis.
+    /// Pack at the center of the parent.
     /// </summary>
     Center,
 
     /// <summary>
-    /// Pack children at the end of the cross axis.
+    /// Pack at the end of the parent.
     /// </summary>
     End,
 
     /// <summary>
-    /// Stretch children along the cross axis.
+    /// Take the parent's size on this axis.
     /// </summary>
-    Stretch,
+    Fill,
 }

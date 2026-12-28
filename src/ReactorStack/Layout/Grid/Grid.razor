@@ -1,4 +1,4 @@
-<div @attributes="AdditionalAttributes" class="@GridClasses.Build(Columns, RowSpacing, ColumnSpacing, Class)">
+<div @attributes="AdditionalAttributes" class="@GridClasses.Build(Columns, RowSpacing, ColumnSpacing, HorizontalAlignment, VerticalAlignment, Class)">
     @ChildContent
 </div>
 
@@ -20,6 +20,18 @@
     /// </summary>
     [Parameter]
     public GridSpacing ColumnSpacing { get; set; } = GridSpacing.None;
+
+    /// <summary>
+    /// Horizontal placement of this grid in its parent. The default is <see cref="GridAlignment.Fill"/>.
+    /// </summary>
+    [Parameter]
+    public GridAlignment HorizontalAlignment { get; set; } = GridAlignment.Fill;
+
+    /// <summary>
+    /// Vertical placement of this grid in its parent. The default is <see cref="GridAlignment.Fill"/>.
+    /// </summary>
+    [Parameter]
+    public GridAlignment VerticalAlignment { get; set; } = GridAlignment.Fill;
 
     /// <summary>
     /// Extra Tailwind classes appended after the grid classes.

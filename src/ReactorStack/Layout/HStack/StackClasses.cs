@@ -5,14 +5,21 @@ namespace ReactorStack.Layout.HStack;
 /// </summary>
 internal static class StackClasses
 {
-    public static string Row(StackSpacing spacing, StackAlignment alignment, StackSpacing padding, string? extra)
+    public static string Row(
+        StackSpacing spacing,
+        StackAlignment horizontal,
+        StackAlignment vertical,
+        StackSpacing padding,
+        string? extra)
     {
         string?[] parts =
         [
-            "flex",
-            "flex-row",
+            "grid",
+            "grid-flow-col",
+            "grid-rows-1",
+            Place("justify-self", horizontal),
+            Place("self", vertical),
             Gap(spacing),
-            Align(alignment),
             Pad(padding),
             string.IsNullOrWhiteSpace(extra) ? null : extra.Trim(),
         ];
@@ -41,12 +48,12 @@ internal static class StackClasses
         _ => throw new ArgumentOutOfRangeException(nameof(spacing), spacing, "Padding is not a theme step."),
     };
 
-    private static string Align(StackAlignment alignment) => alignment switch
+    private static string Place(string kind, StackAlignment alignment) => alignment switch
     {
-        StackAlignment.Start => "items-start",
-        StackAlignment.Center => "items-center",
-        StackAlignment.End => "items-end",
-        StackAlignment.Stretch => "items-stretch",
+        StackAlignment.Start => $"{kind}-start",
+        StackAlignment.Center => $"{kind}-center",
+        StackAlignment.End => $"{kind}-end",
+        StackAlignment.Fill => $"{kind}-stretch",
         _ => throw new ArgumentOutOfRangeException(nameof(alignment), alignment, "Alignment is not a stack alignment."),
     };
 }

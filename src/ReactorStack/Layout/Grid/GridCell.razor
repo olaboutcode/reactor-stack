@@ -1,4 +1,4 @@
-<div @attributes="AdditionalAttributes" class="@Class" style="@GridClasses.CellStyle(Column, Row, ColumnSpan, RowSpan)">
+<div @attributes="AdditionalAttributes" class="@CellClass" style="@GridClasses.CellStyle(Column, Row, ColumnSpan, RowSpan)">
     @ChildContent
 </div>
 
@@ -44,4 +44,6 @@
     /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
+
+    private string CellClass => string.IsNullOrWhiteSpace(Class) ? "grid h-full w-full" : $"grid h-full w-full {Class.Trim()}";
 }

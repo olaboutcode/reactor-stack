@@ -5,7 +5,13 @@ namespace ReactorStack.Layout.Grid;
 /// </summary>
 internal static class GridClasses
 {
-    public static string Build(int columns, GridSpacing rowSpacing, GridSpacing columnSpacing, string? extra)
+    public static string Build(
+        int columns,
+        GridSpacing rowSpacing,
+        GridSpacing columnSpacing,
+        GridAlignment horizontal,
+        GridAlignment vertical,
+        string? extra)
     {
         if (columns < 1)
         {
@@ -16,6 +22,8 @@ internal static class GridClasses
         [
             "grid",
             $"grid-cols-[repeat({columns},minmax(0,1fr))]",
+            Align("justify-self", horizontal),
+            Align("self", vertical),
             Gap("y", rowSpacing),
             Gap("x", columnSpacing),
             string.IsNullOrWhiteSpace(extra) ? null : extra.Trim(),
@@ -53,6 +61,15 @@ internal static class GridClasses
         var start = index.Value + 1;
         return span == 1 ? $"{property}: {start};" : $"{property}: {start} / span {span};";
     }
+
+    private static string Align(string kind, GridAlignment alignment) => alignment switch
+    {
+        GridAlignment.Start => $"{kind}-start",
+        GridAlignment.Center => $"{kind}-center",
+        GridAlignment.End => $"{kind}-end",
+        GridAlignment.Fill => $"{kind}-stretch",
+        _ => throw new ArgumentOutOfRangeException(nameof(alignment), alignment, "Alignment is not a grid alignment."),
+    };
 
     private static string? Gap(string axis, GridSpacing spacing) => spacing switch
     {

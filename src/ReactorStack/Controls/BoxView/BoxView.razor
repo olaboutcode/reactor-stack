@@ -1,0 +1,59 @@
+<div @attributes="AdditionalAttributes" class="@BoxClasses.Build(HorizontalAlignment, VerticalAlignment, Color, CornerRadius, Width, Height, Class)" style="@BoxClasses.Style(HorizontalAlignment, VerticalAlignment, Width, Height)">
+    @ChildContent
+</div>
+
+@code {
+    /// <summary>
+    /// Fill color. The default is <see cref="BoxColor.Primary"/>.
+    /// </summary>
+    [Parameter]
+    public BoxColor Color { get; set; } = BoxColor.Primary;
+
+    /// <summary>
+    /// Corner radius. The default is <see cref="BoxRadius.None"/>, a square.
+    /// </summary>
+    [Parameter]
+    public BoxRadius CornerRadius { get; set; } = BoxRadius.None;
+
+    /// <summary>
+    /// Width request, as a CSS length. Fill without a width takes the parent's width.
+    /// </summary>
+    [Parameter]
+    public string? Width { get; set; }
+
+    /// <summary>
+    /// Height request, as a CSS length. Fill without a height takes the parent's height.
+    /// </summary>
+    [Parameter]
+    public string? Height { get; set; }
+
+    /// <summary>
+    /// Horizontal placement in the parent. The default is <see cref="BoxAlignment.Fill"/>.
+    /// </summary>
+    [Parameter]
+    public BoxAlignment HorizontalAlignment { get; set; } = BoxAlignment.Fill;
+
+    /// <summary>
+    /// Vertical placement in the parent. The default is <see cref="BoxAlignment.Fill"/>.
+    /// </summary>
+    [Parameter]
+    public BoxAlignment VerticalAlignment { get; set; } = BoxAlignment.Fill;
+
+    /// <summary>
+    /// Extra Tailwind classes appended after the box classes.
+    /// </summary>
+    [Parameter]
+    public string? Class { get; set; }
+
+    /// <summary>
+    /// Extra attributes written on the root element.
+    /// </summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    /// <summary>
+    /// Optional label drawn inside the rectangle.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

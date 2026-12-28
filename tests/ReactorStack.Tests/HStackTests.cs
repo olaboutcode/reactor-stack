@@ -5,20 +5,30 @@ namespace ReactorStack.Tests;
 public sealed class HStackTests
 {
     [Fact]
-    public void Default_is_a_stretched_row_without_gap_or_padding()
+    public void Default_fills_both_axes_in_its_parent()
     {
-        var classes = StackClasses.Row(StackSpacing.None, StackAlignment.Stretch, StackSpacing.None, null);
+        var classes = StackClasses.Row(
+            StackSpacing.None,
+            StackAlignment.Fill,
+            StackAlignment.Fill,
+            StackSpacing.None,
+            null);
 
-        Assert.Equal("flex flex-row items-stretch", classes);
+        Assert.Equal("grid grid-flow-col grid-rows-1 justify-self-stretch self-stretch", classes);
     }
 
     [Fact]
     public void Spacing_alignment_padding_and_class_map_to_theme_variables()
     {
-        var classes = StackClasses.Row(StackSpacing.Md, StackAlignment.Center, StackSpacing.Sm, " w-full ");
+        var classes = StackClasses.Row(
+            StackSpacing.Md,
+            StackAlignment.End,
+            StackAlignment.Center,
+            StackSpacing.Sm,
+            " w-full ");
 
         Assert.Equal(
-            "flex flex-row gap-[var(--spacing-md)] items-center p-[var(--spacing-sm)] w-full",
+            "grid grid-flow-col grid-rows-1 justify-self-end self-center gap-[var(--spacing-md)] p-[var(--spacing-sm)] w-full",
             classes);
     }
 
@@ -29,27 +39,50 @@ public sealed class HStackTests
     [InlineData(StackSpacing.Xl, "gap-[var(--spacing-xl)]")]
     public void Spacing_reads_the_matching_theme_step(StackSpacing spacing, string expected)
     {
-        var classes = StackClasses.Row(spacing, StackAlignment.Start, StackSpacing.None, null);
+        var classes = StackClasses.Row(spacing, StackAlignment.Fill, StackAlignment.Fill, StackSpacing.None, null);
 
         Assert.Contains(expected, classes);
     }
 
     [Theory]
-    [InlineData(StackAlignment.Start, "items-start")]
-    [InlineData(StackAlignment.Center, "items-center")]
-    [InlineData(StackAlignment.End, "items-end")]
-    [InlineData(StackAlignment.Stretch, "items-stretch")]
-    public void Vertical_alignment_sets_the_cross_axis(StackAlignment alignment, string expected)
+    [InlineData(StackAlignment.Start, "justify-self-start")]
+    [InlineData(StackAlignment.Center, "justify-self-center")]
+    [InlineData(StackAlignment.End, "justify-self-end")]
+    [InlineData(StackAlignment.Fill, "justify-self-stretch")]
+    public void Horizontal_alignment_places_the_stack_in_its_parent(StackAlignment alignment, string expected)
     {
-        var classes = StackClasses.Row(StackSpacing.None, alignment, StackSpacing.None, null);
+        var classes = StackClasses.Row(StackSpacing.None, alignment, StackAlignment.Fill, StackSpacing.None, null);
 
         Assert.Contains(expected, classes);
+        Assert.DoesNotContain("w-full", classes);
+    }
+
+    [Theory]
+    [InlineData(StackAlignment.Start, " self-start")]
+    [InlineData(StackAlignment.Center, " self-center")]
+    [InlineData(StackAlignment.End, " self-end")]
+    [InlineData(StackAlignment.Fill, " self-stretch")]
+    public void Vertical_alignment_places_the_stack_in_its_parent(StackAlignment alignment, string expected)
+    {
+        var classes = StackClasses.Row(StackSpacing.None, StackAlignment.Fill, alignment, StackSpacing.None, null);
+
+        Assert.Contains(expected, classes);
+        Assert.DoesNotContain("items-", classes);
     }
 
     [Fact]
     public void Unknown_spacing_throws()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            StackClasses.Row((StackSpacing)99, StackAlignment.Start, StackSpacing.None, null));
+            StackClasses.Row((StackSpacing)99, StackAlignment.Fill, StackAlignment.Fill, StackSpacing.None, null));
+    }
+
+    [Fact]
+    public void Unknown_alignment_throws()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            StackClasses.Row(StackSpacing.None, (StackAlignment)99, StackAlignment.Fill, StackSpacing.None, null));
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            StackClasses.Row(StackSpacing.None, StackAlignment.Fill, (StackAlignment)99, StackSpacing.None, null));
     }
 }
