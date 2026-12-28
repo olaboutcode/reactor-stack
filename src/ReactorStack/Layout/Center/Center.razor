@@ -1,0 +1,23 @@
+<div @attributes="AdditionalAttributes" class="@CenterClasses.Build(Class)">
+    @ChildContent
+</div>
+
+@code {
+    /// <summary>
+    /// Extra Tailwind classes appended after the centering classes.
+    /// </summary>
+    [Parameter]
+    public string? Class { get; set; }
+
+    /// <summary>
+    /// Extra attributes written on the root element.
+    /// </summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    /// <summary>
+    /// The child centered on both axes.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

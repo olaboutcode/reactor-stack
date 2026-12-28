@@ -9,7 +9,7 @@ Base primitives come first. Later components are composed from them and follow t
 
 The package id is `Reactor.Stack`. The root namespace is `ReactorStack`, and each folder adds a segment (`ReactorStack.Theme`). The library targets `net11.0`.
 
-`AppTheme`, `ThemeProvider`, `VStack`, `HStack`, `Grid`, and `GridCell` ship now. The other layout, controls, and overlays are the open [New Component](https://github.com/olaboutcode/reactor-stack/issues?q=is%3Aopen+label%3A%22New%20Component%22) issues.
+`AppTheme`, `ThemeProvider`, `VStack`, `HStack`, `Grid`, `GridCell`, and `Center` ship now. The other layout, controls, and overlays are the open [New Component](https://github.com/olaboutcode/reactor-stack/issues?q=is%3Aopen+label%3A%22New%20Component%22) issues.
 
 ## Structure
 
@@ -20,7 +20,7 @@ samples/ReactorStack.Web/     Blazor Web App, Interactive Server
 tests/ReactorStack.Tests/
 ```
 
-Theme types live in `Theme` (`ReactorStack.Theme`). Each component lives in its own directory under `Layout`, `Controls`, or `Overlays`, and that directory is the namespace. `VStack` is `ReactorStack.Layout.VStack`. `HStack` is `ReactorStack.Layout.HStack`. `Grid` is `ReactorStack.Layout.Grid`.
+Theme types live in `Theme` (`ReactorStack.Theme`). Each component lives in its own directory under `Layout`, `Controls`, or `Overlays`, and that directory is the namespace. `VStack` is `ReactorStack.Layout.VStack`. `HStack` is `ReactorStack.Layout.HStack`. `Grid` is `ReactorStack.Layout.Grid`. `Center` is `ReactorStack.Layout.Center`.
 
 ## Run the sample
 
@@ -28,7 +28,7 @@ Theme types live in `Theme` (`ReactorStack.Theme`). Each component lives in its 
 dotnet run --project samples/ReactorStack.Web
 ```
 
-The sample loads Tailwind from the CDN, sets Lexend as the typeface, and wraps the page in `ThemeProvider`. Related components share a page. Stacks are at `/stack`. The grid is at `/grid`.
+The sample loads Tailwind from the CDN, sets Lexend as the typeface, and wraps the page in `ThemeProvider`. Related components share a page. Stacks are at `/stack`. The grid is at `/grid`. Center is at `/center`.
 
 ```razor
 <ThemeProvider Theme="AppTheme.Default">
@@ -58,6 +58,16 @@ The sample loads Tailwind from the CDN, sets Lexend as the typeface, and wraps t
     <GridCell>Two</GridCell>
     <GridCell Column="0" Row="1" ColumnSpan="3">Three</GridCell>
 </Grid>
+```
+
+`Center` fills its parent and centers one child on both axes.
+
+```razor
+<div class="h-28">
+    <Center>
+        <div class="h-12 w-16 rounded-[var(--radius)] bg-[hsl(var(--primary))]">Box</div>
+    </Center>
+</div>
 ```
 
 `AppTheme.Default` writes HSL channels such as `--primary: 221 83% 53%`. A component reads them with Tailwind, for example `bg-[hsl(var(--primary))]`.
