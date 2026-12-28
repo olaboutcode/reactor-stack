@@ -1,0 +1,37 @@
+<style>
+    :root {
+        --primary: @Theme.Colors.Primary;
+        --primary-foreground: @Theme.Colors.PrimaryForeground;
+        --background: @Theme.Colors.Background;
+        --foreground: @Theme.Colors.Foreground;
+        --muted: @Theme.Colors.Muted;
+        --muted-foreground: @Theme.Colors.MutedForeground;
+        --border: @Theme.Colors.Border;
+        --destructive: @Theme.Colors.Destructive;
+        --spacing-xs: @Theme.Spacing.Xs;
+        --spacing-sm: @Theme.Spacing.Sm;
+        --spacing-md: @Theme.Spacing.Md;
+        --spacing-lg: @Theme.Spacing.Lg;
+        --spacing-xl: @Theme.Spacing.Xl;
+        --radius-sm: @Theme.Radius.Sm;
+        --radius: @Theme.Radius.Md;
+        --radius-lg: @Theme.Radius.Lg;
+        --radius-full: @Theme.Radius.Full;
+    }
+</style>
+
+@ChildContent
+
+@code {
+    /// <summary>
+    /// Theme written onto :root. The default is <see cref="AppTheme.Default"/>.
+    /// </summary>
+    [Parameter]
+    public AppTheme Theme { get; set; } = AppTheme.Default;
+
+    /// <summary>
+    /// Content that reads the theme variables.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

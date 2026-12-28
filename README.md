@@ -1,0 +1,49 @@
+# Reactor.Stack
+
+[![NuGet](https://img.shields.io/nuget/vpre/Reactor.Stack.svg)](https://www.nuget.org/packages/Reactor.Stack/)
+
+Blazor components with a [MauiReactor](https://github.com/adospace/reactorui-maui) shape. Layout and controls that make sense on the web stay declarative. Theme values live in C#. Tailwind reads them as CSS custom properties. A component is a small Razor file you can own and edit.
+
+The package id is `Reactor.Stack`. The root namespace is `ReactorStack`, and each folder adds a segment (`ReactorStack.Theme`). The library targets `net11.0`.
+
+`AppTheme` and `ThemeProvider` ship in this first cut. Layout, controls, and overlays are the open [New Component](https://github.com/olaboutcode/reactor-stack/issues?q=is%3Aopen+label%3A%22New%20Component%22) issues.
+
+## Structure
+
+```
+ReactorStack.slnx
+src/ReactorStack/             packable Razor class library
+samples/ReactorStack.Web/     Blazor Web App, Interactive Server
+tests/ReactorStack.Tests/
+```
+
+Components land in `Layout`, `Controls`, and `Overlays`. Theme types live in `Theme`. The namespace matches that folder: `ReactorStack.Layout`, `ReactorStack.Controls`, `ReactorStack.Overlays`, and `ReactorStack.Theme`.
+
+## Run the sample
+
+```bash
+dotnet run --project samples/ReactorStack.Web
+```
+
+The sample loads Tailwind from the CDN and wraps the page in `ThemeProvider`.
+
+```razor
+<ThemeProvider Theme="AppTheme.Default">
+    @Body
+</ThemeProvider>
+```
+
+`AppTheme.Default` writes HSL channels such as `--primary: 221 83% 53%`. A component reads them with Tailwind, for example `bg-[hsl(var(--primary))]`.
+
+## Build
+
+Warnings fail the library and the test project. The sample is not a gate.
+
+```bash
+dotnet test tests/ReactorStack.Tests/ReactorStack.Tests.csproj -c Release --nologo
+dotnet build samples/ReactorStack.Web/ReactorStack.Web.csproj -c Release --nologo
+```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
