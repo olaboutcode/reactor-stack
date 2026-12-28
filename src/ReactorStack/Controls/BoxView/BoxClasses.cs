@@ -1,7 +1,5 @@
 using System.Globalization;
 
-using ReactorStack;
-
 namespace ReactorStack.Controls.BoxView;
 
 /// <summary>

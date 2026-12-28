@@ -1,5 +1,3 @@
-using ReactorStack;
-
 namespace ReactorStack.Layout.ScrollView;
 
 /// <summary>
