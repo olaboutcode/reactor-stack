@@ -20,7 +20,7 @@ samples/ReactorStack.Web/     Blazor Web App, Interactive Server
 tests/ReactorStack.Tests/
 ```
 
-Theme types live in `Theme` (`ReactorStack.Theme`). Each component lives in its own directory under `Layout`, `Controls`, or `Overlays`, and that directory is the namespace. `VStack` is `ReactorStack.Layout.VStack`. `HStack` is `ReactorStack.Layout.HStack`. `Grid` is `ReactorStack.Layout.Grid`. `ScrollView` is `ReactorStack.Layout.ScrollView`. `BoxView` is `ReactorStack.Controls.BoxView`.
+Theme types live in `Theme` (`ReactorStack.Theme`). `LayoutOptions` and `LayoutAlignment` live in `Primitives` (`ReactorStack.Primitives`). Each component lives in its own directory under `Layout`, `Controls`, or `Overlays`, and that directory is the namespace. `VStack` is `ReactorStack.Layout.VStack`. `HStack` is `ReactorStack.Layout.HStack`. `Grid` is `ReactorStack.Layout.Grid`. `ScrollView` is `ReactorStack.Layout.ScrollView`. `BoxView` is `ReactorStack.Controls.BoxView`.
 
 ## Run the sample
 

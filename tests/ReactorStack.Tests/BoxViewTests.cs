@@ -1,4 +1,4 @@
-using ReactorStack;
+using ReactorStack.Primitives;
 using ReactorStack.Controls.BoxView;
 
 namespace ReactorStack.Tests;

@@ -1,4 +1,4 @@
-using ReactorStack;
+using ReactorStack.Primitives;
 using ReactorStack.Layout.HStack;
 
 namespace ReactorStack.Tests;

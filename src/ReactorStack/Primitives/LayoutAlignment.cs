@@ -1,4 +1,4 @@
-namespace ReactorStack;
+namespace ReactorStack.Primitives;
 
 /// <summary>
 /// Where a view sits on one axis. This is Maui <c>LayoutAlignment</c>.

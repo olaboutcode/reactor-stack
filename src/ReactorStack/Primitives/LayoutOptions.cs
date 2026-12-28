@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace ReactorStack;
+namespace ReactorStack.Primitives;
 
 /// <summary>
 /// Alignment and expansion for one axis. This is Maui <c>LayoutOptions</c>.
