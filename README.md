@@ -9,7 +9,7 @@ Base primitives come first. Later components are composed from them and follow t
 
 The package id is `Reactor.Stack`. The root namespace is `ReactorStack`, and each folder adds a segment (`ReactorStack.Theme`). The library targets `net11.0`.
 
-`AppTheme`, `ThemeProvider`, `VStack`, `HStack`, `Grid`, `GridCell`, and `BoxView` ship now. The other layout, controls, and overlays are the open [New Component](https://github.com/olaboutcode/reactor-stack/issues?q=is%3Aopen+label%3A%22New%20Component%22) issues.
+`AppTheme`, `ThemeProvider`, `VStack`, `HStack`, `Grid`, `GridCell`, `ScrollView`, and `BoxView` ship now. The other layout, controls, and overlays are the open [New Component](https://github.com/olaboutcode/reactor-stack/issues?q=is%3Aopen+label%3A%22New%20Component%22) issues.
 
 ## Structure
 
@@ -20,7 +20,7 @@ samples/ReactorStack.Web/     Blazor Web App, Interactive Server
 tests/ReactorStack.Tests/
 ```
 
-Theme types live in `Theme` (`ReactorStack.Theme`). Each component lives in its own directory under `Layout`, `Controls`, or `Overlays`, and that directory is the namespace. `VStack` is `ReactorStack.Layout.VStack`. `HStack` is `ReactorStack.Layout.HStack`. `Grid` is `ReactorStack.Layout.Grid`. `BoxView` is `ReactorStack.Controls.BoxView`.
+Theme types live in `Theme` (`ReactorStack.Theme`). Each component lives in its own directory under `Layout`, `Controls`, or `Overlays`, and that directory is the namespace. `VStack` is `ReactorStack.Layout.VStack`. `HStack` is `ReactorStack.Layout.HStack`. `Grid` is `ReactorStack.Layout.Grid`. `ScrollView` is `ReactorStack.Layout.ScrollView`. `BoxView` is `ReactorStack.Controls.BoxView`.
 
 ## Run the sample
 
@@ -28,7 +28,7 @@ Theme types live in `Theme` (`ReactorStack.Theme`). Each component lives in its 
 dotnet run --project samples/ReactorStack.Web
 ```
 
-The sample loads Tailwind from the CDN, sets Lexend as the typeface, and wraps the page in `ThemeProvider`. Related components share a page. Stacks are at `/stack`. The grid is at `/grid`.
+The sample loads Tailwind from the CDN, sets Lexend as the typeface, and wraps the page in `ThemeProvider`. Related components share a page. Stacks are at `/stack`. The grid is at `/grid`. The scroll view is at `/scroll`.
 
 ```razor
 <ThemeProvider Theme="AppTheme.Default">
@@ -52,7 +52,18 @@ The sample loads Tailwind from the CDN, sets Lexend as the typeface, and wraps t
 </Grid>
 ```
 
-`Grid` places children in column order. `RowSpacing` and `ColumnSpacing` read the theme scale. `GridCell` sets a zero-based row and column, plus a span. `/stack` and `/grid` show every spacing, alignment, padding, column count, gap, and span.
+`ScrollView` scrolls one child. `Orientation` is `Vertical` by default, or `Horizontal`, `Both`, or `Neither`. A vertical scroll lets the child grow taller than the viewport and keeps the width inside it. A horizontal scroll lets the child grow wider and keeps the height inside it. `Neither` clips and does not scroll. `HorizontalScrollBarVisibility` and `VerticalScrollBarVisibility` are `Default`, `Always`, or `Never`. `Never` hides the bar and still scrolls. `ScrollX`, `ScrollY`, and `ContentSize` follow the browser. `Scrolled` fires for a user scroll and for `ScrollToAsync`. `ScrollToAsync` moves to a pixel position, or brings an element to `MakeVisible`, `Start`, `Center`, or `End`. Give the scrolling axis a size, or the scroll view grows with its child and does not scroll. `Padding` reads the theme scale and insets the scrollport.
+
+```razor
+<ScrollView Class="h-40">
+    <VStack Spacing="StackSpacing.Md">
+        <BoxView CornerRadius="BoxRadius.Md" Height="2.5rem" />
+        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="2.5rem" />
+    </VStack>
+</ScrollView>
+```
+
+`Grid` places children in column order. `RowSpacing` and `ColumnSpacing` read the theme scale. `GridCell` sets a zero-based row and column, plus a span. `/stack`, `/grid`, and `/scroll` show every spacing, alignment, padding, column count, gap, span, and scroll orientation.
 
 ```razor
 <Grid Columns="3" RowSpacing="GridSpacing.Md" ColumnSpacing="GridSpacing.Md">

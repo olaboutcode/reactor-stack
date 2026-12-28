@@ -21,7 +21,7 @@ Use the Maui or MauiReactor name when the web mapping is direct: `VStack`, `HSta
 
 One public type per file. The file name matches the type.
 
-Leave out a Maui type that has no honest web equivalent. Shells, platform gestures, and native pickers that are not HTML stay out until an issue says otherwise.
+Leave out a Maui type that does not make sense on the web. Shells, platform gestures, and native pickers that are not HTML stay out until an issue says otherwise. This applies to every component, current and future.
 
 ## Theme
 
@@ -31,11 +31,13 @@ Color values omit the `hsl()` wrapper. Spacing and radius values are CSS lengths
 
 ## Components
 
-A new component starts as a GitHub issue titled `Add <Component>`. The issue names the Maui or MauiReactor analogue, the file path, and the behavior. Implement that issue. Do not add a component so a sample page can be written.
+Check every component against the Maui API docs for that component. This applies to the components that already ship and to every component added later. Read those docs before writing or changing the component. Implement only the documented APIs and features that make sense on the web. Do not ship a subset of those. Leave out a member that does not make sense on the web, such as a platform handler hook or a native-only type.
 
-The sample shows a behavior the library already has. Related components share a page. Stacks are on `/stack` (`Components/Pages/Stack.razor`). `Grid` and `GridCell` are on `/grid` (`Components/Pages/GridPage.razor`). A page shows every visual option of the components on it. Add a family page with the first component in that family. The home page links to the pages that exist.
+A new component starts as a GitHub issue titled `Add <Component>`. The issue names the Maui or MauiReactor analogue, the file path, and the behavior. Implement the issue. Do not add a component so a sample page can be written.
 
-`HorizontalAlignment` and `VerticalAlignment` match Maui `HorizontalOptions` and `VerticalOptions` on that view: `Start`, `Center`, `End`, and `Fill`. The default is `Fill`. Tailwind is only the class layer: horizontal is `justify-self-*`, vertical is `self-*`. A `VStack` honors horizontal options on its children and stacks from the top. An `HStack` honors vertical options on its children and stacks from the start. A `Grid` honors both, inside the cell. `Fill` takes the space the parent gives that axis. `Start`, `Center`, and `End` keep the view at its size and place that box in the parent. There is no `Center` component. Put the view in a parent that honors both axes, such as `Grid`, and set both alignments to `Center`. `BoxView` is the colored rectangle used in the sample.
+The sample shows a behavior the library already has. Related components share a page. Stacks are on `/stack` (`Components/Pages/Stack.razor`). `Grid` and `GridCell` are on `/grid` (`Components/Pages/GridPage.razor`). `ScrollView` is on `/scroll` (`Components/Pages/ScrollPage.razor`). A page shows every visual option of the components on it. Add a family page with the first component in that family. The home page links to the pages that exist.
+
+`HorizontalAlignment` and `VerticalAlignment` match Maui `HorizontalOptions` and `VerticalOptions` on that view: `Start`, `Center`, `End`, and `Fill`. The default is `Fill`. Tailwind is only the class layer: horizontal is `justify-self-*`, vertical is `self-*`. A `VStack` honors horizontal options on its children and stacks from the top. An `HStack` honors vertical options on its children and stacks from the start. A `Grid` honors both, inside the cell. `Fill` takes the space the parent gives that axis. `Start`, `Center`, and `End` keep the view at its size and place that box in the parent. There is no `Center` component. Put the view in a parent that honors both axes, such as `Grid`, and set both alignments to `Center`. `BoxView` is the colored rectangle used in the sample. `ScrollView` scrolls one child. `Orientation` is `Vertical` by default, or `Horizontal`, `Both`, or `Neither`. A vertical scroll lets the child grow taller than the viewport. A horizontal scroll lets it grow wider. `Neither` clips and ignores `ScrollToAsync`. `HorizontalScrollBarVisibility` and `VerticalScrollBarVisibility` are `Default`, `Always`, or `Never`. `ScrollX`, `ScrollY`, and `ContentSize` follow the browser. `Scrolled` reports user and programmatic scrolls. `ScrollToAsync` scrolls to a position or to an element (`MakeVisible`, `Start`, `Center`, `End`). The viewport needs a size on the scrolling axis, or the scroll view grows with its child.
 
 Keep the Razor file small enough to read. Prefer parameters a MauiReactor user already knows, such as `Spacing`, over a new option set.
 
@@ -74,7 +76,7 @@ Leave each doc describing the behavior the code now has.
 
 ## Changes
 
-A component starts as a GitHub issue. Read the issue before editing.
+A component starts as a GitHub issue. Before editing, read the Maui API docs for the component you are writing or changing, then read the issue. Both rules apply to every component, current and future: check the Maui API docs, and implement only the APIs and features that make sense on the web. Do not ship a subset of those.
 
 Create a branch from `main` named `{issue}-{slug}`, for example `1-add-vstack`. Do the work on that branch. `main` stays free of the unmerged work.
 
