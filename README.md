@@ -9,7 +9,7 @@ Base primitives come first. Later components are composed from them and follow t
 
 The package id is `Reactor.Stack`. The root namespace is `ReactorStack`, and each folder adds a segment (`ReactorStack.Theme`). The library targets `net11.0`.
 
-`AppTheme`, `ThemeProvider`, and `VStack` ship now. The other layout, controls, and overlays are the open [New Component](https://github.com/olaboutcode/reactor-stack/issues?q=is%3Aopen+label%3A%22New%20Component%22) issues.
+`AppTheme`, `ThemeProvider`, `VStack`, and `HStack` ship now. The other layout, controls, and overlays are the open [New Component](https://github.com/olaboutcode/reactor-stack/issues?q=is%3Aopen+label%3A%22New%20Component%22) issues.
 
 ## Structure
 
@@ -20,7 +20,7 @@ samples/ReactorStack.Web/     Blazor Web App, Interactive Server
 tests/ReactorStack.Tests/
 ```
 
-Theme types live in `Theme` (`ReactorStack.Theme`). Each component lives in its own directory under `Layout`, `Controls`, or `Overlays`, and that directory is the namespace. `VStack` is `ReactorStack.Layout.VStack`.
+Theme types live in `Theme` (`ReactorStack.Theme`). Each component lives in its own directory under `Layout`, `Controls`, or `Overlays`, and that directory is the namespace. `VStack` is `ReactorStack.Layout.VStack`. `HStack` is `ReactorStack.Layout.HStack`.
 
 ## Run the sample
 
@@ -36,11 +36,15 @@ The sample loads Tailwind from the CDN, sets Lexend as the typeface, and wraps t
 </ThemeProvider>
 ```
 
-`VStack` stacks its children vertically. `Spacing` and `Padding` read the theme scale.
+`VStack` stacks its children vertically. `HStack` stacks them horizontally. `Spacing` and `Padding` read the theme scale. Each stack owns those types in its own namespace.
 
 ```razor
 <VStack Spacing="StackSpacing.Sm" HorizontalAlignment="StackAlignment.Start">
     <h1>ReactorStack</h1>
+    <HStack Spacing="StackSpacing.Md" VerticalAlignment="StackAlignment.Center">
+        <span>Layout</span>
+        <span>Controls</span>
+    </HStack>
 </VStack>
 ```
 

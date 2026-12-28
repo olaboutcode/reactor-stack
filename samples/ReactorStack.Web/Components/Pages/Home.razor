@@ -1,12 +1,21 @@
 @page "/"
+@using HStackSpacing = ReactorStack.Layout.HStack.StackSpacing
+@using HStackAlignment = ReactorStack.Layout.HStack.StackAlignment
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+@using VStackAlignment = ReactorStack.Layout.VStack.StackAlignment
 
 <PageTitle>ReactorStack</PageTitle>
 
 <main>
-    <VStack Spacing="StackSpacing.Sm" HorizontalAlignment="StackAlignment.Start" Class="mx-auto max-w-2xl px-6 py-16">
+    <VStack Spacing="VStackSpacing.Sm" HorizontalAlignment="VStackAlignment.Start" Class="mx-auto max-w-2xl px-6 py-16">
         <h1 class="text-3xl font-semibold tracking-tight">ReactorStack</h1>
         <p class="text-[hsl(var(--muted-foreground))]">
             Maui and MauiReactor layout, mapped to Blazor. Colors, spacing, and radii come from AppTheme.
         </p>
+        <HStack Spacing="HStackSpacing.Md" VerticalAlignment="HStackAlignment.Center" Class="text-sm text-[hsl(var(--muted-foreground))]">
+            <span>Layout</span>
+            <span>Controls</span>
+            <span>Overlays</span>
+        </HStack>
     </VStack>
 </main>
