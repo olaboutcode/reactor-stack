@@ -39,6 +39,8 @@ Keep the Razor file small enough to read. Prefer parameters a MauiReactor user a
 
 Warnings fail the library and the test project. `Directory.Build.targets` sets that after `IsPackable` and `IsTestProject` are known. The sample is excluded.
 
+`.github/workflows/ci.yml` runs those two commands on `ubuntu-latest` with the `11.0.x` SDK. It runs on push, pull request, and `workflow_dispatch`. `.github/workflows/release.yml` packs `src/ReactorStack` when a `v*` tag is pushed, pushes the package to nuget.org and GitHub Packages, and opens a GitHub release. The tag name without the leading `v` is the package version.
+
 ```bash
 dotnet test tests/ReactorStack.Tests/ReactorStack.Tests.csproj -c Release --nologo
 dotnet build samples/ReactorStack.Web/ReactorStack.Web.csproj -c Release --nologo
