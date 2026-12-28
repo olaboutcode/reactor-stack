@@ -1,10 +1,9 @@
 ﻿@inherits LayoutComponentBase
-@using HStackSpacing = ReactorStack.Layout.HStack.StackSpacing
 
 <ThemeProvider Theme="AppTheme.Default">
     <div class="min-h-dvh">
         <header class="border-b border-[hsl(var(--border))]">
-            <HStack Spacing="HStackSpacing.Lg" Class="mx-auto max-w-2xl px-6 py-4">
+            <div class="mx-auto flex max-w-2xl flex-wrap items-center gap-[var(--spacing-lg)] px-6 py-4">
                 <NavLink href="" Match="NavLinkMatch.All" class="text-sm font-medium text-[hsl(var(--muted-foreground))]" ActiveClass="text-[hsl(var(--foreground))]">
                     ReactorStack
                 </NavLink>
@@ -20,7 +19,10 @@
                 <NavLink href="border" class="text-sm font-medium text-[hsl(var(--muted-foreground))]" ActiveClass="text-[hsl(var(--foreground))]">
                     Border
                 </NavLink>
-            </HStack>
+                <NavLink href="button" class="text-sm font-medium text-[hsl(var(--muted-foreground))]" ActiveClass="text-[hsl(var(--foreground))]">
+                    Button
+                </NavLink>
+            </div>
         </header>
         @Body
     </div>

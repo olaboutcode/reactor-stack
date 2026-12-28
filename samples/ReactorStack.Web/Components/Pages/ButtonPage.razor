@@ -1,0 +1,60 @@
+@page "/button"
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+
+<PageTitle>Button</PageTitle>
+
+<main>
+    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="VStackSpacing.Sm">
+            <h1 class="text-3xl font-semibold tracking-tight">Button</h1>
+            <p class="text-[hsl(var(--muted-foreground))]">
+                Text labels the button. Child content labels it when Text is unset. The theme paints the button. OnClicked runs on click. IsEnabled false disables it.
+            </p>
+            <p id="clicks" class="text-sm font-medium">Clicks @_clicks</p>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Text</h2>
+            <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
+                <Button Text="Save" OnClicked="Count" />
+                <Button Text="Save" OnClicked="Count">Child</Button>
+            </div>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Child content</h2>
+            <Button OnClicked="Count">
+                <span>Label</span>
+            </Button>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Enabled</h2>
+            <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
+                <Button Text="On" OnClicked="Count" />
+                <Button Text="Off" IsEnabled="false" OnClicked="Count" />
+            </div>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Alignment</h2>
+            <Grid Columns="* *" Rows="* *" Class="h-40">
+                <Button Text="Start" HStart VStart />
+                <Button Text="End" HEnd VStart />
+                <Button Text="Center" Center />
+                <Button Text="Fill" HFill VEnd />
+            </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Size</h2>
+            <Button Text="Wide" Width="12rem" Height="3rem" OnClicked="Count" />
+        </VStack>
+    </VStack>
+</main>
+
+@code {
+    private int _clicks;
+
+    private void Count() => _clicks++;
+}
