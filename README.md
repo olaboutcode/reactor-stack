@@ -28,7 +28,7 @@ Theme types live in `Theme` (`ReactorStack.Theme`). Each component lives in its 
 dotnet run --project samples/ReactorStack.Web
 ```
 
-The sample loads Tailwind from the CDN and wraps the page in `ThemeProvider`.
+The sample loads Tailwind from the CDN, sets Lexend as the typeface, and wraps the page in `ThemeProvider`.
 
 ```razor
 <ThemeProvider Theme="AppTheme.Default">
