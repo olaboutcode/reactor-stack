@@ -39,13 +39,15 @@ The sample loads Tailwind from the CDN, sets Lexend as the typeface, and wraps t
 `VStack` stacks its children vertically. `HStack` stacks them horizontally. `Spacing` and `Padding` read the theme scale. Each stack owns those types in its own namespace.
 
 ```razor
-<VStack Spacing="StackSpacing.Sm" HorizontalAlignment="StackAlignment.Start">
-    <h1>ReactorStack</h1>
-    <HStack Spacing="StackSpacing.Md" VerticalAlignment="StackAlignment.Center">
-        <span>Layout</span>
-        <span>Controls</span>
-    </HStack>
+<VStack Spacing="StackSpacing.Md" HorizontalAlignment="StackAlignment.Start">
+    <div class="h-14 w-40 rounded-[var(--radius)] bg-[hsl(var(--primary))]">Primary</div>
+    <div class="h-14 w-40 rounded-[var(--radius)] bg-[hsl(var(--muted))]">Muted</div>
 </VStack>
+
+<HStack Spacing="StackSpacing.Md" VerticalAlignment="StackAlignment.Center">
+    <div class="h-16 w-24 rounded-[var(--radius)] bg-[hsl(var(--primary))]">Primary</div>
+    <div class="h-16 w-24 rounded-[var(--radius)] bg-[hsl(var(--muted))]">Muted</div>
+</HStack>
 ```
 
 `AppTheme.Default` writes HSL channels such as `--primary: 221 83% 53%`. A component reads them with Tailwind, for example `bg-[hsl(var(--primary))]`.
