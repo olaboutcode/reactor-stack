@@ -1,0 +1,41 @@
+<div @attributes="AdditionalAttributes" class="@GridClasses.Build(Columns, RowSpacing, ColumnSpacing, Class)">
+    @ChildContent
+</div>
+
+@code {
+    /// <summary>
+    /// Number of columns. Children flow across a row, then onto the next. The default is 1.
+    /// </summary>
+    [Parameter]
+    public int Columns { get; set; } = 1;
+
+    /// <summary>
+    /// Gap between rows. The default is <see cref="GridSpacing.None"/>.
+    /// </summary>
+    [Parameter]
+    public GridSpacing RowSpacing { get; set; } = GridSpacing.None;
+
+    /// <summary>
+    /// Gap between columns. The default is <see cref="GridSpacing.None"/>.
+    /// </summary>
+    [Parameter]
+    public GridSpacing ColumnSpacing { get; set; } = GridSpacing.None;
+
+    /// <summary>
+    /// Extra Tailwind classes appended after the grid classes.
+    /// </summary>
+    [Parameter]
+    public string? Class { get; set; }
+
+    /// <summary>
+    /// Extra attributes written on the root element.
+    /// </summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    /// <summary>
+    /// Children placed in column order.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

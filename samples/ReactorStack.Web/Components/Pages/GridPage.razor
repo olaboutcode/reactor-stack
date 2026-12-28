@@ -1,0 +1,25 @@
+@page "/grid"
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+@using VStackAlignment = ReactorStack.Layout.VStack.StackAlignment
+
+<PageTitle>Grid</PageTitle>
+
+<main>
+    <VStack Spacing="VStackSpacing.Xl" HorizontalAlignment="VStackAlignment.Start" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="VStackSpacing.Sm">
+            <h1 class="text-3xl font-semibold tracking-tight">Grid</h1>
+            <p class="text-[hsl(var(--muted-foreground))]">
+                Three columns. Row and column gaps read the theme scale.
+            </p>
+        </VStack>
+
+        <Grid Columns="3" RowSpacing="GridSpacing.Lg" ColumnSpacing="GridSpacing.Md">
+            <div class="flex h-16 items-center justify-center rounded-[var(--radius)] bg-[hsl(var(--primary))] text-sm font-medium text-[hsl(var(--primary-foreground))]">One</div>
+            <div class="flex h-16 items-center justify-center rounded-[var(--radius)] bg-[hsl(var(--muted))] text-sm font-medium text-[hsl(var(--foreground))]">Two</div>
+            <div class="flex h-16 items-center justify-center rounded-[var(--radius)] bg-[hsl(var(--foreground))] text-sm font-medium text-[hsl(var(--background))]">Three</div>
+            <div class="flex h-16 items-center justify-center rounded-[var(--radius)] bg-[hsl(var(--foreground))] text-sm font-medium text-[hsl(var(--background))]">Four</div>
+            <div class="flex h-16 items-center justify-center rounded-[var(--radius)] bg-[hsl(var(--muted))] text-sm font-medium text-[hsl(var(--foreground))]">Five</div>
+            <div class="flex h-16 items-center justify-center rounded-[var(--radius)] bg-[hsl(var(--primary))] text-sm font-medium text-[hsl(var(--primary-foreground))]">Six</div>
+        </Grid>
+    </VStack>
+</main>
