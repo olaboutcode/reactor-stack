@@ -1,0 +1,47 @@
+<div @attributes="AdditionalAttributes" class="@Class" style="@GridClasses.CellStyle(Column, Row, ColumnSpan, RowSpan)">
+    @ChildContent
+</div>
+
+@code {
+    /// <summary>
+    /// Zero-based column. Leave unset and the cell flows with the other children.
+    /// </summary>
+    [Parameter]
+    public int? Column { get; set; }
+
+    /// <summary>
+    /// Zero-based row. Leave unset and the cell flows with the other children.
+    /// </summary>
+    [Parameter]
+    public int? Row { get; set; }
+
+    /// <summary>
+    /// How many columns this cell covers. The default is 1.
+    /// </summary>
+    [Parameter]
+    public int ColumnSpan { get; set; } = 1;
+
+    /// <summary>
+    /// How many rows this cell covers. The default is 1.
+    /// </summary>
+    [Parameter]
+    public int RowSpan { get; set; } = 1;
+
+    /// <summary>
+    /// Extra classes on the cell.
+    /// </summary>
+    [Parameter]
+    public string? Class { get; set; }
+
+    /// <summary>
+    /// Extra attributes written on the cell.
+    /// </summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    /// <summary>
+    /// Content placed in this cell.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

@@ -11,25 +11,255 @@
         <VStack Spacing="VStackSpacing.Sm">
             <h1 class="text-3xl font-semibold tracking-tight">Stack</h1>
             <p class="text-[hsl(var(--muted-foreground))]">
-                VStack and HStack. Spacing reads the theme scale.
+                Every spacing step, alignment, and padding for VStack and HStack.
             </p>
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">VStack</h2>
-            <VStack Spacing="VStackSpacing.Md" HorizontalAlignment="VStackAlignment.Start">
-                <div class="flex h-14 w-40 items-center rounded-[var(--radius)] bg-[hsl(var(--primary))] px-4 text-sm font-medium text-[hsl(var(--primary-foreground))]">Primary</div>
-                <div class="flex h-14 w-40 items-center rounded-[var(--radius)] bg-[hsl(var(--muted))] px-4 text-sm font-medium text-[hsl(var(--foreground))]">Muted</div>
-                <div class="flex h-14 w-40 items-center rounded-[var(--radius)] bg-[hsl(var(--foreground))] px-4 text-sm font-medium text-[hsl(var(--background))]">Foreground</div>
-            </VStack>
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">VStack spacing</h2>
+            <HStack Spacing="HStackSpacing.Lg" VerticalAlignment="HStackAlignment.Start" Class="flex-wrap">
+                <VStack Spacing="VStackSpacing.Xs" HorizontalAlignment="VStackAlignment.Start">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
+                    <VStack Spacing="VStackSpacing.None">
+                        <DemoBox Class="h-10 w-16">A</DemoBox>
+                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-16">B</DemoBox>
+                    </VStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs" HorizontalAlignment="VStackAlignment.Start">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Xs</span>
+                    <VStack Spacing="VStackSpacing.Xs">
+                        <DemoBox Class="h-10 w-16">A</DemoBox>
+                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-16">B</DemoBox>
+                    </VStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs" HorizontalAlignment="VStackAlignment.Start">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Sm</span>
+                    <VStack Spacing="VStackSpacing.Sm">
+                        <DemoBox Class="h-10 w-16">A</DemoBox>
+                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-16">B</DemoBox>
+                    </VStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs" HorizontalAlignment="VStackAlignment.Start">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Md</span>
+                    <VStack Spacing="VStackSpacing.Md">
+                        <DemoBox Class="h-10 w-16">A</DemoBox>
+                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-16">B</DemoBox>
+                    </VStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs" HorizontalAlignment="VStackAlignment.Start">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Lg</span>
+                    <VStack Spacing="VStackSpacing.Lg">
+                        <DemoBox Class="h-10 w-16">A</DemoBox>
+                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-16">B</DemoBox>
+                    </VStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs" HorizontalAlignment="VStackAlignment.Start">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Xl</span>
+                    <VStack Spacing="VStackSpacing.Xl">
+                        <DemoBox Class="h-10 w-16">A</DemoBox>
+                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-16">B</DemoBox>
+                    </VStack>
+                </VStack>
+            </HStack>
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">HStack</h2>
-            <HStack Spacing="HStackSpacing.Md" VerticalAlignment="HStackAlignment.Center">
-                <div class="flex h-16 w-24 items-center justify-center rounded-[var(--radius)] bg-[hsl(var(--primary))] text-sm font-medium text-[hsl(var(--primary-foreground))]">Primary</div>
-                <div class="flex h-16 w-24 items-center justify-center rounded-[var(--radius)] bg-[hsl(var(--muted))] text-sm font-medium text-[hsl(var(--foreground))]">Muted</div>
-                <div class="flex h-16 w-24 items-center justify-center rounded-[var(--radius)] bg-[hsl(var(--foreground))] text-sm font-medium text-[hsl(var(--background))]">Foreground</div>
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">VStack alignment</h2>
+            <HStack Spacing="HStackSpacing.Lg" VerticalAlignment="HStackAlignment.Start" Class="flex-wrap">
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Start</span>
+                    <VStack HorizontalAlignment="VStackAlignment.Start" Spacing="VStackSpacing.Sm" Class="w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <DemoBox Class="h-8 w-12">A</DemoBox>
+                        <DemoBox Tone="DemoTone.Foreground" Class="h-8 w-20">B</DemoBox>
+                    </VStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Center</span>
+                    <VStack HorizontalAlignment="VStackAlignment.Center" Spacing="VStackSpacing.Sm" Class="w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <DemoBox Class="h-8 w-12">A</DemoBox>
+                        <DemoBox Tone="DemoTone.Foreground" Class="h-8 w-20">B</DemoBox>
+                    </VStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">End</span>
+                    <VStack HorizontalAlignment="VStackAlignment.End" Spacing="VStackSpacing.Sm" Class="w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <DemoBox Class="h-8 w-12">A</DemoBox>
+                        <DemoBox Tone="DemoTone.Foreground" Class="h-8 w-20">B</DemoBox>
+                    </VStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Stretch</span>
+                    <VStack HorizontalAlignment="VStackAlignment.Stretch" Spacing="VStackSpacing.Sm" Class="w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <DemoBox Class="h-8">A</DemoBox>
+                        <DemoBox Tone="DemoTone.Foreground" Class="h-8">B</DemoBox>
+                    </VStack>
+                </VStack>
+            </HStack>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">VStack padding</h2>
+            <HStack Spacing="HStackSpacing.Lg" VerticalAlignment="HStackAlignment.Start" Class="flex-wrap">
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
+                    <VStack Padding="VStackSpacing.None" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <DemoBox Class="h-8 w-14">A</DemoBox>
+                    </VStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Xs</span>
+                    <VStack Padding="VStackSpacing.Xs" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <DemoBox Class="h-8 w-14">A</DemoBox>
+                    </VStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Sm</span>
+                    <VStack Padding="VStackSpacing.Sm" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <DemoBox Class="h-8 w-14">A</DemoBox>
+                    </VStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Md</span>
+                    <VStack Padding="VStackSpacing.Md" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <DemoBox Class="h-8 w-14">A</DemoBox>
+                    </VStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Lg</span>
+                    <VStack Padding="VStackSpacing.Lg" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <DemoBox Class="h-8 w-14">A</DemoBox>
+                    </VStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Xl</span>
+                    <VStack Padding="VStackSpacing.Xl" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <DemoBox Class="h-8 w-14">A</DemoBox>
+                    </VStack>
+                </VStack>
+            </HStack>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">HStack spacing</h2>
+            <HStack Spacing="HStackSpacing.Lg" VerticalAlignment="HStackAlignment.Start" Class="flex-wrap">
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
+                    <HStack Spacing="HStackSpacing.None">
+                        <DemoBox Class="h-10 w-10">A</DemoBox>
+                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-10">B</DemoBox>
+                    </HStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Xs</span>
+                    <HStack Spacing="HStackSpacing.Xs">
+                        <DemoBox Class="h-10 w-10">A</DemoBox>
+                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-10">B</DemoBox>
+                    </HStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Sm</span>
+                    <HStack Spacing="HStackSpacing.Sm">
+                        <DemoBox Class="h-10 w-10">A</DemoBox>
+                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-10">B</DemoBox>
+                    </HStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Md</span>
+                    <HStack Spacing="HStackSpacing.Md">
+                        <DemoBox Class="h-10 w-10">A</DemoBox>
+                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-10">B</DemoBox>
+                    </HStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Lg</span>
+                    <HStack Spacing="HStackSpacing.Lg">
+                        <DemoBox Class="h-10 w-10">A</DemoBox>
+                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-10">B</DemoBox>
+                    </HStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Xl</span>
+                    <HStack Spacing="HStackSpacing.Xl">
+                        <DemoBox Class="h-10 w-10">A</DemoBox>
+                        <DemoBox Tone="DemoTone.Muted" Class="h-10 w-10">B</DemoBox>
+                    </HStack>
+                </VStack>
+            </HStack>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">HStack alignment</h2>
+            <HStack Spacing="HStackSpacing.Lg" VerticalAlignment="HStackAlignment.Start" Class="flex-wrap">
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Start</span>
+                    <HStack VerticalAlignment="HStackAlignment.Start" Spacing="HStackSpacing.Sm" Class="h-24 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <DemoBox Class="h-8 w-10">A</DemoBox>
+                        <DemoBox Tone="DemoTone.Foreground" Class="h-16 w-10">B</DemoBox>
+                    </HStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Center</span>
+                    <HStack VerticalAlignment="HStackAlignment.Center" Spacing="HStackSpacing.Sm" Class="h-24 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <DemoBox Class="h-8 w-10">A</DemoBox>
+                        <DemoBox Tone="DemoTone.Foreground" Class="h-16 w-10">B</DemoBox>
+                    </HStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">End</span>
+                    <HStack VerticalAlignment="HStackAlignment.End" Spacing="HStackSpacing.Sm" Class="h-24 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <DemoBox Class="h-8 w-10">A</DemoBox>
+                        <DemoBox Tone="DemoTone.Foreground" Class="h-16 w-10">B</DemoBox>
+                    </HStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Stretch</span>
+                    <HStack VerticalAlignment="HStackAlignment.Stretch" Spacing="HStackSpacing.Sm" Class="h-24 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <DemoBox Class="w-10">A</DemoBox>
+                        <DemoBox Tone="DemoTone.Foreground" Class="w-10">B</DemoBox>
+                    </HStack>
+                </VStack>
+            </HStack>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">HStack padding</h2>
+            <HStack Spacing="HStackSpacing.Lg" VerticalAlignment="HStackAlignment.Start" Class="flex-wrap">
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
+                    <HStack Padding="HStackSpacing.None" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <DemoBox Class="h-8 w-10">A</DemoBox>
+                    </HStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Xs</span>
+                    <HStack Padding="HStackSpacing.Xs" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <DemoBox Class="h-8 w-10">A</DemoBox>
+                    </HStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Sm</span>
+                    <HStack Padding="HStackSpacing.Sm" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <DemoBox Class="h-8 w-10">A</DemoBox>
+                    </HStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Md</span>
+                    <HStack Padding="HStackSpacing.Md" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <DemoBox Class="h-8 w-10">A</DemoBox>
+                    </HStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Lg</span>
+                    <HStack Padding="HStackSpacing.Lg" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <DemoBox Class="h-8 w-10">A</DemoBox>
+                    </HStack>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Xl</span>
+                    <HStack Padding="HStackSpacing.Xl" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <DemoBox Class="h-8 w-10">A</DemoBox>
+                    </HStack>
+                </VStack>
             </HStack>
         </VStack>
     </VStack>

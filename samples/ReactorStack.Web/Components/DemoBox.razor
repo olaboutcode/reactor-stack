@@ -1,0 +1,31 @@
+<div class="flex items-center justify-center rounded-[var(--radius)] px-3 text-sm font-medium @ToneClass @Class">
+    @ChildContent
+</div>
+
+@code {
+    /// <summary>
+    /// Fill color. The default is <see cref="DemoTone.Primary"/>.
+    /// </summary>
+    [Parameter]
+    public DemoTone Tone { get; set; } = DemoTone.Primary;
+
+    /// <summary>
+    /// Extra classes, usually a size.
+    /// </summary>
+    [Parameter]
+    public string? Class { get; set; }
+
+    /// <summary>
+    /// Label drawn inside the box.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    private string ToneClass => Tone switch
+    {
+        DemoTone.Primary => "bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]",
+        DemoTone.Muted => "bg-[hsl(var(--muted))] text-[hsl(var(--foreground))]",
+        DemoTone.Foreground => "bg-[hsl(var(--foreground))] text-[hsl(var(--background))]",
+        _ => throw new ArgumentOutOfRangeException(nameof(Tone), Tone, "Tone is not a demo color."),
+    };
+}

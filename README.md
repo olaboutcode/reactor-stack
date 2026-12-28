@@ -9,7 +9,7 @@ Base primitives come first. Later components are composed from them and follow t
 
 The package id is `Reactor.Stack`. The root namespace is `ReactorStack`, and each folder adds a segment (`ReactorStack.Theme`). The library targets `net11.0`.
 
-`AppTheme`, `ThemeProvider`, `VStack`, `HStack`, and `Grid` ship now. The other layout, controls, and overlays are the open [New Component](https://github.com/olaboutcode/reactor-stack/issues?q=is%3Aopen+label%3A%22New%20Component%22) issues.
+`AppTheme`, `ThemeProvider`, `VStack`, `HStack`, `Grid`, and `GridCell` ship now. The other layout, controls, and overlays are the open [New Component](https://github.com/olaboutcode/reactor-stack/issues?q=is%3Aopen+label%3A%22New%20Component%22) issues.
 
 ## Structure
 
@@ -50,13 +50,13 @@ The sample loads Tailwind from the CDN, sets Lexend as the typeface, and wraps t
 </HStack>
 ```
 
-`Grid` places children in column order. `RowSpacing` and `ColumnSpacing` read the theme scale.
+`Grid` places children in column order. `RowSpacing` and `ColumnSpacing` read the theme scale. `GridCell` sets a zero-based row and column, plus a span. `/stack` and `/grid` show every spacing, alignment, padding, column count, gap, and span.
 
 ```razor
-<Grid Columns="3" RowSpacing="GridSpacing.Lg" ColumnSpacing="GridSpacing.Md">
-    <div class="h-16 rounded-[var(--radius)] bg-[hsl(var(--primary))]">One</div>
-    <div class="h-16 rounded-[var(--radius)] bg-[hsl(var(--muted))]">Two</div>
-    <div class="h-16 rounded-[var(--radius)] bg-[hsl(var(--foreground))]">Three</div>
+<Grid Columns="3" RowSpacing="GridSpacing.Md" ColumnSpacing="GridSpacing.Md">
+    <GridCell ColumnSpan="2">One</GridCell>
+    <GridCell>Two</GridCell>
+    <GridCell Column="0" Row="1" ColumnSpan="3">Three</GridCell>
 </Grid>
 ```
 

@@ -23,6 +23,37 @@ internal static class GridClasses
         return string.Join(' ', parts.OfType<string>());
     }
 
+    /// <summary>
+    /// CSS placement for one cell. Indexes are zero-based, matching Maui Grid. A null index flows with the other children.
+    /// </summary>
+    public static string? CellStyle(int? column, int? row, int columnSpan, int rowSpan)
+    {
+        var columnStyle = Axis("grid-column", column, columnSpan, nameof(column), nameof(columnSpan));
+        var rowStyle = Axis("grid-row", row, rowSpan, nameof(row), nameof(rowSpan));
+        return columnStyle is null ? rowStyle : rowStyle is null ? columnStyle : $"{columnStyle} {rowStyle}";
+    }
+
+    private static string? Axis(string property, int? index, int span, string indexName, string spanName)
+    {
+        if (index is < 0)
+        {
+            throw new ArgumentOutOfRangeException(indexName, index, "Index cannot be negative.");
+        }
+
+        if (span < 1)
+        {
+            throw new ArgumentOutOfRangeException(spanName, span, "Span must be at least 1.");
+        }
+
+        if (index is null)
+        {
+            return span == 1 ? null : $"{property}: span {span};";
+        }
+
+        var start = index.Value + 1;
+        return span == 1 ? $"{property}: {start};" : $"{property}: {start} / span {span};";
+    }
+
     private static string? Gap(string axis, GridSpacing spacing) => spacing switch
     {
         GridSpacing.None => null,

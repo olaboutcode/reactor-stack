@@ -61,4 +61,28 @@ public sealed class GridTests
         Assert.Throws<ArgumentOutOfRangeException>(() =>
             GridClasses.Build(2, (GridSpacing)99, GridSpacing.None, null));
     }
+
+    [Fact]
+    public void Flowing_cell_has_no_placement() => Assert.Null(GridClasses.CellStyle(null, null, 1, 1));
+
+    [Fact]
+    public void Spans_and_indexes_map_to_css_grid_lines()
+    {
+        Assert.Equal("grid-column: span 2;", GridClasses.CellStyle(null, null, 2, 1));
+        Assert.Equal("grid-row: span 3;", GridClasses.CellStyle(null, null, 1, 3));
+        Assert.Equal("grid-column: 1 / span 2;", GridClasses.CellStyle(0, null, 2, 1));
+        Assert.Equal("grid-row: 2;", GridClasses.CellStyle(null, 1, 1, 1));
+        Assert.Equal(
+            "grid-column: 3 / span 2; grid-row: 1 / span 2;",
+            GridClasses.CellStyle(2, 0, 2, 2));
+    }
+
+    [Theory]
+    [InlineData(-1, 1)]
+    [InlineData(0, 0)]
+    public void Invalid_cell_placement_throws(int column, int columnSpan)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            GridClasses.CellStyle(column, null, columnSpan, 1));
+    }
 }
