@@ -1,3 +1,4 @@
+using ReactorStack;
 using ReactorStack.Layout.ScrollView;
 
 namespace ReactorStack.Tests;
@@ -7,7 +8,7 @@ public sealed class ScrollViewTests
     [Fact]
     public void Default_scrolls_vertically_and_fills_its_parent()
     {
-        var frame = ScrollClasses.Frame(ScrollAlignment.Fill, ScrollAlignment.Fill, ScrollSpacing.None, null);
+        var frame = ScrollClasses.Frame(LayoutOptions.Fill, LayoutOptions.Fill, ScrollSpacing.None, null);
 
         Assert.Equal("min-h-0 min-w-0 justify-self-stretch self-stretch", frame);
         Assert.Equal(
@@ -18,7 +19,7 @@ public sealed class ScrollViewTests
     [Fact]
     public void Alignment_padding_and_class_map_to_theme_variables()
     {
-        var frame = ScrollClasses.Frame(ScrollAlignment.Center, ScrollAlignment.End, ScrollSpacing.Sm, " w-full ");
+        var frame = ScrollClasses.Frame(LayoutOptions.Center, LayoutOptions.End, ScrollSpacing.Sm, " w-full ");
 
         Assert.Equal("min-h-0 min-w-0 justify-self-center self-end p-[var(--spacing-sm)] w-full", frame);
     }
@@ -38,32 +39,32 @@ public sealed class ScrollViewTests
     [InlineData(ScrollSpacing.Xl, "p-[var(--spacing-xl)]")]
     public void Padding_reads_the_matching_theme_step(ScrollSpacing spacing, string expected)
     {
-        var frame = ScrollClasses.Frame(ScrollAlignment.Fill, ScrollAlignment.Fill, spacing, null);
+        var frame = ScrollClasses.Frame(LayoutOptions.Fill, LayoutOptions.Fill, spacing, null);
 
         Assert.Contains(expected, frame);
     }
 
     [Theory]
-    [InlineData(ScrollAlignment.Start, "justify-self-start")]
-    [InlineData(ScrollAlignment.Center, "justify-self-center")]
-    [InlineData(ScrollAlignment.End, "justify-self-end")]
-    [InlineData(ScrollAlignment.Fill, "justify-self-stretch")]
-    public void Horizontal_alignment_places_the_scroll_view_in_its_parent(ScrollAlignment alignment, string expected)
+    [InlineData(LayoutAlignment.Start, "justify-self-start")]
+    [InlineData(LayoutAlignment.Center, "justify-self-center")]
+    [InlineData(LayoutAlignment.End, "justify-self-end")]
+    [InlineData(LayoutAlignment.Fill, "justify-self-stretch")]
+    public void Horizontal_alignment_places_the_scroll_view_in_its_parent(LayoutAlignment alignment, string expected)
     {
-        var frame = ScrollClasses.Frame(alignment, ScrollAlignment.Fill, ScrollSpacing.None, null);
+        var frame = ScrollClasses.Frame(new LayoutOptions(alignment, false), LayoutOptions.Fill, ScrollSpacing.None, null);
 
         Assert.Contains(expected, frame);
         Assert.DoesNotContain("items-", frame);
     }
 
     [Theory]
-    [InlineData(ScrollAlignment.Start, " self-start")]
-    [InlineData(ScrollAlignment.Center, " self-center")]
-    [InlineData(ScrollAlignment.End, " self-end")]
-    [InlineData(ScrollAlignment.Fill, " self-stretch")]
-    public void Vertical_alignment_places_the_scroll_view_in_its_parent(ScrollAlignment alignment, string expected)
+    [InlineData(LayoutAlignment.Start, " self-start")]
+    [InlineData(LayoutAlignment.Center, " self-center")]
+    [InlineData(LayoutAlignment.End, " self-end")]
+    [InlineData(LayoutAlignment.Fill, " self-stretch")]
+    public void Vertical_alignment_places_the_scroll_view_in_its_parent(LayoutAlignment alignment, string expected)
     {
-        var frame = ScrollClasses.Frame(ScrollAlignment.Fill, alignment, ScrollSpacing.None, null);
+        var frame = ScrollClasses.Frame(LayoutOptions.Fill, new LayoutOptions(alignment, false), ScrollSpacing.None, null);
 
         Assert.Contains(expected, frame);
         Assert.DoesNotContain("h-full", frame);
@@ -128,16 +129,9 @@ public sealed class ScrollViewTests
     }
 
     [Fact]
-    public void Unknown_alignment_throws()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
-            ScrollClasses.Frame((ScrollAlignment)99, ScrollAlignment.Fill, ScrollSpacing.None, null));
-    }
-
-    [Fact]
     public void Unknown_padding_throws()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            ScrollClasses.Frame(ScrollAlignment.Fill, ScrollAlignment.Fill, (ScrollSpacing)99, null));
+            ScrollClasses.Frame(LayoutOptions.Fill, LayoutOptions.Fill, (ScrollSpacing)99, null));
     }
 }

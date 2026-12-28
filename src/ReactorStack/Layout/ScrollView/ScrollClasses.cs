@@ -1,3 +1,5 @@
+using ReactorStack;
+
 namespace ReactorStack.Layout.ScrollView;
 
 /// <summary>
@@ -5,7 +7,7 @@ namespace ReactorStack.Layout.ScrollView;
 /// </summary>
 internal static class ScrollClasses
 {
-    public static string Frame(ScrollAlignment horizontal, ScrollAlignment vertical, ScrollSpacing padding, string? extra)
+    public static string Frame(LayoutOptions horizontal, LayoutOptions vertical, ScrollSpacing padding, string? extra)
     {
         string?[] parts =
         [
@@ -115,12 +117,12 @@ internal static class ScrollClasses
         _ => throw new ArgumentOutOfRangeException(nameof(spacing), spacing, "Padding is not a theme step."),
     };
 
-    private static string Place(string kind, ScrollAlignment alignment) => alignment switch
+    private static string Place(string kind, LayoutOptions options) => options.Alignment switch
     {
-        ScrollAlignment.Start => $"{kind}-start",
-        ScrollAlignment.Center => $"{kind}-center",
-        ScrollAlignment.End => $"{kind}-end",
-        ScrollAlignment.Fill => $"{kind}-stretch",
-        _ => throw new ArgumentOutOfRangeException(nameof(alignment), alignment, "Alignment is not a scroll alignment."),
+        LayoutAlignment.Start => $"{kind}-start",
+        LayoutAlignment.Center => $"{kind}-center",
+        LayoutAlignment.End => $"{kind}-end",
+        LayoutAlignment.Fill => $"{kind}-stretch",
+        _ => throw new ArgumentOutOfRangeException(nameof(options), options.Alignment, "Alignment is not a layout alignment."),
     };
 }

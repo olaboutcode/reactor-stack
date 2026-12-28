@@ -1,5 +1,7 @@
 using System.Globalization;
 
+using ReactorStack;
+
 namespace ReactorStack.Layout.Grid;
 
 /// <summary>
@@ -12,8 +14,8 @@ internal static class GridClasses
         int columns,
         GridSpacing rowSpacing,
         GridSpacing columnSpacing,
-        GridAlignment horizontal,
-        GridAlignment vertical,
+        LayoutOptions horizontal,
+        LayoutOptions vertical,
         string? extra,
         string? columnDefinitions = null,
         string? rowDefinitions = null,
@@ -170,13 +172,13 @@ internal static class GridClasses
         return span == 1 ? $"{property}: {start};" : $"{property}: {start} / span {span};";
     }
 
-    private static string Align(string kind, GridAlignment alignment) => alignment switch
+    private static string Align(string kind, LayoutOptions options) => options.Alignment switch
     {
-        GridAlignment.Start => $"{kind}-start",
-        GridAlignment.Center => $"{kind}-center",
-        GridAlignment.End => $"{kind}-end",
-        GridAlignment.Fill => $"{kind}-stretch",
-        _ => throw new ArgumentOutOfRangeException(nameof(alignment), alignment, "Alignment is not a grid alignment."),
+        LayoutAlignment.Start => $"{kind}-start",
+        LayoutAlignment.Center => $"{kind}-center",
+        LayoutAlignment.End => $"{kind}-end",
+        LayoutAlignment.Fill => $"{kind}-stretch",
+        _ => throw new ArgumentOutOfRangeException(nameof(options), options.Alignment, "Alignment is not a layout alignment."),
     };
 
     private static string? Gap(string axis, GridSpacing spacing) => spacing switch

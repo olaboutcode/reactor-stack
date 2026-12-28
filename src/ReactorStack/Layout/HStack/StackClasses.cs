@@ -1,3 +1,5 @@
+using ReactorStack;
+
 namespace ReactorStack.Layout.HStack;
 
 /// <summary>
@@ -7,8 +9,8 @@ internal static class StackClasses
 {
     public static string Row(
         StackSpacing spacing,
-        StackAlignment horizontal,
-        StackAlignment vertical,
+        LayoutOptions horizontal,
+        LayoutOptions vertical,
         StackSpacing padding,
         string? extra)
     {
@@ -48,12 +50,12 @@ internal static class StackClasses
         _ => throw new ArgumentOutOfRangeException(nameof(spacing), spacing, "Padding is not a theme step."),
     };
 
-    private static string Place(string kind, StackAlignment alignment) => alignment switch
+    private static string Place(string kind, LayoutOptions options) => options.Alignment switch
     {
-        StackAlignment.Start => $"{kind}-start",
-        StackAlignment.Center => $"{kind}-center",
-        StackAlignment.End => $"{kind}-end",
-        StackAlignment.Fill => $"{kind}-stretch",
-        _ => throw new ArgumentOutOfRangeException(nameof(alignment), alignment, "Alignment is not a stack alignment."),
+        LayoutAlignment.Start => $"{kind}-start",
+        LayoutAlignment.Center => $"{kind}-center",
+        LayoutAlignment.End => $"{kind}-end",
+        LayoutAlignment.Fill => $"{kind}-stretch",
+        _ => throw new ArgumentOutOfRangeException(nameof(options), options.Alignment, "Alignment is not a layout alignment."),
     };
 }

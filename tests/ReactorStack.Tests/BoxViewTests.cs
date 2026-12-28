@@ -1,3 +1,4 @@
+using ReactorStack;
 using ReactorStack.Controls.BoxView;
 
 namespace ReactorStack.Tests;
@@ -8,8 +9,8 @@ public sealed class BoxViewTests
     public void Default_is_a_primary_square_that_fills_its_parent()
     {
         var classes = BoxClasses.Build(
-            BoxAlignment.Fill,
-            BoxAlignment.Fill,
+            LayoutOptions.Fill,
+            LayoutOptions.Fill,
             BoxColor.Primary,
             BoxRadius.None,
             null,
@@ -19,7 +20,7 @@ public sealed class BoxViewTests
         Assert.Equal(
             "justify-self-stretch self-stretch flex items-center justify-center bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] text-sm font-medium",
             classes);
-        Assert.Null(BoxClasses.Style(BoxAlignment.Fill, BoxAlignment.Fill, null, null));
+        Assert.Null(BoxClasses.Style(LayoutOptions.Fill, LayoutOptions.Fill, null, null));
     }
 
     [Fact]
@@ -27,15 +28,15 @@ public sealed class BoxViewTests
     {
         Assert.Equal(
             "width: 40px; height: 40px;",
-            BoxClasses.Style(BoxAlignment.Start, BoxAlignment.Center, null, null));
+            BoxClasses.Style(LayoutOptions.Start, LayoutOptions.Center, null, null));
     }
 
     [Fact]
     public void Explicit_size_wins_and_fill_centers_that_size()
     {
         var classes = BoxClasses.Build(
-            BoxAlignment.Fill,
-            BoxAlignment.End,
+            LayoutOptions.Fill,
+            LayoutOptions.End,
             BoxColor.Muted,
             BoxRadius.Md,
             " 4rem ",
@@ -46,7 +47,7 @@ public sealed class BoxViewTests
         Assert.Contains("self-end", classes);
         Assert.Contains("bg-[hsl(var(--muted))]", classes);
         Assert.Contains("rounded-[var(--radius)]", classes);
-        Assert.Equal("width: 4rem; height: 2.5rem;", BoxClasses.Style(BoxAlignment.Fill, BoxAlignment.End, " 4rem ", " 2.5rem "));
+        Assert.Equal("width: 4rem; height: 2.5rem;", BoxClasses.Style(LayoutOptions.Fill, LayoutOptions.End, " 4rem ", " 2.5rem "));
     }
 
     [Theory]
@@ -54,7 +55,7 @@ public sealed class BoxViewTests
     [InlineData(BoxColor.Muted, "bg-[hsl(var(--muted))] text-[hsl(var(--foreground))]")]
     public void Color_reads_the_theme(BoxColor color, string expected)
     {
-        var classes = BoxClasses.Build(BoxAlignment.Fill, BoxAlignment.Fill, color, BoxRadius.None, null, null, null);
+        var classes = BoxClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, color, BoxRadius.None, null, null, null);
 
         Assert.Contains(expected, classes);
     }
@@ -65,7 +66,7 @@ public sealed class BoxViewTests
     [InlineData(BoxRadius.Full, "rounded-[var(--radius-full)]")]
     public void Radius_reads_the_theme(BoxRadius radius, string expected)
     {
-        var classes = BoxClasses.Build(BoxAlignment.Fill, BoxAlignment.Fill, BoxColor.Primary, radius, null, null, null);
+        var classes = BoxClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, BoxColor.Primary, radius, null, null, null);
 
         Assert.Contains(expected, classes);
     }
@@ -74,19 +75,17 @@ public sealed class BoxViewTests
     public void Unknown_values_throw()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            BoxClasses.Build((BoxAlignment)99, BoxAlignment.Fill, BoxColor.Primary, BoxRadius.None, null, null, null));
+            BoxClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, (BoxColor)99, BoxRadius.None, null, null, null));
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            BoxClasses.Build(BoxAlignment.Fill, BoxAlignment.Fill, (BoxColor)99, BoxRadius.None, null, null, null));
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
-            BoxClasses.Build(BoxAlignment.Fill, BoxAlignment.Fill, BoxColor.Primary, (BoxRadius)99, null, null, null));
+            BoxClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, BoxColor.Primary, (BoxRadius)99, null, null, null));
     }
 
     [Fact]
     public void Radius_replaces_the_theme_corner()
     {
         var classes = BoxClasses.Build(
-            BoxAlignment.Fill,
-            BoxAlignment.Fill,
+            LayoutOptions.Fill,
+            LayoutOptions.Fill,
             BoxColor.Primary,
             BoxRadius.Md,
             null,
@@ -103,8 +102,8 @@ public sealed class BoxViewTests
     public void Four_lengths_follow_maui_corner_order()
     {
         var classes = BoxClasses.Build(
-            BoxAlignment.Fill,
-            BoxAlignment.Fill,
+            LayoutOptions.Fill,
+            LayoutOptions.Fill,
             BoxColor.Primary,
             BoxRadius.None,
             null,
@@ -122,8 +121,8 @@ public sealed class BoxViewTests
     public void Spaced_lengths_match_commas()
     {
         var commas = BoxClasses.Build(
-            BoxAlignment.Fill,
-            BoxAlignment.Fill,
+            LayoutOptions.Fill,
+            LayoutOptions.Fill,
             BoxColor.Primary,
             BoxRadius.None,
             null,
@@ -132,8 +131,8 @@ public sealed class BoxViewTests
             null,
             "60,20,20,60");
         var spaces = BoxClasses.Build(
-            BoxAlignment.Fill,
-            BoxAlignment.Fill,
+            LayoutOptions.Fill,
+            LayoutOptions.Fill,
             BoxColor.Primary,
             BoxRadius.None,
             null,
@@ -151,8 +150,8 @@ public sealed class BoxViewTests
     public void Radius_keeps_a_css_length(string radius, string expected)
     {
         var classes = BoxClasses.Build(
-            BoxAlignment.Fill,
-            BoxAlignment.Fill,
+            LayoutOptions.Fill,
+            LayoutOptions.Fill,
             BoxColor.Primary,
             BoxRadius.None,
             null,
@@ -173,8 +172,8 @@ public sealed class BoxViewTests
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
             BoxClasses.Build(
-                BoxAlignment.Fill,
-                BoxAlignment.Fill,
+                LayoutOptions.Fill,
+                LayoutOptions.Fill,
                 BoxColor.Primary,
                 BoxRadius.None,
                 null,
@@ -188,8 +187,8 @@ public sealed class BoxViewTests
     public void Fill_replaces_the_theme_color()
     {
         var classes = BoxClasses.Build(
-            BoxAlignment.Fill,
-            BoxAlignment.Fill,
+            LayoutOptions.Fill,
+            LayoutOptions.Fill,
             BoxColor.Primary,
             BoxRadius.None,
             "4rem",
@@ -201,8 +200,8 @@ public sealed class BoxViewTests
         Assert.Equal(
             "width: 4rem; height: 2.5rem; background: linear-gradient(90deg, #6d28d9, #dc2626);",
             BoxClasses.Style(
-                BoxAlignment.Fill,
-                BoxAlignment.Fill,
+                LayoutOptions.Fill,
+                LayoutOptions.Fill,
                 "4rem",
                 "2.5rem",
                 " linear-gradient(90deg, #6d28d9, #dc2626) "));
@@ -213,8 +212,8 @@ public sealed class BoxViewTests
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
             BoxClasses.Build(
-                BoxAlignment.Fill,
-                BoxAlignment.Fill,
+                LayoutOptions.Fill,
+                LayoutOptions.Fill,
                 BoxColor.Primary,
                 BoxRadius.None,
                 null,

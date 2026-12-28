@@ -1,7 +1,7 @@
 @using Microsoft.JSInterop
 @implements IAsyncDisposable
 
-<div @attributes="AdditionalAttributes" class="@ScrollClasses.Frame(HorizontalAlignment, VerticalAlignment, Padding, Class)">
+<div @attributes="AdditionalAttributes" class="@ScrollClasses.Frame(HorizontalOptions, VerticalOptions, Padding, Class)">
     <div @ref="_port" class="@ScrollClasses.Port(Orientation, HorizontalScrollBarVisibility, VerticalScrollBarVisibility)">
         @ChildContent
     </div>
@@ -31,16 +31,16 @@
     public ScrollBarVisibility VerticalScrollBarVisibility { get; set; } = ScrollBarVisibility.Default;
 
     /// <summary>
-    /// Horizontal placement of this scroll view in its parent. The default is <see cref="ScrollAlignment.Fill"/>.
+    /// Horizontal placement of this scroll view in its parent. The default is <see cref="LayoutOptions.Fill"/>.
     /// </summary>
     [Parameter]
-    public ScrollAlignment HorizontalAlignment { get; set; } = ScrollAlignment.Fill;
+    public LayoutOptions HorizontalOptions { get; set; } = LayoutOptions.Fill;
 
     /// <summary>
-    /// Vertical placement of this scroll view in its parent. The default is <see cref="ScrollAlignment.Fill"/>.
+    /// Vertical placement of this scroll view in its parent. The default is <see cref="LayoutOptions.Fill"/>.
     /// </summary>
     [Parameter]
-    public ScrollAlignment VerticalAlignment { get; set; } = ScrollAlignment.Fill;
+    public LayoutOptions VerticalOptions { get; set; } = LayoutOptions.Fill;
 
     /// <summary>
     /// Padding inside the scroll view, on every side. The default is <see cref="ScrollSpacing.None"/>.

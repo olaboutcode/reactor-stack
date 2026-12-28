@@ -38,16 +38,16 @@ The sample loads Tailwind from the CDN, sets Lexend as the typeface, and wraps t
 
 `VStack` stacks its children vertically. `HStack` stacks them horizontally. `Spacing` and `Padding` read the theme scale. Each stack owns those types in its own namespace.
 
-`HorizontalAlignment` and `VerticalAlignment` are Maui's `Start`, `Center`, `End`, and `Fill` on that view. The default is `Fill`. Tailwind is the class layer: horizontal is `justify-self-*` and vertical is `self-*`. A `VStack` honors the horizontal option and stacks from the top. An `HStack` honors the vertical option and stacks from the start. A `Grid` honors both. `BoxView` is a colored rectangle. `Color` is a theme color. `Fill` is a CSS color or gradient and replaces `Color`. `CornerRadius` is a theme radius. `Radius` is Maui's corner radius: one length, or four lengths for the top-left, top-right, bottom-left, and bottom-right. A number is pixels. `Radius` replaces `CornerRadius`. The default size is 40 by 40 when that alignment is not `Fill`. `Width` and `Height` are CSS lengths for `WidthRequest` and `HeightRequest`.
+`HorizontalOptions` and `VerticalOptions` are one `LayoutOptions` on every view. `Alignment` is `Start`, `Center`, `End`, or `Fill`. The default is `Fill`, which does not expand. `Expands` is the other field. A vertical stack, a horizontal stack, and a grid ignore it. A star row or column takes that leftover space. Tailwind is the class layer: horizontal is `justify-self-*` and vertical is `self-*`. A `VStack` honors the horizontal option and stacks from the top. An `HStack` honors the vertical option and stacks from the start. A `Grid` honors both. `BoxView` is a colored rectangle. `Color` is a theme color. `Fill` is a CSS color or gradient and replaces `Color`. `CornerRadius` is a theme radius. `Radius` is Maui's corner radius: one length, or four lengths for the top-left, top-right, bottom-left, and bottom-right. A number is pixels. `Radius` replaces `CornerRadius`. The default size is 40 by 40 when that alignment is not `Fill`. `Width` and `Height` are CSS lengths for `WidthRequest` and `HeightRequest`.
 
 ```razor
 <VStack Spacing="StackSpacing.Md">
-    <BoxView HorizontalAlignment="BoxAlignment.Center" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" />
+    <BoxView HorizontalOptions="LayoutOptions.Center" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" />
     <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" />
 </VStack>
 
 <Grid Columns="1" Class="h-28 grid-rows-1">
-    <BoxView HorizontalAlignment="BoxAlignment.Center" VerticalAlignment="BoxAlignment.Center"
+    <BoxView HorizontalOptions="LayoutOptions.Center" VerticalOptions="LayoutOptions.Center"
              CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" />
 </Grid>
 ```

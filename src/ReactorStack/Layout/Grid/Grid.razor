@@ -1,4 +1,4 @@
-<div @attributes="AdditionalAttributes" class="@GridClasses.Build(Columns, RowSpacing, ColumnSpacing, HorizontalAlignment, VerticalAlignment, Class, ColumnDefinitions, RowDefinitions, Padding)">
+<div @attributes="AdditionalAttributes" class="@GridClasses.Build(Columns, RowSpacing, ColumnSpacing, HorizontalOptions, VerticalOptions, Class, ColumnDefinitions, RowDefinitions, Padding)">
     @ChildContent
 </div>
 
@@ -37,16 +37,16 @@
     public GridSpacing ColumnSpacing { get; set; } = GridSpacing.None;
 
     /// <summary>
-    /// Horizontal placement of this grid in its parent. The default is <see cref="GridAlignment.Fill"/>.
+    /// Horizontal placement of this grid in its parent. The default is <see cref="LayoutOptions.Fill"/>.
     /// </summary>
     [Parameter]
-    public GridAlignment HorizontalAlignment { get; set; } = GridAlignment.Fill;
+    public LayoutOptions HorizontalOptions { get; set; } = LayoutOptions.Fill;
 
     /// <summary>
-    /// Vertical placement of this grid in its parent. The default is <see cref="GridAlignment.Fill"/>.
+    /// Vertical placement of this grid in its parent. The default is <see cref="LayoutOptions.Fill"/>.
     /// </summary>
     [Parameter]
-    public GridAlignment VerticalAlignment { get; set; } = GridAlignment.Fill;
+    public LayoutOptions VerticalOptions { get; set; } = LayoutOptions.Fill;
 
     /// <summary>
     /// Padding inside the grid, on every side. The default is <see cref="GridSpacing.None"/>.

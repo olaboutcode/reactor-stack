@@ -1,5 +1,7 @@
 using System.Globalization;
 
+using ReactorStack;
+
 namespace ReactorStack.Controls.BoxView;
 
 /// <summary>
@@ -10,8 +12,8 @@ internal static class BoxClasses
     public const string DefaultSize = "40px";
 
     public static string Build(
-        BoxAlignment horizontal,
-        BoxAlignment vertical,
+        LayoutOptions horizontal,
+        LayoutOptions vertical,
         BoxColor color,
         BoxRadius radius,
         string? width,
@@ -38,8 +40,8 @@ internal static class BoxClasses
     }
 
     public static string? Style(
-        BoxAlignment horizontal,
-        BoxAlignment vertical,
+        LayoutOptions horizontal,
+        LayoutOptions vertical,
         string? width,
         string? height,
         string? fill = null)
@@ -53,21 +55,21 @@ internal static class BoxClasses
         return style.Length == 0 ? null : style;
     }
 
-    private static string? Resolve(BoxAlignment alignment, string? size) =>
-        string.IsNullOrWhiteSpace(size) ? alignment == BoxAlignment.Fill ? null : DefaultSize : size.Trim();
+    private static string? Resolve(LayoutOptions options, string? size) =>
+        string.IsNullOrWhiteSpace(size) ? options.Alignment == LayoutAlignment.Fill ? null : DefaultSize : size.Trim();
 
     private static string? SizeStyle(string property, string? size) => size is null ? null : $"{property}: {size};";
 
-    private static string Place(string kind, BoxAlignment alignment, string? size) =>
-        alignment == BoxAlignment.Fill && !string.IsNullOrWhiteSpace(size)
+    private static string Place(string kind, LayoutOptions options, string? size) =>
+        options.Alignment == LayoutAlignment.Fill && !string.IsNullOrWhiteSpace(size)
             ? $"{kind}-center"
-            : alignment switch
+            : options.Alignment switch
             {
-                BoxAlignment.Start => $"{kind}-start",
-                BoxAlignment.Center => $"{kind}-center",
-                BoxAlignment.End => $"{kind}-end",
-                BoxAlignment.Fill => $"{kind}-stretch",
-                _ => throw new ArgumentOutOfRangeException(nameof(alignment), alignment, "Alignment is not a box alignment."),
+                LayoutAlignment.Start => $"{kind}-start",
+                LayoutAlignment.Center => $"{kind}-center",
+                LayoutAlignment.End => $"{kind}-end",
+                LayoutAlignment.Fill => $"{kind}-stretch",
+                _ => throw new ArgumentOutOfRangeException(nameof(options), options.Alignment, "Alignment is not a layout alignment."),
             };
 
     private static string Color(BoxColor color) => color switch

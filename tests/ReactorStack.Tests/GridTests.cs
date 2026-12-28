@@ -1,3 +1,4 @@
+using ReactorStack;
 using ReactorStack.Layout.Grid;
 
 namespace ReactorStack.Tests;
@@ -7,7 +8,7 @@ public sealed class GridTests
     [Fact]
     public void Default_is_one_column_without_gaps()
     {
-        var classes = GridClasses.Build(1, GridSpacing.None, GridSpacing.None, GridAlignment.Fill, GridAlignment.Fill, null);
+        var classes = GridClasses.Build(1, GridSpacing.None, GridSpacing.None, LayoutOptions.Fill, LayoutOptions.Fill, null);
 
         Assert.Equal(
             "grid grid-cols-[repeat(1,minmax(0,1fr))] justify-self-stretch self-stretch",
@@ -21,8 +22,8 @@ public sealed class GridTests
             3,
             GridSpacing.Lg,
             GridSpacing.Md,
-            GridAlignment.Center,
-            GridAlignment.End,
+            LayoutOptions.Center,
+            LayoutOptions.End,
             " w-full ");
 
         Assert.Equal(
@@ -37,7 +38,7 @@ public sealed class GridTests
     [InlineData(GridSpacing.Xl, "gap-y-[var(--spacing-xl)]")]
     public void Row_spacing_reads_the_matching_theme_step(GridSpacing spacing, string expected)
     {
-        var classes = GridClasses.Build(2, spacing, GridSpacing.None, GridAlignment.Fill, GridAlignment.Fill, null);
+        var classes = GridClasses.Build(2, spacing, GridSpacing.None, LayoutOptions.Fill, LayoutOptions.Fill, null);
 
         Assert.Contains(expected, classes);
     }
@@ -49,7 +50,7 @@ public sealed class GridTests
     [InlineData(GridSpacing.Xl, "gap-x-[var(--spacing-xl)]")]
     public void Column_spacing_reads_the_matching_theme_step(GridSpacing spacing, string expected)
     {
-        var classes = GridClasses.Build(2, GridSpacing.None, spacing, GridAlignment.Fill, GridAlignment.Fill, null);
+        var classes = GridClasses.Build(2, GridSpacing.None, spacing, LayoutOptions.Fill, LayoutOptions.Fill, null);
 
         Assert.Contains(expected, classes);
     }
@@ -60,48 +61,39 @@ public sealed class GridTests
     public void Columns_below_one_throw(int columns)
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            GridClasses.Build(columns, GridSpacing.None, GridSpacing.None, GridAlignment.Fill, GridAlignment.Fill, null));
+            GridClasses.Build(columns, GridSpacing.None, GridSpacing.None, LayoutOptions.Fill, LayoutOptions.Fill, null));
     }
 
     [Fact]
     public void Unknown_spacing_throws()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            GridClasses.Build(2, (GridSpacing)99, GridSpacing.None, GridAlignment.Fill, GridAlignment.Fill, null));
+            GridClasses.Build(2, (GridSpacing)99, GridSpacing.None, LayoutOptions.Fill, LayoutOptions.Fill, null));
     }
 
     [Theory]
-    [InlineData(GridAlignment.Start, "justify-self-start")]
-    [InlineData(GridAlignment.Center, "justify-self-center")]
-    [InlineData(GridAlignment.End, "justify-self-end")]
-    [InlineData(GridAlignment.Fill, "justify-self-stretch")]
-    public void Horizontal_alignment_places_the_grid_in_its_parent(GridAlignment alignment, string expected)
+    [InlineData(LayoutAlignment.Start, "justify-self-start")]
+    [InlineData(LayoutAlignment.Center, "justify-self-center")]
+    [InlineData(LayoutAlignment.End, "justify-self-end")]
+    [InlineData(LayoutAlignment.Fill, "justify-self-stretch")]
+    public void Horizontal_alignment_places_the_grid_in_its_parent(LayoutAlignment alignment, string expected)
     {
-        var classes = GridClasses.Build(2, GridSpacing.None, GridSpacing.None, alignment, GridAlignment.Fill, null);
+        var classes = GridClasses.Build(2, GridSpacing.None, GridSpacing.None, new LayoutOptions(alignment, false), LayoutOptions.Fill, null);
 
         Assert.Contains(expected, classes);
     }
 
     [Theory]
-    [InlineData(GridAlignment.Start, " self-start")]
-    [InlineData(GridAlignment.Center, " self-center")]
-    [InlineData(GridAlignment.End, " self-end")]
-    [InlineData(GridAlignment.Fill, " self-stretch")]
-    public void Vertical_alignment_places_the_grid_in_its_parent(GridAlignment alignment, string expected)
+    [InlineData(LayoutAlignment.Start, " self-start")]
+    [InlineData(LayoutAlignment.Center, " self-center")]
+    [InlineData(LayoutAlignment.End, " self-end")]
+    [InlineData(LayoutAlignment.Fill, " self-stretch")]
+    public void Vertical_alignment_places_the_grid_in_its_parent(LayoutAlignment alignment, string expected)
     {
-        var classes = GridClasses.Build(2, GridSpacing.None, GridSpacing.None, GridAlignment.Fill, alignment, null);
+        var classes = GridClasses.Build(2, GridSpacing.None, GridSpacing.None, LayoutOptions.Fill, new LayoutOptions(alignment, false), null);
 
         Assert.Contains(expected, classes);
         Assert.DoesNotContain("h-full", classes);
-    }
-
-    [Fact]
-    public void Unknown_alignment_throws()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
-            GridClasses.Build(2, GridSpacing.None, GridSpacing.None, (GridAlignment)99, GridAlignment.Fill, null));
-        Assert.Throws<ArgumentOutOfRangeException>(() =>
-            GridClasses.Build(2, GridSpacing.None, GridSpacing.None, GridAlignment.Fill, (GridAlignment)99, null));
     }
 
     [Fact]
@@ -135,8 +127,8 @@ public sealed class GridTests
             1,
             GridSpacing.None,
             GridSpacing.None,
-            GridAlignment.Fill,
-            GridAlignment.Fill,
+            LayoutOptions.Fill,
+            LayoutOptions.Fill,
             null,
             "*, 2*, Auto, 300, 6rem");
 
@@ -152,8 +144,8 @@ public sealed class GridTests
             2,
             GridSpacing.Md,
             GridSpacing.None,
-            GridAlignment.Fill,
-            GridAlignment.Fill,
+            LayoutOptions.Fill,
+            LayoutOptions.Fill,
             " h-40 ",
             null,
             "Auto, *, 4rem",
@@ -179,8 +171,8 @@ public sealed class GridTests
             9,
             GridSpacing.None,
             GridSpacing.None,
-            GridAlignment.Fill,
-            GridAlignment.Fill,
+            LayoutOptions.Fill,
+            LayoutOptions.Fill,
             null,
             definition);
 
@@ -195,8 +187,8 @@ public sealed class GridTests
             3,
             GridSpacing.None,
             GridSpacing.None,
-            GridAlignment.Fill,
-            GridAlignment.Fill,
+            LayoutOptions.Fill,
+            LayoutOptions.Fill,
             null,
             "  ",
             "  ");
@@ -212,8 +204,8 @@ public sealed class GridTests
             0,
             GridSpacing.None,
             GridSpacing.None,
-            GridAlignment.Fill,
-            GridAlignment.Fill,
+            LayoutOptions.Fill,
+            LayoutOptions.Fill,
             null,
             "*");
 
@@ -230,7 +222,7 @@ public sealed class GridTests
     public void Invalid_definitions_throw(string definitions)
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            GridClasses.Build(1, GridSpacing.None, GridSpacing.None, GridAlignment.Fill, GridAlignment.Fill, null, definitions));
+            GridClasses.Build(1, GridSpacing.None, GridSpacing.None, LayoutOptions.Fill, LayoutOptions.Fill, null, definitions));
     }
 
     [Theory]
@@ -243,8 +235,8 @@ public sealed class GridTests
             1,
             GridSpacing.None,
             GridSpacing.None,
-            GridAlignment.Fill,
-            GridAlignment.Fill,
+            LayoutOptions.Fill,
+            LayoutOptions.Fill,
             null,
             null,
             null,
@@ -261,8 +253,8 @@ public sealed class GridTests
                 1,
                 GridSpacing.None,
                 GridSpacing.None,
-                GridAlignment.Fill,
-                GridAlignment.Fill,
+                LayoutOptions.Fill,
+                LayoutOptions.Fill,
                 null,
                 null,
                 null,
