@@ -20,7 +20,7 @@ samples/ReactorStack.Web/     Blazor Web App, Interactive Server
 tests/ReactorStack.Tests/
 ```
 
-Theme types live in `Theme` (`ReactorStack.Theme`). `View`, `Layout`, `InputView`, `LayoutOptions`, `LayoutAlignment`, and `LayoutSpacing` live in `Primitives` (`ReactorStack.Primitives`). `View` does not render. `Layout` adds `Padding`. `InputView` adds the shared text members. Each component lives in its own directory under `Layout`, `Controls`, or `Overlays`, and that directory is the namespace. `VStack` is `ReactorStack.Layout.VStack`. `HStack` is `ReactorStack.Layout.HStack`. `Grid` is `ReactorStack.Layout.Grid`. `ScrollView` is `ReactorStack.Layout.ScrollView`. `VScrollView` and `HScrollView` inherit `ScrollView` and set the orientation. `BoxView` is `ReactorStack.Controls.BoxView`.
+Theme types live in `Theme` (`ReactorStack.Theme`). `View`, `Layout`, `InputView`, `LayoutOptions`, `LayoutAlignment`, and `LayoutSpacing` live in `Primitives` (`ReactorStack.Primitives`). `View` does not render. `Layout` adds `Padding`. `InputView` adds the shared text members. Each component lives in its own directory under `Layout`, `Controls`, or `Overlays`, and that directory is the namespace. `VStack` is `ReactorStack.Layout.VStack`. `HStack` is `ReactorStack.Layout.HStack`. `Grid` is `ReactorStack.Layout.Grid`. `ScrollView`, `VScrollView`, and `HScrollView` are `ReactorStack.Layout.ScrollView`. The oriented scroll views inherit `ScrollView` and set the orientation. `BoxView` is `ReactorStack.Controls.BoxView`.
 
 ## Run the sample
 
