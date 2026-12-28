@@ -1,28 +1,21 @@
-<div @attributes="AdditionalAttributes" class="@GridClasses.Build(Columns, RowSpacing, ColumnSpacing, HorizontalOptions, VerticalOptions, Class, ColumnDefinitions, RowDefinitions, Padding)">
+<div @attributes="AdditionalAttributes" class="@GridClasses.Build(Columns, RowSpacing, ColumnSpacing, Horizontal, Vertical, Class, Rows, Padding)">
     @ChildContent
 </div>
 
 @code {
     /// <summary>
-    /// Number of equal star columns. Children flow across a row, then onto the next. The default is 1.
-    /// <see cref="ColumnDefinitions"/> replaces this.
+    /// Column tracks, comma-separated: <c>*</c>, <c>2*</c>, <c>Auto</c>, a number of pixels, or a CSS length.
+    /// Leave unset for one star column.
     /// </summary>
     [Parameter]
-    public int Columns { get; set; } = 1;
+    public string? Columns { get; set; }
 
     /// <summary>
-    /// Column widths in Maui shorthand, comma-separated: <c>*</c>, <c>2*</c>, <c>Auto</c>, a number of pixels, or a CSS length.
-    /// When set, this replaces <see cref="Columns"/>.
-    /// </summary>
-    [Parameter]
-    public string? ColumnDefinitions { get; set; }
-
-    /// <summary>
-    /// Row heights in the same shorthand as <see cref="ColumnDefinitions"/>.
+    /// Row tracks in the same shorthand as <see cref="Columns"/>.
     /// Leave unset and rows stay implicit, so children keep flowing.
     /// </summary>
     [Parameter]
-    public string? RowDefinitions { get; set; }
+    public string? Rows { get; set; }
 
     /// <summary>
     /// Gap between rows. The default is <see cref="GridSpacing.None"/>.
@@ -37,22 +30,64 @@
     public GridSpacing ColumnSpacing { get; set; } = GridSpacing.None;
 
     /// <summary>
-    /// Horizontal placement of this grid in its parent. The default is <see cref="LayoutOptions.Fill"/>.
-    /// </summary>
-    [Parameter]
-    public LayoutOptions HorizontalOptions { get; set; } = LayoutOptions.Fill;
-
-    /// <summary>
-    /// Vertical placement of this grid in its parent. The default is <see cref="LayoutOptions.Fill"/>.
-    /// </summary>
-    [Parameter]
-    public LayoutOptions VerticalOptions { get; set; } = LayoutOptions.Fill;
-
-    /// <summary>
     /// Padding inside the grid, on every side. The default is <see cref="GridSpacing.None"/>.
     /// </summary>
     [Parameter]
     public GridSpacing Padding { get; set; } = GridSpacing.None;
+
+    /// <summary>
+    /// Place on both axes at the center. An axis flag on one side replaces this for that side.
+    /// </summary>
+    [Parameter]
+    public bool Center { get; set; }
+
+    /// <summary>
+    /// Place at the horizontal start.
+    /// </summary>
+    [Parameter]
+    public bool HStart { get; set; }
+
+    /// <summary>
+    /// Place at the horizontal center.
+    /// </summary>
+    [Parameter]
+    public bool HCenter { get; set; }
+
+    /// <summary>
+    /// Place at the horizontal end.
+    /// </summary>
+    [Parameter]
+    public bool HEnd { get; set; }
+
+    /// <summary>
+    /// Stretch across the horizontal axis. This is also the default when no horizontal flag is set.
+    /// </summary>
+    [Parameter]
+    public bool HFill { get; set; }
+
+    /// <summary>
+    /// Place at the vertical start.
+    /// </summary>
+    [Parameter]
+    public bool VStart { get; set; }
+
+    /// <summary>
+    /// Place at the vertical center.
+    /// </summary>
+    [Parameter]
+    public bool VCenter { get; set; }
+
+    /// <summary>
+    /// Place at the vertical end.
+    /// </summary>
+    [Parameter]
+    public bool VEnd { get; set; }
+
+    /// <summary>
+    /// Stretch across the vertical axis. This is also the default when no vertical flag is set.
+    /// </summary>
+    [Parameter]
+    public bool VFill { get; set; }
 
     /// <summary>
     /// Extra Tailwind classes appended after the grid classes.
@@ -71,4 +106,8 @@
     /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
+
+    private LayoutOptions Horizontal => LayoutAlign.Horizontal(Center, HStart, HCenter, HEnd, HFill);
+
+    private LayoutOptions Vertical => LayoutAlign.Vertical(Center, VStart, VCenter, VEnd, VFill);
 }

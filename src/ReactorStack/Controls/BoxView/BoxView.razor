@@ -1,4 +1,4 @@
-<div @attributes="AdditionalAttributes" class="@BoxClasses.Build(HorizontalOptions, VerticalOptions, Color, CornerRadius, Width, Height, Class, Fill, Radius)" style="@BoxClasses.Style(HorizontalOptions, VerticalOptions, Width, Height, Fill)">
+<div @attributes="AdditionalAttributes" class="@BoxClasses.Build(Horizontal, Vertical, Color, CornerRadius, Width, Height, Class, Fill, Radius)" style="@BoxClasses.Style(Horizontal, Vertical, Width, Height, Fill)">
     @ChildContent
 </div>
 
@@ -30,28 +30,70 @@
     public string? Fill { get; set; }
 
     /// <summary>
-    /// Width request, as a CSS length. <see cref="LayoutOptions.Fill"/> without a width takes the parent's width.
+    /// Width request, as a CSS length. <c>HFill</c> without a width takes the parent's width.
     /// </summary>
     [Parameter]
     public string? Width { get; set; }
 
     /// <summary>
-    /// Height request, as a CSS length. <see cref="LayoutOptions.Fill"/> without a height takes the parent's height.
+    /// Height request, as a CSS length. <c>VFill</c> without a height takes the parent's height.
     /// </summary>
     [Parameter]
     public string? Height { get; set; }
 
     /// <summary>
-    /// Horizontal placement in the parent. The default is <see cref="LayoutOptions.Fill"/>.
+    /// Place on both axes at the center. An axis flag on one side replaces this for that side.
     /// </summary>
     [Parameter]
-    public LayoutOptions HorizontalOptions { get; set; } = LayoutOptions.Fill;
+    public bool Center { get; set; }
 
     /// <summary>
-    /// Vertical placement in the parent. The default is <see cref="LayoutOptions.Fill"/>.
+    /// Place at the horizontal start.
     /// </summary>
     [Parameter]
-    public LayoutOptions VerticalOptions { get; set; } = LayoutOptions.Fill;
+    public bool HStart { get; set; }
+
+    /// <summary>
+    /// Place at the horizontal center.
+    /// </summary>
+    [Parameter]
+    public bool HCenter { get; set; }
+
+    /// <summary>
+    /// Place at the horizontal end.
+    /// </summary>
+    [Parameter]
+    public bool HEnd { get; set; }
+
+    /// <summary>
+    /// Stretch across the horizontal axis. This is also the default when no horizontal flag is set.
+    /// </summary>
+    [Parameter]
+    public bool HFill { get; set; }
+
+    /// <summary>
+    /// Place at the vertical start.
+    /// </summary>
+    [Parameter]
+    public bool VStart { get; set; }
+
+    /// <summary>
+    /// Place at the vertical center.
+    /// </summary>
+    [Parameter]
+    public bool VCenter { get; set; }
+
+    /// <summary>
+    /// Place at the vertical end.
+    /// </summary>
+    [Parameter]
+    public bool VEnd { get; set; }
+
+    /// <summary>
+    /// Stretch across the vertical axis. This is also the default when no vertical flag is set.
+    /// </summary>
+    [Parameter]
+    public bool VFill { get; set; }
 
     /// <summary>
     /// Extra Tailwind classes appended after the box classes.
@@ -70,4 +112,8 @@
     /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
+
+    private LayoutOptions Horizontal => LayoutAlign.Horizontal(Center, HStart, HCenter, HEnd, HFill);
+
+    private LayoutOptions Vertical => LayoutAlign.Vertical(Center, VStart, VCenter, VEnd, VFill);
 }

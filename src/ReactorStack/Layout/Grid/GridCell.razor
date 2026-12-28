@@ -1,4 +1,4 @@
-<div @attributes="AdditionalAttributes" class="@CellClass" style="@GridClasses.CellStyle(Column, Row, ColumnSpan, RowSpan)">
+<div @attributes="AdditionalAttributes" class="@CellClass" style="@GridClasses.CellStyle(GridColumn, GridRow, GridColumnSpan, GridRowSpan)">
     @ChildContent
 </div>
 
@@ -7,25 +7,25 @@
     /// Zero-based column. Leave unset and the cell flows with the other children.
     /// </summary>
     [Parameter]
-    public int? Column { get; set; }
+    public int? GridColumn { get; set; }
 
     /// <summary>
     /// Zero-based row. Leave unset and the cell flows with the other children.
     /// </summary>
     [Parameter]
-    public int? Row { get; set; }
+    public int? GridRow { get; set; }
 
     /// <summary>
     /// How many columns this cell covers. The default is 1.
     /// </summary>
     [Parameter]
-    public int ColumnSpan { get; set; } = 1;
+    public int GridColumnSpan { get; set; } = 1;
 
     /// <summary>
     /// How many rows this cell covers. The default is 1.
     /// </summary>
     [Parameter]
-    public int RowSpan { get; set; } = 1;
+    public int GridRowSpan { get; set; } = 1;
 
     /// <summary>
     /// Extra classes on the cell.

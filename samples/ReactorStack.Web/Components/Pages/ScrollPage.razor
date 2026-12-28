@@ -9,7 +9,7 @@
         <VStack Spacing="VStackSpacing.Sm">
             <h1 class="text-3xl font-semibold tracking-tight">Scroll</h1>
             <p class="text-[hsl(var(--muted-foreground))]">
-                One child. Orientation is Vertical, Horizontal, Both, or Neither. Vertical is the default.
+                One child. VScrollView scrolls vertically. HScrollView scrolls horizontally. ScrollView sets Both or Neither.
                 Scroll bars are Default, Always, or Never. ScrollX, ScrollY, and ContentSize follow the browser.
                 A scrolling axis needs a size, or the scroll view grows with its child.
             </p>
@@ -17,7 +17,7 @@
 
         <VStack Spacing="VStackSpacing.Sm">
             <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Vertical</h2>
-            <ScrollView Class="h-40 w-56 rounded-[var(--radius)] border border-[hsl(var(--border))]">
+            <VScrollView Class="h-40 w-56 rounded-[var(--radius)] border border-[hsl(var(--border))]">
                 <VStack Spacing="VStackSpacing.Sm">
                     <BoxView CornerRadius="BoxRadius.Md" Height="2.5rem">1</BoxView>
                     <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="2.5rem">2</BoxView>
@@ -26,12 +26,12 @@
                     <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="2.5rem">5</BoxView>
                     <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="2.5rem">6</BoxView>
                 </VStack>
-            </ScrollView>
+            </VScrollView>
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
             <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Horizontal</h2>
-            <ScrollView Orientation="ScrollOrientation.Horizontal" Class="h-24 w-56 rounded-[var(--radius)] border border-[hsl(var(--border))]">
+            <HScrollView Class="h-24 w-56 rounded-[var(--radius)] border border-[hsl(var(--border))]">
                 <HStack Spacing="HStackSpacing.Sm">
                     <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">1</BoxView>
                     <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">2</BoxView>
@@ -40,7 +40,7 @@
                     <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">5</BoxView>
                     <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">6</BoxView>
                 </HStack>
-            </ScrollView>
+            </HScrollView>
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
@@ -211,25 +211,25 @@
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Start</span>
                     <ScrollView Class="h-28 w-40 rounded-[var(--radius)] border border-[hsl(var(--border))]">
-                        <BoxView VerticalOptions="LayoutOptions.Start" HorizontalOptions="LayoutOptions.Start" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+                        <BoxView VStart HStart CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
                     </ScrollView>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Center</span>
                     <ScrollView Class="h-28 w-40 rounded-[var(--radius)] border border-[hsl(var(--border))]">
-                        <BoxView VerticalOptions="LayoutOptions.Center" HorizontalOptions="LayoutOptions.Center" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+                        <BoxView Center CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
                     </ScrollView>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">End</span>
                     <ScrollView Class="h-28 w-40 rounded-[var(--radius)] border border-[hsl(var(--border))]">
-                        <BoxView VerticalOptions="LayoutOptions.End" HorizontalOptions="LayoutOptions.End" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+                        <BoxView VEnd HEnd CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
                     </ScrollView>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Fill</span>
                     <ScrollView Class="h-28 w-40 rounded-[var(--radius)] border border-[hsl(var(--border))]">
-                        <BoxView VerticalOptions="LayoutOptions.Fill" HorizontalOptions="LayoutOptions.Fill" CornerRadius="BoxRadius.Md">A</BoxView>
+                        <BoxView VFill HFill CornerRadius="BoxRadius.Md">A</BoxView>
                     </ScrollView>
                 </VStack>
             </div>
@@ -240,8 +240,8 @@
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Start</span>
-                    <Grid Columns="1" Class="h-40 w-56 grid-rows-1 rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <ScrollView HorizontalOptions="LayoutOptions.Start" Class="h-24 w-32 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--background))]">
+                    <Grid Class="h-40 w-56 grid-rows-1 rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <ScrollView HStart Class="h-24 w-32 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--background))]">
                             <VStack Spacing="VStackSpacing.Xs">
                                 <BoxView CornerRadius="BoxRadius.Md" Height="2rem">1</BoxView>
                                 <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="2rem">2</BoxView>
@@ -252,8 +252,8 @@
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Center</span>
-                    <Grid Columns="1" Class="h-40 w-56 grid-rows-1 rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <ScrollView HorizontalOptions="LayoutOptions.Center" Class="h-24 w-32 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--background))]">
+                    <Grid Class="h-40 w-56 grid-rows-1 rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <ScrollView HCenter Class="h-24 w-32 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--background))]">
                             <VStack Spacing="VStackSpacing.Xs">
                                 <BoxView CornerRadius="BoxRadius.Md" Height="2rem">1</BoxView>
                                 <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="2rem">2</BoxView>
@@ -264,8 +264,8 @@
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">End</span>
-                    <Grid Columns="1" Class="h-40 w-56 grid-rows-1 rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <ScrollView HorizontalOptions="LayoutOptions.End" Class="h-24 w-32 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--background))]">
+                    <Grid Class="h-40 w-56 grid-rows-1 rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <ScrollView HEnd Class="h-24 w-32 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--background))]">
                             <VStack Spacing="VStackSpacing.Xs">
                                 <BoxView CornerRadius="BoxRadius.Md" Height="2rem">1</BoxView>
                                 <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="2rem">2</BoxView>
@@ -276,8 +276,8 @@
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Fill</span>
-                    <Grid Columns="1" Class="h-40 w-56 grid-rows-1 rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <ScrollView HorizontalOptions="LayoutOptions.Fill" Class="h-24 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--background))]">
+                    <Grid Class="h-40 w-56 grid-rows-1 rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <ScrollView HFill Class="h-24 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--background))]">
                             <VStack Spacing="VStackSpacing.Xs">
                                 <BoxView CornerRadius="BoxRadius.Md" Height="2rem">1</BoxView>
                                 <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="2rem">2</BoxView>
@@ -294,8 +294,8 @@
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Start</span>
-                    <Grid Columns="1" Class="h-40 w-40 grid-rows-1 rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <ScrollView VerticalOptions="LayoutOptions.Start" Class="h-24 w-32 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--background))]">
+                    <Grid Class="h-40 w-40 grid-rows-1 rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <ScrollView VStart Class="h-24 w-32 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--background))]">
                             <VStack Spacing="VStackSpacing.Xs">
                                 <BoxView CornerRadius="BoxRadius.Md" Height="2rem">1</BoxView>
                                 <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="2rem">2</BoxView>
@@ -306,8 +306,8 @@
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Center</span>
-                    <Grid Columns="1" Class="h-40 w-40 grid-rows-1 rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <ScrollView VerticalOptions="LayoutOptions.Center" Class="h-24 w-32 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--background))]">
+                    <Grid Class="h-40 w-40 grid-rows-1 rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <ScrollView VCenter Class="h-24 w-32 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--background))]">
                             <VStack Spacing="VStackSpacing.Xs">
                                 <BoxView CornerRadius="BoxRadius.Md" Height="2rem">1</BoxView>
                                 <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="2rem">2</BoxView>
@@ -318,8 +318,8 @@
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">End</span>
-                    <Grid Columns="1" Class="h-40 w-40 grid-rows-1 rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <ScrollView VerticalOptions="LayoutOptions.End" Class="h-24 w-32 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--background))]">
+                    <Grid Class="h-40 w-40 grid-rows-1 rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <ScrollView VEnd Class="h-24 w-32 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--background))]">
                             <VStack Spacing="VStackSpacing.Xs">
                                 <BoxView CornerRadius="BoxRadius.Md" Height="2rem">1</BoxView>
                                 <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="2rem">2</BoxView>
@@ -330,8 +330,8 @@
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Fill</span>
-                    <Grid Columns="1" Class="h-40 w-40 grid-rows-1 rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <ScrollView VerticalOptions="LayoutOptions.Fill" Class="w-32 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--background))]">
+                    <Grid Class="h-40 w-40 grid-rows-1 rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <ScrollView VFill Class="w-32 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--background))]">
                             <VStack Spacing="VStackSpacing.Xs">
                                 <BoxView CornerRadius="BoxRadius.Md" Height="2.5rem">1</BoxView>
                                 <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="2.5rem">2</BoxView>
@@ -347,8 +347,8 @@
 
         <VStack Spacing="VStackSpacing.Sm">
             <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Both axes</h2>
-            <Grid Columns="1" Class="h-40 w-56 grid-rows-1 rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                <ScrollView HorizontalOptions="LayoutOptions.Center" VerticalOptions="LayoutOptions.Center" Class="h-24 w-32 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--background))]">
+            <Grid Class="h-40 w-56 grid-rows-1 rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                <ScrollView Center Class="h-24 w-32 rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--background))]">
                     <VStack Spacing="VStackSpacing.Xs">
                         <BoxView CornerRadius="BoxRadius.Md" Height="2rem">1</BoxView>
                         <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="2rem">2</BoxView>

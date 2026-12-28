@@ -9,7 +9,7 @@ Base primitives come first. Later components are composed from them and follow t
 
 The package id is `Reactor.Stack`. The root namespace is `ReactorStack`, and each folder adds a segment (`ReactorStack.Theme`). The library targets `net11.0`.
 
-`AppTheme`, `ThemeProvider`, `VStack`, `HStack`, `Grid`, `GridCell`, `ScrollView`, and `BoxView` ship now. The other layout, controls, and overlays are the open [New Component](https://github.com/olaboutcode/reactor-stack/issues?q=is%3Aopen+label%3A%22New%20Component%22) issues.
+`AppTheme`, `ThemeProvider`, `VStack`, `HStack`, `Grid`, `GridCell`, `ScrollView`, `VScrollView`, `HScrollView`, and `BoxView` ship now. The other layout, controls, and overlays are the open [New Component](https://github.com/olaboutcode/reactor-stack/issues?q=is%3Aopen+label%3A%22New%20Component%22) issues.
 
 ## Structure
 
@@ -20,7 +20,7 @@ samples/ReactorStack.Web/     Blazor Web App, Interactive Server
 tests/ReactorStack.Tests/
 ```
 
-Theme types live in `Theme` (`ReactorStack.Theme`). `LayoutOptions` and `LayoutAlignment` live in `Primitives` (`ReactorStack.Primitives`). Each component lives in its own directory under `Layout`, `Controls`, or `Overlays`, and that directory is the namespace. `VStack` is `ReactorStack.Layout.VStack`. `HStack` is `ReactorStack.Layout.HStack`. `Grid` is `ReactorStack.Layout.Grid`. `ScrollView` is `ReactorStack.Layout.ScrollView`. `BoxView` is `ReactorStack.Controls.BoxView`.
+Theme types live in `Theme` (`ReactorStack.Theme`). `LayoutOptions` and `LayoutAlignment` live in `Primitives` (`ReactorStack.Primitives`). Each component lives in its own directory under `Layout`, `Controls`, or `Overlays`, and that directory is the namespace. `VStack` is `ReactorStack.Layout.VStack`. `HStack` is `ReactorStack.Layout.HStack`. `Grid` is `ReactorStack.Layout.Grid`. `ScrollView` is `ReactorStack.Layout.ScrollView`. `VScrollView` is `ReactorStack.Layout.VScrollView`. `HScrollView` is `ReactorStack.Layout.HScrollView`. `BoxView` is `ReactorStack.Controls.BoxView`.
 
 ## Run the sample
 
@@ -38,41 +38,41 @@ The sample loads Tailwind from the CDN, sets Lexend as the typeface, and wraps t
 
 `VStack` stacks its children vertically. `HStack` stacks them horizontally. `Spacing` and `Padding` read the theme scale. Each stack owns those types in its own namespace.
 
-`HorizontalOptions` and `VerticalOptions` are one `LayoutOptions` on every view. `Alignment` is `Start`, `Center`, `End`, or `Fill`. The default is `Fill`, which does not expand. `Expands` is the other field. A vertical stack, a horizontal stack, and a grid ignore it. A star row or column takes that leftover space. Tailwind is the class layer: horizontal is `justify-self-*` and vertical is `self-*`. A `VStack` honors the horizontal option and stacks from the top. An `HStack` honors the vertical option and stacks from the start. A `Grid` honors both. `BoxView` is a colored rectangle. `Color` is a theme color. `Fill` is a CSS color or gradient and replaces `Color`. `CornerRadius` is a theme radius. `Radius` is Maui's corner radius: one length, or four lengths for the top-left, top-right, bottom-left, and bottom-right. A number is pixels. `Radius` replaces `CornerRadius`. The default size is 40 by 40 when that alignment is not `Fill`. `Width` and `Height` are CSS lengths for `WidthRequest` and `HeightRequest`.
+Alignment is `HStart`, `HCenter`, `HEnd`, `HFill`, `VStart`, `VCenter`, `VEnd`, `VFill`, and `Center`. No flag means fill. A `VStack` honors the horizontal flags and stacks from the top. An `HStack` honors the vertical flags and stacks from the start. A `Grid` honors both. `BoxView` is a colored rectangle. `Color` is a theme color. `Fill` is a CSS color or gradient and replaces `Color`. `CornerRadius` is a theme radius. `Radius` is one length, or four lengths for the top-left, top-right, bottom-left, and bottom-right. A number is pixels. `Radius` replaces `CornerRadius`. The default size is 40 by 40 when that axis is not fill. `Width` and `Height` are CSS lengths.
 
 ```razor
 <VStack Spacing="StackSpacing.Md">
-    <BoxView HorizontalOptions="LayoutOptions.Center" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" />
+    <BoxView HCenter CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" />
     <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" />
 </VStack>
 
-<Grid Columns="1" Class="h-28 grid-rows-1">
-    <BoxView HorizontalOptions="LayoutOptions.Center" VerticalOptions="LayoutOptions.Center"
+<Grid Class="h-28 grid-rows-1">
+    <BoxView Center
              CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" />
 </Grid>
 ```
 
-`ScrollView` scrolls one child. `Orientation` is `Vertical` by default, or `Horizontal`, `Both`, or `Neither`. A vertical scroll lets the child grow taller than the viewport and keeps the width inside it. A horizontal scroll lets the child grow wider and keeps the height inside it. `Neither` clips and does not scroll. `HorizontalScrollBarVisibility` and `VerticalScrollBarVisibility` are `Default`, `Always`, or `Never`. `Never` hides the bar and still scrolls. `ScrollX`, `ScrollY`, and `ContentSize` follow the browser. `Scrolled` fires for a user scroll and for `ScrollToAsync`. `ScrollToAsync` moves to a pixel position, or brings an element to `MakeVisible`, `Start`, `Center`, or `End`. Give the scrolling axis a size, or the scroll view grows with its child and does not scroll. `Padding` reads the theme scale and insets the scrollport.
+`VScrollView` scrolls one child vertically. `HScrollView` scrolls one child horizontally. `ScrollView` also sets `Both` or `Neither`. A vertical scroll lets the child grow taller than the viewport and keeps the width inside it. A horizontal scroll lets the child grow wider and keeps the height inside it. `Neither` clips and does not scroll. `HorizontalScrollBarVisibility` and `VerticalScrollBarVisibility` are `Default`, `Always`, or `Never`. `Never` hides the bar and still scrolls. `ScrollX`, `ScrollY`, and `ContentSize` follow the browser. `Scrolled` fires for a user scroll and for `ScrollToAsync`. `ScrollToAsync` moves to a pixel position, or brings an element to `MakeVisible`, `Start`, `Center`, or `End`. Give the scrolling axis a size, or the scroll view grows with its child and does not scroll. `Padding` reads the theme scale and insets the scrollport.
 
 ```razor
-<ScrollView Class="h-40">
+<VScrollView Class="h-40">
     <VStack Spacing="StackSpacing.Md">
         <BoxView CornerRadius="BoxRadius.Md" Height="2.5rem" />
         <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="2.5rem" />
     </VStack>
-</ScrollView>
+</VScrollView>
 ```
 
-`Grid` places children in column order. `Columns` is a count of equal star columns. `ColumnDefinitions` and `RowDefinitions` use the Maui shorthand: `*` and `2*` are star tracks, `Auto` sizes to the content, and a number is pixels. A CSS length such as `6rem` is also a track. A set column list replaces `Columns`. Unset row definitions stay implicit, so children keep flowing. `RowSpacing`, `ColumnSpacing`, and `Padding` read the theme scale. `GridCell` sets a zero-based row and column, plus a span. `/stack`, `/grid`, and `/scroll` show every spacing, alignment, padding, column count, definition, gap, span, box color, radius, fill, and scroll orientation.
+`Grid` places children in column order. `Columns` and `Rows` are comma-separated tracks: `*` and `2*` are star tracks, `Auto` sizes to the content, and a number is pixels. A CSS length such as `6rem` is also a track. Leave `Columns` unset for one star column. Leave `Rows` unset and rows stay implicit, so children keep flowing. `RowSpacing`, `ColumnSpacing`, and `Padding` read the theme scale. `GridCell` sets `GridColumn`, `GridRow`, `GridColumnSpan`, and `GridRowSpan`. `/stack`, `/grid`, and `/scroll` show every spacing, alignment, padding, track list, gap, span, box color, radius, fill, and scroll direction.
 
 ```razor
-<Grid Columns="3" RowSpacing="GridSpacing.Md" ColumnSpacing="GridSpacing.Md">
-    <GridCell ColumnSpan="2">One</GridCell>
+<Grid Columns="*,*,*" RowSpacing="GridSpacing.Md" ColumnSpacing="GridSpacing.Md">
+    <GridCell GridColumnSpan="2">One</GridCell>
     <GridCell>Two</GridCell>
-    <GridCell Column="0" Row="1" ColumnSpan="3">Three</GridCell>
+    <GridCell GridColumn="0" GridRow="1" GridColumnSpan="3">Three</GridCell>
 </Grid>
 
-<Grid ColumnDefinitions="*,2*,Auto" RowDefinitions="Auto,*" Padding="GridSpacing.Md">
+<Grid Columns="*,2*,Auto" Rows="Auto,*" Padding="GridSpacing.Md">
     <BoxView Height="2.5rem" />
     <BoxView Color="BoxColor.Muted" Width="4rem" Height="2.5rem" />
     <BoxView Fill="linear-gradient(90deg, #6d28d9, #dc2626)" Radius="60,20,20,60" Width="8rem" Height="2.5rem" />

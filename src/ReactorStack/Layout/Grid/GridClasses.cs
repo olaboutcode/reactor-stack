@@ -11,21 +11,20 @@ namespace ReactorStack.Layout.Grid;
 internal static class GridClasses
 {
     public static string Build(
-        int columns,
+        string? columns,
         GridSpacing rowSpacing,
         GridSpacing columnSpacing,
         LayoutOptions horizontal,
         LayoutOptions vertical,
         string? extra,
-        string? columnDefinitions = null,
-        string? rowDefinitions = null,
+        string? rows = null,
         GridSpacing padding = GridSpacing.None)
     {
         string?[] parts =
         [
             "grid",
-            Columns(columns, columnDefinitions),
-            Rows(rowDefinitions),
+            Columns(columns),
+            Rows(rows),
             Align("justify-self", horizontal),
             Align("self", vertical),
             Gap("y", rowSpacing),
@@ -46,18 +45,13 @@ internal static class GridClasses
         return columnStyle is null ? rowStyle : rowStyle is null ? columnStyle : $"{columnStyle} {rowStyle}";
     }
 
-    private static string Columns(int columns, string? definitions) =>
+    private static string Columns(string? definitions) =>
         string.IsNullOrWhiteSpace(definitions)
-            ? EqualColumns(columns)
+            ? "grid-cols-[repeat(1,minmax(0,1fr))]"
             : $"grid-cols-[{Template(definitions)}]";
 
     private static string? Rows(string? definitions) =>
         string.IsNullOrWhiteSpace(definitions) ? null : $"grid-rows-[{Template(definitions)}]";
-
-    private static string EqualColumns(int columns) =>
-        columns < 1
-            ? throw new ArgumentOutOfRangeException(nameof(columns), columns, "Columns must be at least 1.")
-            : $"grid-cols-[repeat({columns},minmax(0,1fr))]";
 
     private static string Template(string definitions)
     {

@@ -1,4 +1,4 @@
-<div @attributes="AdditionalAttributes" class="@StackClasses.Column(Spacing, HorizontalOptions, VerticalOptions, Padding, Class)">
+<div @attributes="AdditionalAttributes" class="@StackClasses.Column(Spacing, Horizontal, Vertical, Padding, Class)">
     @ChildContent
 </div>
 
@@ -10,22 +10,64 @@
     public StackSpacing Spacing { get; set; } = StackSpacing.None;
 
     /// <summary>
-    /// Horizontal placement of this stack in its parent. The default is <see cref="LayoutOptions.Fill"/>.
-    /// </summary>
-    [Parameter]
-    public LayoutOptions HorizontalOptions { get; set; } = LayoutOptions.Fill;
-
-    /// <summary>
-    /// Vertical placement of this stack in its parent. The default is <see cref="LayoutOptions.Fill"/>.
-    /// </summary>
-    [Parameter]
-    public LayoutOptions VerticalOptions { get; set; } = LayoutOptions.Fill;
-
-    /// <summary>
     /// Padding inside the stack, on every side. The default is <see cref="StackSpacing.None"/>.
     /// </summary>
     [Parameter]
     public StackSpacing Padding { get; set; } = StackSpacing.None;
+
+    /// <summary>
+    /// Place on both axes at the center. An axis flag on one side replaces this for that side.
+    /// </summary>
+    [Parameter]
+    public bool Center { get; set; }
+
+    /// <summary>
+    /// Place at the horizontal start.
+    /// </summary>
+    [Parameter]
+    public bool HStart { get; set; }
+
+    /// <summary>
+    /// Place at the horizontal center.
+    /// </summary>
+    [Parameter]
+    public bool HCenter { get; set; }
+
+    /// <summary>
+    /// Place at the horizontal end.
+    /// </summary>
+    [Parameter]
+    public bool HEnd { get; set; }
+
+    /// <summary>
+    /// Stretch across the horizontal axis. This is also the default when no horizontal flag is set.
+    /// </summary>
+    [Parameter]
+    public bool HFill { get; set; }
+
+    /// <summary>
+    /// Place at the vertical start.
+    /// </summary>
+    [Parameter]
+    public bool VStart { get; set; }
+
+    /// <summary>
+    /// Place at the vertical center.
+    /// </summary>
+    [Parameter]
+    public bool VCenter { get; set; }
+
+    /// <summary>
+    /// Place at the vertical end.
+    /// </summary>
+    [Parameter]
+    public bool VEnd { get; set; }
+
+    /// <summary>
+    /// Stretch across the vertical axis. This is also the default when no vertical flag is set.
+    /// </summary>
+    [Parameter]
+    public bool VFill { get; set; }
 
     /// <summary>
     /// Extra Tailwind classes appended after the stack classes.
@@ -44,4 +86,8 @@
     /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
+
+    private LayoutOptions Horizontal => LayoutAlign.Horizontal(Center, HStart, HCenter, HEnd, HFill);
+
+    private LayoutOptions Vertical => LayoutAlign.Vertical(Center, VStart, VCenter, VEnd, VFill);
 }

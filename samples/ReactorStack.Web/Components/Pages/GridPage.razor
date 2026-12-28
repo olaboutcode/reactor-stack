@@ -8,13 +8,13 @@
         <VStack Spacing="VStackSpacing.Sm">
             <h1 class="text-3xl font-semibold tracking-tight">Grid</h1>
             <p class="text-[hsl(var(--muted-foreground))]">
-                Column counts, column and row definitions, gaps, padding, spans, placed cells, and both axes of LayoutOptions. A Grid reads Alignment on each child and ignores Expands.
+                Column tracks, row tracks, gaps, padding, spans, and placed cells. HStart, HCenter, HEnd, HFill, VStart, VCenter, VEnd, and VFill place a child in its cell. Center sets both. The default is fill.
             </p>
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
             <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">1 column</h2>
-            <Grid Columns="1" RowSpacing="GridSpacing.Sm" Class="max-w-40">
+            <Grid RowSpacing="GridSpacing.Sm" Class="max-w-40">
                 <BoxView CornerRadius="BoxRadius.Md" Height="3rem">One</BoxView>
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3rem">Two</BoxView>
                 <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="3rem">Three</BoxView>
@@ -23,7 +23,7 @@
 
         <VStack Spacing="VStackSpacing.Sm">
             <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">2 columns</h2>
-            <Grid Columns="2" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm">
+            <Grid Columns="*,*" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm">
                 <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">One</BoxView>
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3.5rem">Two</BoxView>
                 <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="3.5rem">Three</BoxView>
@@ -33,7 +33,7 @@
 
         <VStack Spacing="VStackSpacing.Sm">
             <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">3 columns</h2>
-            <Grid Columns="3" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm">
+            <Grid Columns="*,*,*" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm">
                 <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">One</BoxView>
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3.5rem">Two</BoxView>
                 <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="3.5rem">Three</BoxView>
@@ -45,7 +45,7 @@
 
         <VStack Spacing="VStackSpacing.Sm">
             <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">4 columns</h2>
-            <Grid Columns="4" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm">
+            <Grid Columns="*,*,*,*" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm">
                 <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">1</BoxView>
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3.5rem">2</BoxView>
                 <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="3.5rem">3</BoxView>
@@ -59,7 +59,7 @@
 
         <VStack Spacing="VStackSpacing.Sm">
             <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Wide rows, tight columns</h2>
-            <Grid Columns="3" RowSpacing="GridSpacing.Xl" ColumnSpacing="GridSpacing.Xs">
+            <Grid Columns="*,*,*" RowSpacing="GridSpacing.Xl" ColumnSpacing="GridSpacing.Xs">
                 <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">One</BoxView>
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3.5rem">Two</BoxView>
                 <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="3.5rem">Three</BoxView>
@@ -71,7 +71,7 @@
 
         <VStack Spacing="VStackSpacing.Sm">
             <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Tight rows, wide columns</h2>
-            <Grid Columns="3" RowSpacing="GridSpacing.Xs" ColumnSpacing="GridSpacing.Xl">
+            <Grid Columns="*,*,*" RowSpacing="GridSpacing.Xs" ColumnSpacing="GridSpacing.Xl">
                 <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">One</BoxView>
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3.5rem">Two</BoxView>
                 <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="3.5rem">Three</BoxView>
@@ -86,7 +86,7 @@
             <p class="text-sm text-[hsl(var(--muted-foreground))]">
                 2*, *, and 6rem. Star tracks share the leftover width. A length stays fixed.
             </p>
-            <Grid ColumnDefinitions="2*,*,6rem" ColumnSpacing="GridSpacing.Sm">
+            <Grid Columns="2*,*,6rem" ColumnSpacing="GridSpacing.Sm">
                 <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">2*</BoxView>
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3.5rem">*</BoxView>
                 <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="3.5rem">6rem</BoxView>
@@ -95,7 +95,7 @@
 
         <VStack Spacing="VStackSpacing.Sm">
             <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Auto column</h2>
-            <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="GridSpacing.Sm">
+            <Grid Columns="*,Auto,*" ColumnSpacing="GridSpacing.Sm">
                 <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">*</BoxView>
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="5rem" Height="3.5rem">Auto</BoxView>
                 <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="3.5rem">*</BoxView>
@@ -107,7 +107,7 @@
             <p class="text-sm text-[hsl(var(--muted-foreground))]">
                 Auto, *, and 4rem. The star row takes the leftover height.
             </p>
-            <Grid Columns="1" RowDefinitions="Auto,*,4rem" RowSpacing="GridSpacing.Sm" Class="h-64">
+            <Grid Rows="Auto,*,4rem" RowSpacing="GridSpacing.Sm" Class="h-64">
                 <BoxView CornerRadius="BoxRadius.Md" Height="2.5rem">Auto</BoxView>
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md">*</BoxView>
                 <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md">4rem</BoxView>
@@ -158,8 +158,8 @@
 
         <VStack Spacing="VStackSpacing.Sm">
             <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Column span</h2>
-            <Grid Columns="3" RowSpacing="GridSpacing.Md" ColumnSpacing="GridSpacing.Md">
-                <GridCell ColumnSpan="2">
+            <Grid Columns="*,*,*" RowSpacing="GridSpacing.Md" ColumnSpacing="GridSpacing.Md">
+                <GridCell GridColumnSpan="2">
                     <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">Span 2</BoxView>
                 </GridCell>
                 <GridCell>
@@ -168,7 +168,7 @@
                 <GridCell>
                     <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="3.5rem">Two</BoxView>
                 </GridCell>
-                <GridCell ColumnSpan="2">
+                <GridCell GridColumnSpan="2">
                     <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">Span 2</BoxView>
                 </GridCell>
             </Grid>
@@ -176,8 +176,8 @@
 
         <VStack Spacing="VStackSpacing.Sm">
             <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Row span</h2>
-            <Grid Columns="3" RowSpacing="GridSpacing.Md" ColumnSpacing="GridSpacing.Md">
-                <GridCell RowSpan="2">
+            <Grid Columns="*,*,*" RowSpacing="GridSpacing.Md" ColumnSpacing="GridSpacing.Md">
+                <GridCell GridRowSpan="2">
                     <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="8rem">Rows</BoxView>
                 </GridCell>
                 <GridCell>
@@ -197,8 +197,8 @@
 
         <VStack Spacing="VStackSpacing.Sm">
             <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Row and column span</h2>
-            <Grid Columns="4" RowSpacing="GridSpacing.Md" ColumnSpacing="GridSpacing.Md">
-                <GridCell ColumnSpan="2" RowSpan="2">
+            <Grid Columns="*,*,*,*" RowSpacing="GridSpacing.Md" ColumnSpacing="GridSpacing.Md">
+                <GridCell GridColumnSpan="2" GridRowSpan="2">
                     <BoxView CornerRadius="BoxRadius.Md" Height="8rem">2 × 2</BoxView>
                 </GridCell>
                 <GridCell>
@@ -213,10 +213,10 @@
                 <GridCell>
                     <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3.5rem">D</BoxView>
                 </GridCell>
-                <GridCell ColumnSpan="2">
+                <GridCell GridColumnSpan="2">
                     <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">Span</BoxView>
                 </GridCell>
-                <GridCell ColumnSpan="2">
+                <GridCell GridColumnSpan="2">
                     <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3.5rem">Span</BoxView>
                 </GridCell>
             </Grid>
@@ -224,14 +224,14 @@
 
         <VStack Spacing="VStackSpacing.Sm">
             <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Placed row and column</h2>
-            <Grid Columns="3" RowSpacing="GridSpacing.Md" ColumnSpacing="GridSpacing.Md">
-                <GridCell Column="2" Row="0">
+            <Grid Columns="*,*,*" RowSpacing="GridSpacing.Md" ColumnSpacing="GridSpacing.Md">
+                <GridCell GridColumn="2" GridRow="0">
                     <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">0, 2</BoxView>
                 </GridCell>
-                <GridCell Column="0" Row="1">
+                <GridCell GridColumn="0" GridRow="1">
                     <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3.5rem">1, 0</BoxView>
                 </GridCell>
-                <GridCell Column="1" Row="1" ColumnSpan="2">
+                <GridCell GridColumn="1" GridRow="1" GridColumnSpan="2">
                     <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="3.5rem">1, 1 span 2</BoxView>
                 </GridCell>
             </Grid>
@@ -242,38 +242,38 @@
             <VStack Spacing="VStackSpacing.Md">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Start</span>
-                    <Grid Columns="2" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm" Class="h-28 grid-rows-2">
-                        <BoxView HorizontalOptions="LayoutOptions.Start" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">A</BoxView>
-                        <BoxView Color="BoxColor.Muted" HorizontalOptions="LayoutOptions.Start" CornerRadius="BoxRadius.Md" Width="5rem" Height="2.5rem">B</BoxView>
-                        <BoxView Color="BoxColor.Foreground" HorizontalOptions="LayoutOptions.Start" CornerRadius="BoxRadius.Md" Width="3rem" Height="2.5rem">C</BoxView>
-                        <BoxView HorizontalOptions="LayoutOptions.Start" CornerRadius="BoxRadius.Md" Width="6rem" Height="2.5rem">D</BoxView>
+                    <Grid Columns="*,*" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm" Class="h-28 grid-rows-2">
+                        <BoxView HStart CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" HStart CornerRadius="BoxRadius.Md" Width="5rem" Height="2.5rem">B</BoxView>
+                        <BoxView Color="BoxColor.Foreground" HStart CornerRadius="BoxRadius.Md" Width="3rem" Height="2.5rem">C</BoxView>
+                        <BoxView HStart CornerRadius="BoxRadius.Md" Width="6rem" Height="2.5rem">D</BoxView>
                     </Grid>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Center</span>
-                    <Grid Columns="2" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm" Class="h-28 grid-rows-2">
-                        <BoxView HorizontalOptions="LayoutOptions.Center" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">A</BoxView>
-                        <BoxView Color="BoxColor.Muted" HorizontalOptions="LayoutOptions.Center" CornerRadius="BoxRadius.Md" Width="5rem" Height="2.5rem">B</BoxView>
-                        <BoxView Color="BoxColor.Foreground" HorizontalOptions="LayoutOptions.Center" CornerRadius="BoxRadius.Md" Width="3rem" Height="2.5rem">C</BoxView>
-                        <BoxView HorizontalOptions="LayoutOptions.Center" CornerRadius="BoxRadius.Md" Width="6rem" Height="2.5rem">D</BoxView>
+                    <Grid Columns="*,*" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm" Class="h-28 grid-rows-2">
+                        <BoxView HCenter CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" HCenter CornerRadius="BoxRadius.Md" Width="5rem" Height="2.5rem">B</BoxView>
+                        <BoxView Color="BoxColor.Foreground" HCenter CornerRadius="BoxRadius.Md" Width="3rem" Height="2.5rem">C</BoxView>
+                        <BoxView HCenter CornerRadius="BoxRadius.Md" Width="6rem" Height="2.5rem">D</BoxView>
                     </Grid>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">End</span>
-                    <Grid Columns="2" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm" Class="h-28 grid-rows-2">
-                        <BoxView HorizontalOptions="LayoutOptions.End" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">A</BoxView>
-                        <BoxView Color="BoxColor.Muted" HorizontalOptions="LayoutOptions.End" CornerRadius="BoxRadius.Md" Width="5rem" Height="2.5rem">B</BoxView>
-                        <BoxView Color="BoxColor.Foreground" HorizontalOptions="LayoutOptions.End" CornerRadius="BoxRadius.Md" Width="3rem" Height="2.5rem">C</BoxView>
-                        <BoxView HorizontalOptions="LayoutOptions.End" CornerRadius="BoxRadius.Md" Width="6rem" Height="2.5rem">D</BoxView>
+                    <Grid Columns="*,*" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm" Class="h-28 grid-rows-2">
+                        <BoxView HEnd CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" HEnd CornerRadius="BoxRadius.Md" Width="5rem" Height="2.5rem">B</BoxView>
+                        <BoxView Color="BoxColor.Foreground" HEnd CornerRadius="BoxRadius.Md" Width="3rem" Height="2.5rem">C</BoxView>
+                        <BoxView HEnd CornerRadius="BoxRadius.Md" Width="6rem" Height="2.5rem">D</BoxView>
                     </Grid>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Fill</span>
-                    <Grid Columns="2" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm" Class="h-28 grid-rows-2">
-                        <BoxView HorizontalOptions="LayoutOptions.Fill" CornerRadius="BoxRadius.Md" Height="2.5rem">A</BoxView>
-                        <BoxView Color="BoxColor.Muted" HorizontalOptions="LayoutOptions.Fill" CornerRadius="BoxRadius.Md" Height="2.5rem">B</BoxView>
-                        <BoxView Color="BoxColor.Foreground" HorizontalOptions="LayoutOptions.Fill" CornerRadius="BoxRadius.Md" Height="2.5rem">C</BoxView>
-                        <BoxView HorizontalOptions="LayoutOptions.Fill" CornerRadius="BoxRadius.Md" Height="2.5rem">D</BoxView>
+                    <Grid Columns="*,*" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm" Class="h-28 grid-rows-2">
+                        <BoxView HFill CornerRadius="BoxRadius.Md" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" HFill CornerRadius="BoxRadius.Md" Height="2.5rem">B</BoxView>
+                        <BoxView Color="BoxColor.Foreground" HFill CornerRadius="BoxRadius.Md" Height="2.5rem">C</BoxView>
+                        <BoxView HFill CornerRadius="BoxRadius.Md" Height="2.5rem">D</BoxView>
                     </Grid>
                 </VStack>
             </VStack>
@@ -284,38 +284,38 @@
             <VStack Spacing="VStackSpacing.Md">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Start</span>
-                    <Grid Columns="2" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm" Class="h-40 grid-rows-2">
-                        <BoxView VerticalOptions="LayoutOptions.Start" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">A</BoxView>
-                        <BoxView Color="BoxColor.Muted" VerticalOptions="LayoutOptions.Start" CornerRadius="BoxRadius.Md" Width="5rem" Height="2rem">B</BoxView>
-                        <BoxView Color="BoxColor.Foreground" VerticalOptions="LayoutOptions.Start" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">C</BoxView>
-                        <BoxView VerticalOptions="LayoutOptions.Start" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">D</BoxView>
+                    <Grid Columns="*,*" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm" Class="h-40 grid-rows-2">
+                        <BoxView VStart CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" VStart CornerRadius="BoxRadius.Md" Width="5rem" Height="2rem">B</BoxView>
+                        <BoxView Color="BoxColor.Foreground" VStart CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">C</BoxView>
+                        <BoxView VStart CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">D</BoxView>
                     </Grid>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Center</span>
-                    <Grid Columns="2" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm" Class="h-40 grid-rows-2">
-                        <BoxView VerticalOptions="LayoutOptions.Center" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">A</BoxView>
-                        <BoxView Color="BoxColor.Muted" VerticalOptions="LayoutOptions.Center" CornerRadius="BoxRadius.Md" Width="5rem" Height="2rem">B</BoxView>
-                        <BoxView Color="BoxColor.Foreground" VerticalOptions="LayoutOptions.Center" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">C</BoxView>
-                        <BoxView VerticalOptions="LayoutOptions.Center" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">D</BoxView>
+                    <Grid Columns="*,*" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm" Class="h-40 grid-rows-2">
+                        <BoxView VCenter CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" VCenter CornerRadius="BoxRadius.Md" Width="5rem" Height="2rem">B</BoxView>
+                        <BoxView Color="BoxColor.Foreground" VCenter CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">C</BoxView>
+                        <BoxView VCenter CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">D</BoxView>
                     </Grid>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">End</span>
-                    <Grid Columns="2" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm" Class="h-40 grid-rows-2">
-                        <BoxView VerticalOptions="LayoutOptions.End" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">A</BoxView>
-                        <BoxView Color="BoxColor.Muted" VerticalOptions="LayoutOptions.End" CornerRadius="BoxRadius.Md" Width="5rem" Height="2rem">B</BoxView>
-                        <BoxView Color="BoxColor.Foreground" VerticalOptions="LayoutOptions.End" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">C</BoxView>
-                        <BoxView VerticalOptions="LayoutOptions.End" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">D</BoxView>
+                    <Grid Columns="*,*" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm" Class="h-40 grid-rows-2">
+                        <BoxView VEnd CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" VEnd CornerRadius="BoxRadius.Md" Width="5rem" Height="2rem">B</BoxView>
+                        <BoxView Color="BoxColor.Foreground" VEnd CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">C</BoxView>
+                        <BoxView VEnd CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">D</BoxView>
                     </Grid>
                 </VStack>
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Fill</span>
-                    <Grid Columns="2" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm" Class="h-40 grid-rows-2">
-                        <BoxView VerticalOptions="LayoutOptions.Fill" CornerRadius="BoxRadius.Md" Width="4rem">A</BoxView>
-                        <BoxView Color="BoxColor.Muted" VerticalOptions="LayoutOptions.Fill" CornerRadius="BoxRadius.Md" Width="5rem">B</BoxView>
-                        <BoxView Color="BoxColor.Foreground" VerticalOptions="LayoutOptions.Fill" CornerRadius="BoxRadius.Md" Width="3rem">C</BoxView>
-                        <BoxView VerticalOptions="LayoutOptions.Fill" CornerRadius="BoxRadius.Md" Width="4rem">D</BoxView>
+                    <Grid Columns="*,*" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm" Class="h-40 grid-rows-2">
+                        <BoxView VFill CornerRadius="BoxRadius.Md" Width="4rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" VFill CornerRadius="BoxRadius.Md" Width="5rem">B</BoxView>
+                        <BoxView Color="BoxColor.Foreground" VFill CornerRadius="BoxRadius.Md" Width="3rem">C</BoxView>
+                        <BoxView VFill CornerRadius="BoxRadius.Md" Width="4rem">D</BoxView>
                     </Grid>
                 </VStack>
             </VStack>
@@ -323,11 +323,11 @@
 
         <VStack Spacing="VStackSpacing.Sm">
             <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Both axes</h2>
-            <Grid Columns="2" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm" Class="h-40 grid-rows-2">
-                <BoxView HorizontalOptions="LayoutOptions.Center" VerticalOptions="LayoutOptions.Center" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">A</BoxView>
-                <BoxView Color="BoxColor.Muted" HorizontalOptions="LayoutOptions.Center" VerticalOptions="LayoutOptions.Center" CornerRadius="BoxRadius.Md" Width="5rem" Height="2.5rem">B</BoxView>
-                <BoxView Color="BoxColor.Foreground" HorizontalOptions="LayoutOptions.Center" VerticalOptions="LayoutOptions.Center" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">C</BoxView>
-                <BoxView HorizontalOptions="LayoutOptions.Center" VerticalOptions="LayoutOptions.Center" CornerRadius="BoxRadius.Md" Width="4rem" Height="3rem">D</BoxView>
+            <Grid Columns="*,*" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm" Class="h-40 grid-rows-2">
+                <BoxView Center CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">A</BoxView>
+                <BoxView Color="BoxColor.Muted" Center CornerRadius="BoxRadius.Md" Width="5rem" Height="2.5rem">B</BoxView>
+                <BoxView Color="BoxColor.Foreground" Center CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">C</BoxView>
+                <BoxView Center CornerRadius="BoxRadius.Md" Width="4rem" Height="3rem">D</BoxView>
             </Grid>
         </VStack>
     </VStack>

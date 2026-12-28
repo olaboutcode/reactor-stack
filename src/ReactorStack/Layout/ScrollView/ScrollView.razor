@@ -1,7 +1,7 @@
 @using Microsoft.JSInterop
 @implements IAsyncDisposable
 
-<div @attributes="AdditionalAttributes" class="@ScrollClasses.Frame(HorizontalOptions, VerticalOptions, Padding, Class)">
+<div @attributes="AdditionalAttributes" class="@ScrollClasses.Frame(Horizontal, Vertical, Padding, Class)">
     <div @ref="_port" class="@ScrollClasses.Port(Orientation, HorizontalScrollBarVisibility, VerticalScrollBarVisibility)">
         @ChildContent
     </div>
@@ -31,16 +31,58 @@
     public ScrollBarVisibility VerticalScrollBarVisibility { get; set; } = ScrollBarVisibility.Default;
 
     /// <summary>
-    /// Horizontal placement of this scroll view in its parent. The default is <see cref="LayoutOptions.Fill"/>.
+    /// Place on both axes at the center. An axis flag on one side replaces this for that side.
     /// </summary>
     [Parameter]
-    public LayoutOptions HorizontalOptions { get; set; } = LayoutOptions.Fill;
+    public bool Center { get; set; }
 
     /// <summary>
-    /// Vertical placement of this scroll view in its parent. The default is <see cref="LayoutOptions.Fill"/>.
+    /// Place at the horizontal start.
     /// </summary>
     [Parameter]
-    public LayoutOptions VerticalOptions { get; set; } = LayoutOptions.Fill;
+    public bool HStart { get; set; }
+
+    /// <summary>
+    /// Place at the horizontal center.
+    /// </summary>
+    [Parameter]
+    public bool HCenter { get; set; }
+
+    /// <summary>
+    /// Place at the horizontal end.
+    /// </summary>
+    [Parameter]
+    public bool HEnd { get; set; }
+
+    /// <summary>
+    /// Stretch across the horizontal axis. This is also the default when no horizontal flag is set.
+    /// </summary>
+    [Parameter]
+    public bool HFill { get; set; }
+
+    /// <summary>
+    /// Place at the vertical start.
+    /// </summary>
+    [Parameter]
+    public bool VStart { get; set; }
+
+    /// <summary>
+    /// Place at the vertical center.
+    /// </summary>
+    [Parameter]
+    public bool VCenter { get; set; }
+
+    /// <summary>
+    /// Place at the vertical end.
+    /// </summary>
+    [Parameter]
+    public bool VEnd { get; set; }
+
+    /// <summary>
+    /// Stretch across the vertical axis. This is also the default when no vertical flag is set.
+    /// </summary>
+    [Parameter]
+    public bool VFill { get; set; }
 
     /// <summary>
     /// Padding inside the scroll view, on every side. The default is <see cref="ScrollSpacing.None"/>.
@@ -71,6 +113,10 @@
     /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
+
+    private LayoutOptions Horizontal => LayoutAlign.Horizontal(Center, HStart, HCenter, HEnd, HFill);
+
+    private LayoutOptions Vertical => LayoutAlign.Vertical(Center, VStart, VCenter, VEnd, VFill);
 
     /// <summary>
     /// Horizontal scroll position, in pixels. A browser may report a negative value while overscrolling.
