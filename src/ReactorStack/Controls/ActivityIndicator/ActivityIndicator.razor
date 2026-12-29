@@ -1,0 +1,20 @@
+@inherits ReactorStack.Primitives.View
+
+<div
+    @attributes="AdditionalAttributes"
+    role="@ActivityIndicatorClasses.Status"
+    inert="@(!IsEnabled)"
+    hidden="@(!IsRunning)"
+    class="@ActivityIndicatorClasses.Build(Horizontal, Vertical, Class, IsRunning)"
+    style="@ActivityIndicatorClasses.Paint(FrameStyle, Color)">
+    <span class="sr-only">@ActivityIndicatorClasses.Label</span>
+    <span class="@ActivityIndicatorClasses.Spinner" aria-hidden="true"></span>
+</div>
+
+@code {
+    [Parameter]
+    public bool IsRunning { get; set; }
+
+    [Parameter]
+    public string? Color { get; set; }
+}
