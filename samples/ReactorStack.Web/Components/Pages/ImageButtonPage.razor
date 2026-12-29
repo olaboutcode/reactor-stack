@@ -1,0 +1,70 @@
+@page "/imagebutton"
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+
+<PageTitle>ImageButton</PageTitle>
+
+<main>
+    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="1" Text="ImageButton" />
+            <Label Text="An image button. Source is a URL. Alt is the accessible name. Aspect matches Image. OnClicked runs on click. IsEnabled false disables it." />
+            <Label id="clicks" Text="@("Clicks " + _clicks)" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Source" />
+            <ImageButton id="mark" Source="image-mark.svg" Alt="A violet field with an orange circle and a white square" Width="12rem" Height="6rem" Class="bg-[hsl(var(--muted))]" OnClicked="Count" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Aspect" />
+            <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">AspectFit</span>
+                    <ImageButton id="fit" Source="image-mark.svg" Alt="Contained mark" Aspect="Aspect.AspectFit" Width="12rem" Height="8rem" Class="bg-[hsl(var(--muted))]" />
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">AspectFill</span>
+                    <ImageButton id="cover" Source="image-mark.svg" Alt="Covered mark" Aspect="Aspect.AspectFill" Width="12rem" Height="8rem" Class="bg-[hsl(var(--muted))]" />
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Fill</span>
+                    <ImageButton id="stretch" Source="image-mark.svg" Alt="Stretched mark" Aspect="Aspect.Fill" Width="12rem" Height="8rem" Class="bg-[hsl(var(--muted))]" />
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Center</span>
+                    <ImageButton id="center" Source="image-mark.svg" Alt="Centered mark" Aspect="Aspect.Center" Width="12rem" Height="8rem" Class="bg-[hsl(var(--muted))]" />
+                </VStack>
+            </div>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Enabled" />
+            <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">
+                <ImageButton id="on" Source="image-mark.svg" Alt="On" Width="6rem" Height="4rem" OnClicked="Count" />
+                <ImageButton id="off" Source="image-mark.svg" Alt="Off" IsEnabled="false" Width="6rem" Height="4rem" OnClicked="Count" />
+            </div>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Alignment" />
+            <Grid Columns="* *" Rows="* *" Class="h-48 bg-[hsl(var(--muted))]">
+                <ImageButton Source="image-mark.svg" Alt="Start" HStart VStart Width="4rem" Height="3rem" />
+                <ImageButton Source="image-mark.svg" Alt="End" HEnd VStart Width="4rem" Height="3rem" />
+                <ImageButton Source="image-mark.svg" Alt="Center" Center Width="4rem" Height="3rem" />
+                <ImageButton Source="image-mark.svg" Alt="Fill" HFill VEnd Width="4rem" Height="3rem" />
+            </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Size" />
+            <ImageButton id="wide" Source="image-mark.svg" Alt="Wide mark" Width="12rem" Height="4rem" />
+        </VStack>
+    </VStack>
+</main>
+
+@code {
+    private int _clicks;
+
+    private void Count() => _clicks++;
+}

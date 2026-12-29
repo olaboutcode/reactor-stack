@@ -1,0 +1,45 @@
+@using ReactorStack.Controls.Image
+@inherits ReactorStack.Primitives.View
+
+<button
+    @attributes="AdditionalAttributes"
+    type="button"
+    aria-label="@ImageClasses.Alt(Alt)"
+    disabled="@(!IsEnabled)"
+    class="@Classes"
+    style="@FrameStyle"
+    @onclick="OnClicked">
+    <img
+        src="@ImageClasses.Url(Source)"
+        alt="@ImageClasses.Alt(Alt)"
+        class="@ImageButtonClasses.Picture(Aspect)" />
+</button>
+
+@code {
+    private string Classes => ImageButtonClasses.Build(Horizontal, Vertical, Alt, Class);
+
+    /// <summary>
+    /// Address of the picture. A URL.
+    /// </summary>
+    [Parameter]
+    public string? Source { get; set; }
+
+    /// <summary>
+    /// How the picture fits its box. The default, <see cref="Aspect.AspectFit"/>, contains the picture.
+    /// </summary>
+    [Parameter]
+    public Aspect Aspect { get; set; } = Aspect.AspectFit;
+
+    /// <summary>
+    /// Accessible name. Required.
+    /// </summary>
+    [Parameter]
+    [EditorRequired]
+    public string? Alt { get; set; }
+
+    /// <summary>
+    /// Raised when the button is clicked.
+    /// </summary>
+    [Parameter]
+    public EventCallback<MouseEventArgs> OnClicked { get; set; }
+}
