@@ -1,0 +1,70 @@
+@page "/timepicker"
+@using System.Globalization
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+
+<PageTitle>TimePicker</PageTitle>
+
+<main>
+    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="1" Text="TimePicker" />
+            <Label Text="A time picker. Time is the time of day. Null means none. OnTimeSelected reports the next time. The control is a native time input. The browser formats the time. IsEnabled false disables it." />
+            <Label id="time" Text="@("Time " + Shown(_time))" />
+            <Label id="changes" Text="@("Changes " + _changes)" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Time" />
+            <TimePicker id="clock" Time="@_time" OnTimeSelected="Choose" />
+            <TimePicker id="set" Time="@_set" HStart />
+            <TimePicker id="seconds" Time="@_seconds" HStart />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Enabled" />
+            <Label id="blocked" Text="@("Blocked " + _blocked)" />
+            <TimePicker id="off" Time="@_off" IsEnabled="false" OnTimeSelected="Blocked" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Alignment" />
+            <Grid Columns="* *" Rows="* *" Class="h-40">
+                <TimePicker Time="@_set" HStart VStart />
+                <TimePicker Time="@_set" HEnd VStart />
+                <TimePicker Time="@_set" Center />
+                <TimePicker Time="@_set" HFill VEnd />
+            </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Size" />
+            <TimePicker id="wide" Time="@_set" Width="12rem" Height="4rem" />
+        </VStack>
+    </VStack>
+</main>
+
+@code {
+    private static readonly TimeSpan _set = new(14, 30, 0);
+    private static readonly TimeSpan _seconds = new(9, 15, 30);
+    private static readonly TimeSpan _off = new(8, 0, 0);
+    private TimeSpan? _time;
+    private int _changes;
+    private int _blocked;
+
+    private Task Choose(TimeSpan? time)
+    {
+        _time = time;
+        _changes++;
+        return Task.CompletedTask;
+    }
+
+    private Task Blocked(TimeSpan? time)
+    {
+        _ = time;
+        _blocked++;
+        return Task.CompletedTask;
+    }
+
+    private static string Shown(TimeSpan? time) =>
+        time is null ? "none" : time.Value.ToString("hh\\:mm\\:ss", CultureInfo.InvariantCulture);
+}

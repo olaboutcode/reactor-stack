@@ -1,0 +1,35 @@
+@inherits ReactorStack.Primitives.View
+
+<input
+    @attributes="AdditionalAttributes"
+    type="time"
+    step="@TimePickerClasses.Step(Time)"
+    value="@TimePickerClasses.Shown(Time)"
+    disabled="@(!IsEnabled)"
+    class="@TimePickerClasses.Build(Horizontal, Vertical, Class)"
+    style="@FrameStyle"
+    @onchange="HandleChange" />
+
+@code {
+    /// <summary>
+    /// Time of day. Null means none.
+    /// </summary>
+    [Parameter]
+    public TimeSpan? Time { get; set; }
+
+    /// <summary>
+    /// Raised with the next time. The parent updates <see cref="Time"/>.
+    /// </summary>
+    [Parameter]
+    public EventCallback<TimeSpan?> OnTimeSelected { get; set; }
+
+    private Task HandleChange(ChangeEventArgs change)
+    {
+        if (!TimePickerClasses.TryNext(change.Value, Time, out var next))
+        {
+            return Task.CompletedTask;
+        }
+
+        return OnTimeSelected.InvokeAsync(next);
+    }
+}
