@@ -1,0 +1,85 @@
+@page "/datepicker"
+@using System.Globalization
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+
+<PageTitle>DatePicker</PageTitle>
+
+<main>
+    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="1" Text="DatePicker" />
+            <Label Text="A date picker. Date is the selected day. Null means none. MinimumDate and MaximumDate are the optional bounds. OnDateSelected reports the next day. The control is a native date input. The browser formats the day. IsEnabled false disables it." />
+            <Label id="date" Text="@("Date " + Shown(_date))" />
+            <Label id="changes" Text="@("Changes " + _changes)" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Date" />
+            <DatePicker id="day" Date="@_date" OnDateSelected="Choose" />
+            <DatePicker id="picked" Date="@_picked" HStart />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Range" />
+            <Label id="trip" Text="@("Trip " + Shown(_trip))" />
+            <DatePicker id="trip-day" MinimumDate="@_first" MaximumDate="@_last" Date="@_trip" OnDateSelected="Trip" />
+            <DatePicker id="clamped" MinimumDate="@_first" MaximumDate="@_last" Date="@_early" HStart />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Enabled" />
+            <Label id="blocked" Text="@("Blocked " + _blocked)" />
+            <DatePicker id="off" Date="@_off" IsEnabled="false" OnDateSelected="Blocked" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Alignment" />
+            <Grid Columns="* *" Rows="* *" Class="h-40">
+                <DatePicker Date="@_picked" HStart VStart />
+                <DatePicker Date="@_picked" HEnd VStart />
+                <DatePicker Date="@_picked" Center />
+                <DatePicker Date="@_picked" HFill VEnd />
+            </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Size" />
+            <DatePicker id="wide" Date="@_picked" Width="12rem" Height="4rem" />
+        </VStack>
+    </VStack>
+</main>
+
+@code {
+    private static readonly DateTime _picked = new(2026, 12, 29);
+    private static readonly DateTime _first = new(2026, 6, 1);
+    private static readonly DateTime _last = new(2026, 6, 30);
+    private static readonly DateTime _early = new(2026, 5, 1);
+    private static readonly DateTime _off = new(2026, 1, 15);
+    private DateTime? _date;
+    private DateTime? _trip;
+    private int _changes;
+    private int _blocked;
+
+    private Task Choose(DateTime? date)
+    {
+        _date = date;
+        _changes++;
+        return Task.CompletedTask;
+    }
+
+    private Task Trip(DateTime? date)
+    {
+        _trip = date;
+        return Task.CompletedTask;
+    }
+
+    private Task Blocked(DateTime? date)
+    {
+        _ = date;
+        _blocked++;
+        return Task.CompletedTask;
+    }
+
+    private static string Shown(DateTime? date) =>
+        date is null ? "none" : date.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+}

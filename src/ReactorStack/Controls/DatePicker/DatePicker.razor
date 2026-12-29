@@ -1,0 +1,51 @@
+@inherits ReactorStack.Primitives.View
+
+<input
+    @attributes="AdditionalAttributes"
+    type="date"
+    min="@MinimumText"
+    max="@MaximumText"
+    value="@DateText"
+    disabled="@(!IsEnabled)"
+    class="@DatePickerClasses.Build(Horizontal, Vertical, Class)"
+    style="@FrameStyle"
+    @onchange="HandleChange" />
+
+@code {
+    private string? MinimumText => DatePickerClasses.Bound(MinimumDate, MinimumDate, MaximumDate);
+
+    private string? MaximumText => DatePickerClasses.Bound(MaximumDate, MinimumDate, MaximumDate);
+
+    private string DateText => DatePickerClasses.Shown(Date, MinimumDate, MaximumDate);
+
+    /// <summary>
+    /// Selected day. Null means none.
+    /// </summary>
+    [Parameter]
+    public DateTime? Date { get; set; }
+
+    /// <summary>
+    /// Earliest day. Null means the browser has no lower bound.
+    /// </summary>
+    [Parameter]
+    public DateTime? MinimumDate { get; set; }
+
+    /// <summary>
+    /// Latest day. Null means the browser has no upper bound.
+    /// </summary>
+    [Parameter]
+    public DateTime? MaximumDate { get; set; }
+
+    /// <summary>
+    /// Raised with the next day. The parent updates <see cref="Date"/>.
+    /// </summary>
+    [Parameter]
+    public EventCallback<DateTime?> OnDateSelected { get; set; }
+
+    private Task HandleChange(ChangeEventArgs change)
+    {
+        return DatePickerClasses.TryNext(change.Value, Date, MinimumDate, MaximumDate, out var next)
+            ? OnDateSelected.InvokeAsync(next)
+            : Task.CompletedTask;
+    }
+}
