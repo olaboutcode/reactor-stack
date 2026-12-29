@@ -9,7 +9,7 @@ Base primitives come first. Later components are composed from them and follow t
 
 The package id is `Reactor.Stack`. The root namespace is `ReactorStack`, and each folder adds a segment (`ReactorStack.Theme`). The library targets `net11.0`.
 
-`AppTheme`, `ThemeProvider`, `VStack`, `HStack`, `Grid`, `ScrollView`, `VScrollView`, `HScrollView`, `BoxView`, `Border`, `Button`, `Entry`, `Editor`, `Label`, `Image`, `CheckBox`, `Switch`, and `RadioButton` ship now. `View`, `Layout`, and `InputView` are the shared bases. The other layout, controls, and overlays are the open [New Component](https://github.com/olaboutcode/reactor-stack/issues?q=is%3Aopen+label%3A%22New%20Component%22) issues.
+`AppTheme`, `ThemeProvider`, `VStack`, `HStack`, `Grid`, `ScrollView`, `VScrollView`, `HScrollView`, `BoxView`, `Border`, `Button`, `Entry`, `Editor`, `Label`, `Image`, `CheckBox`, `Switch`, `RadioButton`, and `Slider` ship now. `View`, `Layout`, and `InputView` are the shared bases. The other layout, controls, and overlays are the open [New Component](https://github.com/olaboutcode/reactor-stack/issues?q=is%3Aopen+label%3A%22New%20Component%22) issues.
 
 ## Structure
 
@@ -20,7 +20,7 @@ samples/ReactorStack.Web/     Blazor Web App, Interactive Server
 tests/ReactorStack.Tests/
 ```
 
-Theme types live in `Theme` (`ReactorStack.Theme`). `View`, `Layout`, `InputView`, `LayoutOptions`, `LayoutAlignment`, and `LayoutSpacing` live in `Primitives` (`ReactorStack.Primitives`). `View` does not render. `Layout` adds `Padding`. `InputView` adds the shared text members. Each component lives in its own directory under `Layout`, `Controls`, or `Overlays`, and that directory is the namespace. `VStack` is `ReactorStack.Layout.VStack`. `HStack` is `ReactorStack.Layout.HStack`. `Grid` is `ReactorStack.Layout.Grid`. `ScrollView`, `VScrollView`, and `HScrollView` are `ReactorStack.Layout.ScrollView`. The oriented scroll views inherit `ScrollView` and set the orientation. `BoxView` is `ReactorStack.Controls.BoxView`. `Border` is `ReactorStack.Layout.Border`. `Button` is `ReactorStack.Controls.Button`. `Entry` is `ReactorStack.Controls.Entry`. `Editor` is `ReactorStack.Controls.Editor`. `Label` is `ReactorStack.Controls.Label`. `Image` is `ReactorStack.Controls.Image`. `CheckBox` is `ReactorStack.Controls.CheckBox`. `Switch` is `ReactorStack.Controls.Switch`. `RadioButton` is `ReactorStack.Controls.RadioButton`.
+Theme types live in `Theme` (`ReactorStack.Theme`). `View`, `Layout`, `InputView`, `LayoutOptions`, `LayoutAlignment`, and `LayoutSpacing` live in `Primitives` (`ReactorStack.Primitives`). `View` does not render. `Layout` adds `Padding`. `InputView` adds the shared text members. Each component lives in its own directory under `Layout`, `Controls`, or `Overlays`, and that directory is the namespace. `VStack` is `ReactorStack.Layout.VStack`. `HStack` is `ReactorStack.Layout.HStack`. `Grid` is `ReactorStack.Layout.Grid`. `ScrollView`, `VScrollView`, and `HScrollView` are `ReactorStack.Layout.ScrollView`. The oriented scroll views inherit `ScrollView` and set the orientation. `BoxView` is `ReactorStack.Controls.BoxView`. `Border` is `ReactorStack.Layout.Border`. `Button` is `ReactorStack.Controls.Button`. `Entry` is `ReactorStack.Controls.Entry`. `Editor` is `ReactorStack.Controls.Editor`. `Label` is `ReactorStack.Controls.Label`. `Image` is `ReactorStack.Controls.Image`. `CheckBox` is `ReactorStack.Controls.CheckBox`. `Switch` is `ReactorStack.Controls.Switch`. `RadioButton` is `ReactorStack.Controls.RadioButton`. `Slider` is `ReactorStack.Controls.Slider`.
 
 ## Run the sample
 
@@ -28,7 +28,7 @@ Theme types live in `Theme` (`ReactorStack.Theme`). `View`, `Layout`, `InputView
 dotnet run --project samples/ReactorStack.Web
 ```
 
-The sample loads Tailwind from the CDN, sets Lexend as the typeface, and wraps the page in `ThemeProvider`. Related components share a page. Stacks are at `/stack`. The grid is at `/grid`. The scroll view is at `/scroll`. The border is at `/border`. The button is at `/button`. The entry is at `/entry`. The editor is at `/editor`. The label is at `/label`. The image is at `/image`. The checkbox is at `/checkbox`. The switch is at `/switch`. The radio button is at `/radiobutton`.
+The sample loads Tailwind from the CDN, sets Lexend as the typeface, and wraps the page in `ThemeProvider`. Related components share a page. Stacks are at `/stack`. The grid is at `/grid`. The scroll view is at `/scroll`. The border is at `/border`. The button is at `/button`. The entry is at `/entry`. The editor is at `/editor`. The label is at `/label`. The image is at `/image`. The checkbox is at `/checkbox`. The switch is at `/switch`. The radio button is at `/radiobutton`. The slider is at `/slider`.
 
 ```razor
 <ThemeProvider Theme="AppTheme.Default">
@@ -38,7 +38,7 @@ The sample loads Tailwind from the CDN, sets Lexend as the typeface, and wraps t
 
 `VStack` stacks its children vertically. `HStack` stacks them horizontally. `Spacing` reads the theme scale, and each stack owns that type. `Padding` is `LayoutSpacing` on every layout.
 
-Alignment is `HStart`, `HCenter`, `HEnd`, `HFill`, `VStart`, `VCenter`, `VEnd`, `VFill`, and `Center`. No flag means fill. A `VStack` honors the horizontal flags and stacks from the top. An `HStack` honors the vertical flags and stacks from the start. A `Grid` honors both. Every view also takes `Width`, `Height`, and `IsEnabled`. `IsEnabled` false marks the view inert. A button is disabled. An entry is disabled. An editor is disabled. A checkbox is disabled. A switch is disabled. A radio button is disabled. `BoxView` is a colored rectangle. `Color` is a theme color. `Fill` is a CSS color or gradient and replaces `Color`. `CornerRadius` is a theme radius. `Radius` is one length, or four lengths for the top-left, top-right, bottom-left, and bottom-right. A number is pixels. `Radius` replaces `CornerRadius`. The default size is 40 by 40 when that axis is not fill. `Width` and `Height` are CSS lengths.
+Alignment is `HStart`, `HCenter`, `HEnd`, `HFill`, `VStart`, `VCenter`, `VEnd`, `VFill`, and `Center`. No flag means fill. A `VStack` honors the horizontal flags and stacks from the top. An `HStack` honors the vertical flags and stacks from the start. A `Grid` honors both. Every view also takes `Width`, `Height`, and `IsEnabled`. `IsEnabled` false marks the view inert. A button is disabled. An entry is disabled. An editor is disabled. A checkbox is disabled. A switch is disabled. A radio button is disabled. A slider is disabled. `BoxView` is a colored rectangle. `Color` is a theme color. `Fill` is a CSS color or gradient and replaces `Color`. `CornerRadius` is a theme radius. `Radius` is one length, or four lengths for the top-left, top-right, bottom-left, and bottom-right. A number is pixels. `Radius` replaces `CornerRadius`. The default size is 40 by 40 when that axis is not fill. `Width` and `Height` are CSS lengths.
 
 ```razor
 <VStack Spacing="StackSpacing.Md">
@@ -63,7 +63,7 @@ Alignment is `HStart`, `HCenter`, `HEnd`, `HFill`, `VStart`, `VCenter`, `VEnd`, 
 </VScrollView>
 ```
 
-`Grid` places children in column order. `Columns` and `Rows` are tracks separated by a comma or a space: `*` and `2*` are star tracks, `Auto` sizes to the content, and a number is pixels. A CSS length such as `6rem` is also a track. Leave `Columns` unset for one star column. Leave `Rows` unset and rows stay implicit, so children keep flowing. `RowSpacing` and `ColumnSpacing` read the theme scale. `Padding` is `LayoutSpacing`. A child sets `GridColumn`, `GridRow`, `GridColumnSpan`, and `GridRowSpan` on itself. `/stack`, `/grid`, `/scroll`, `/border`, `/button`, `/entry`, `/editor`, `/label`, `/image`, `/checkbox`, `/switch`, and `/radiobutton` show every spacing, alignment, padding, track list, gap, span, box color, radius, fill, scroll direction, border, button, entry, editor, label, image, checkbox, switch, and radio button.
+`Grid` places children in column order. `Columns` and `Rows` are tracks separated by a comma or a space: `*` and `2*` are star tracks, `Auto` sizes to the content, and a number is pixels. A CSS length such as `6rem` is also a track. Leave `Columns` unset for one star column. Leave `Rows` unset and rows stay implicit, so children keep flowing. `RowSpacing` and `ColumnSpacing` read the theme scale. `Padding` is `LayoutSpacing`. A child sets `GridColumn`, `GridRow`, `GridColumnSpan`, and `GridRowSpan` on itself. `/stack`, `/grid`, `/scroll`, `/border`, `/button`, `/entry`, `/editor`, `/label`, `/image`, `/checkbox`, `/switch`, `/radiobutton`, and `/slider` show every spacing, alignment, padding, track list, gap, span, box color, radius, fill, scroll direction, border, button, entry, editor, label, image, checkbox, switch, radio button, and slider.
 
 `Border` wraps one child. `Padding` is `LayoutSpacing`. `Stroke` is a CSS color and defaults to `--border`. `StrokeThickness` is the width in pixels and defaults to 1. `StrokeShape` is one corner length, or four lengths for the top-left, top-right, bottom-left, and bottom-right. A number is pixels. Leave it unset and the radius reads `--radius`.
 
@@ -121,6 +121,12 @@ Alignment is `HStart`, `HCenter`, `HEnd`, `HFill`, `VStart`, `VCenter`, `VEnd`, 
 
 ```razor
 <RadioButton GroupName="color" Value="red" Content="Red" IsChecked="@(_color == "red")" OnCheckedChanged="@(value => Choose("red", value))" />
+```
+
+`Slider` is a native range. `Minimum` defaults to 0. `Maximum` defaults to 1. `Value` is the position. `OnValueChanged` reports the next value, and the parent updates `Value`. A value outside the range is shown at the nearest end. `Minimum` above `Maximum`, or a value that is not finite, is rejected. The theme paints the track. `IsEnabled` false disables it.
+
+```razor
+<Slider Value="@level" OnValueChanged="Level" />
 ```
 
 ```razor

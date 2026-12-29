@@ -1,0 +1,45 @@
+@inherits ReactorStack.Primitives.View
+
+<input
+    @attributes="AdditionalAttributes"
+    type="range"
+    min="@SliderClasses.MinimumText(Minimum, Maximum)"
+    max="@SliderClasses.MaximumText(Minimum, Maximum)"
+    step="@SliderClasses.Step"
+    value="@SliderClasses.ValueText(Value, Minimum, Maximum)"
+    disabled="@(!IsEnabled)"
+    class="@SliderClasses.Build(Horizontal, Vertical, Class)"
+    style="@FrameStyle"
+    @oninput="HandleInput" />
+
+@code {
+    /// <summary>
+    /// Lowest value. The default is 0.
+    /// </summary>
+    [Parameter]
+    public double Minimum { get; set; }
+
+    /// <summary>
+    /// Highest value. The default is 1.
+    /// </summary>
+    [Parameter]
+    public double Maximum { get; set; } = 1;
+
+    /// <summary>
+    /// Position between <see cref="Minimum"/> and <see cref="Maximum"/>. The default is 0.
+    /// </summary>
+    [Parameter]
+    public double Value { get; set; }
+
+    /// <summary>
+    /// Raised with the next value. The parent updates <see cref="Value"/>.
+    /// </summary>
+    [Parameter]
+    public EventCallback<double> OnValueChanged { get; set; }
+
+    private Task HandleInput(ChangeEventArgs change)
+    {
+        var next = SliderClasses.Next(change.Value, Value, Minimum, Maximum);
+        return next is null ? Task.CompletedTask : OnValueChanged.InvokeAsync(next.Value);
+    }
+}
