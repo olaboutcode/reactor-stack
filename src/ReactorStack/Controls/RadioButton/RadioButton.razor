@@ -1,0 +1,59 @@
+@inherits ReactorStack.Primitives.View
+
+<label
+    class="@Classes"
+    style="@FrameStyle">
+    <input
+        @attributes="AdditionalAttributes"
+        type="radio"
+        name="@RadioButtonClasses.Name(GroupName)"
+        value="@RadioButtonClasses.Option(Value)"
+        checked="@IsChecked"
+        disabled="@(!IsEnabled)"
+        class="@RadioButtonClasses.Input"
+        @onchange="HandleChange" />
+    @if (!string.IsNullOrWhiteSpace(Content))
+    {
+        <span class="min-w-0 break-words">@Content</span>
+    }
+</label>
+
+@code {
+    private string Classes => RadioButtonClasses.Build(Horizontal, Vertical, IsEnabled, Class);
+
+    /// <summary>
+    /// Group that this button belongs to. Buttons that share a name select as one group.
+    /// </summary>
+    [Parameter]
+    public string? GroupName { get; set; }
+
+    /// <summary>
+    /// Option stored on the button.
+    /// </summary>
+    [Parameter]
+    public string? Value { get; set; }
+
+    /// <summary>
+    /// Whether this button is selected. The default is false.
+    /// </summary>
+    [Parameter]
+    public bool IsChecked { get; set; }
+
+    /// <summary>
+    /// Raised with the next checked value. The parent updates <see cref="IsChecked"/>.
+    /// </summary>
+    [Parameter]
+    public EventCallback<bool> OnCheckedChanged { get; set; }
+
+    /// <summary>
+    /// Optional words beside the button.
+    /// </summary>
+    [Parameter]
+    public string? Content { get; set; }
+
+    private Task HandleChange(ChangeEventArgs change)
+    {
+        var next = RadioButtonClasses.Next(change.Value);
+        return next == IsChecked ? Task.CompletedTask : OnCheckedChanged.InvokeAsync(next);
+    }
+}

@@ -1,0 +1,87 @@
+@page "/radiobutton"
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+
+<PageTitle>RadioButton</PageTitle>
+
+<main>
+    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="1" Text="RadioButton" />
+            <Label Text="A native radio button. GroupName forms the group. Value is the option. IsChecked is the state. OnCheckedChanged reports the next value. Content is the optional label. The theme paints the button. IsEnabled false disables it." />
+            <Label id="color" Text="@("Color " + _color)" />
+            <Label id="size" Text="@("Size " + _size)" />
+            <Label id="changes" Text="@("Changes " + _changes)" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Content" />
+            <RadioButton Content="Labeled" HStart />
+            <RadioButton id="plain" HStart />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Group" />
+            <RadioButton id="red" GroupName="color" Value="red" Content="Red" IsChecked="@(_color == "red")" OnCheckedChanged="@(value => Choose("red", value))" HStart />
+            <RadioButton id="green" GroupName="color" Value="green" Content="Green" IsChecked="@(_color == "green")" OnCheckedChanged="@(value => Choose("green", value))" HStart />
+            <RadioButton id="blue" GroupName="color" Value="blue" Content="Blue" IsChecked="@(_color == "blue")" OnCheckedChanged="@(value => Choose("blue", value))" HStart />
+            <RadioButton id="small" GroupName="size" Value="small" Content="Small" IsChecked="@(_size == "small")" OnCheckedChanged="@(value => Resize("small", value))" HStart />
+            <RadioButton id="large" GroupName="size" Value="large" Content="Large" IsChecked="@(_size == "large")" OnCheckedChanged="@(value => Resize("large", value))" HStart />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Enabled" />
+            <Label id="blocked" Text="@("Blocked " + _blocked)" />
+            <RadioButton id="off" GroupName="color" Value="off" Content="Off" IsChecked="false" IsEnabled="false" OnCheckedChanged="Blocked" HStart />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Alignment" />
+            <Grid Columns="* *" Rows="* *" Class="h-40">
+                <RadioButton Content="Start" HStart VStart />
+                <RadioButton Content="End" HEnd VStart />
+                <RadioButton Content="Center" Center />
+                <RadioButton Content="Fill" HFill VEnd />
+            </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Size" />
+            <RadioButton id="wide" Content="Wide" Width="12rem" Height="4rem" />
+        </VStack>
+    </VStack>
+</main>
+
+@code {
+    private string _color = "red";
+    private string _size = "small";
+    private int _changes;
+    private int _blocked;
+
+    private Task Choose(string value, bool selected)
+    {
+        if (selected)
+        {
+            _color = value;
+            _changes++;
+        }
+
+        return Task.CompletedTask;
+    }
+
+    private Task Resize(string value, bool selected)
+    {
+        if (selected)
+        {
+            _size = value;
+        }
+
+        return Task.CompletedTask;
+    }
+
+    private Task Blocked(bool value)
+    {
+        _ = value;
+        _blocked++;
+        return Task.CompletedTask;
+    }
+}
