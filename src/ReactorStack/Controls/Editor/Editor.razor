@@ -1,0 +1,40 @@
+@inherits ReactorStack.Primitives.InputView
+
+<textarea
+    @attributes="AdditionalAttributes"
+    value="@Text"
+    placeholder="@Placeholder"
+    maxlength="@EditorClasses.Limit(MaxLength)"
+    rows="@EditorClasses.Rows(AutoSize, Text)"
+    readonly="@IsReadOnly"
+    disabled="@(!IsEnabled)"
+    class="@EditorClasses.Build(Horizontal, Vertical, AutoSize, Class)"
+    style="@BoxStyle"
+    @oninput="HandleInput"
+    @onkeydown="HandleKey">
+</textarea>
+
+@code {
+    /// <summary>
+    /// How the editor chooses its height. The default is <see cref="EditorAutoSize.Disabled"/>.
+    /// </summary>
+    [Parameter]
+    public EditorAutoSize AutoSize { get; set; } = EditorAutoSize.Disabled;
+
+    /// <summary>
+    /// Raised when Ctrl+Enter or Command+Enter is pressed.
+    /// </summary>
+    [Parameter]
+    public EventCallback OnCompleted { get; set; }
+
+    private string? BoxStyle => Frame.Join(EditorClasses.Style(AutoSize, Height), FrameStyle);
+
+    private Task HandleInput(ChangeEventArgs change)
+    {
+        var next = EditorClasses.Clamp(change.Value as string ?? string.Empty, MaxLength);
+        return Text == next ? Task.CompletedTask : OnTextChanged.InvokeAsync(new TextChangedEventArgs(Text, next));
+    }
+
+    private Task HandleKey(KeyboardEventArgs key) =>
+        key.Key == "Enter" && (key.CtrlKey || key.MetaKey) ? OnCompleted.InvokeAsync() : Task.CompletedTask;
+}

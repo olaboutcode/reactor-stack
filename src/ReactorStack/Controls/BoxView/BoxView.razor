@@ -1,6 +1,10 @@
 @inherits ReactorStack.Primitives.View
 
-<div @attributes="AdditionalAttributes" inert="@(!IsEnabled)" class="@BoxClasses.Build(Horizontal, Vertical, Color, CornerRadius, Width, Height, Class, Fill, Radius)" style="@Frame.Join(BoxClasses.Style(Horizontal, Vertical, Width, Height, Fill), PlacementStyle)">
+<div
+    @attributes="AdditionalAttributes"
+    inert="@(!IsEnabled)"
+    class="@BoxClasses.Build(Horizontal, Vertical, Color, CornerRadius, Width, Height, Class, Fill, Radius)"
+    style="@Frame.Join(BoxClasses.Style(Horizontal, Vertical, Width, Height, Fill), PlacementStyle)">
     @ChildContent
 </div>
 

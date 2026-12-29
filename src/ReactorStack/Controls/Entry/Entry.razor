@@ -1,6 +1,17 @@
 @inherits ReactorStack.Primitives.InputView
 
-<input @attributes="AdditionalAttributes" type="@(IsPassword ? "password" : "text")" value="@Text" placeholder="@Placeholder" maxlength="@EntryClasses.Limit(MaxLength)" readonly="@IsReadOnly" disabled="@(!IsEnabled)" class="@EntryClasses.Build(Horizontal, Vertical, Class)" style="@FrameStyle" @oninput="HandleInput" @onkeydown="HandleKey" />
+<input
+    @attributes="AdditionalAttributes"
+    type="@(IsPassword ? "password" : "text")"
+    value="@Text"
+    placeholder="@Placeholder"
+    maxlength="@EntryClasses.Limit(MaxLength)"
+    readonly="@IsReadOnly"
+    disabled="@(!IsEnabled)"
+    class="@EntryClasses.Build(Horizontal, Vertical, Class)"
+    style="@FrameStyle"
+    @oninput="HandleInput"
+    @onkeydown="HandleKey" />
 
 @code {
     /// <summary>

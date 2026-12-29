@@ -1,6 +1,10 @@
 @inherits ReactorStack.Primitives.Layout
 
-<div @attributes="AdditionalAttributes" inert="@(!IsEnabled)" class="@StackClasses.Row(Spacing, Horizontal, Vertical, Padding, Class)" style="@FrameStyle">
+<div
+    @attributes="AdditionalAttributes"
+    inert="@(!IsEnabled)"
+    class="@StackClasses.Row(Spacing, Horizontal, Vertical, Padding, Class)"
+    style="@FrameStyle">
     @ChildContent
 </div>
 

@@ -1,6 +1,10 @@
 @inherits ReactorStack.Primitives.Layout
 
-<div @attributes="AdditionalAttributes" inert="@(!IsEnabled)" class="@GridClasses.Build(Columns, RowSpacing, ColumnSpacing, Horizontal, Vertical, Class, Rows, Padding)" style="@FrameStyle">
+<div
+    @attributes="AdditionalAttributes"
+    inert="@(!IsEnabled)"
+    class="@GridClasses.Build(Columns, RowSpacing, ColumnSpacing, Horizontal, Vertical, Class, Rows, Padding)"
+    style="@FrameStyle">
     @ChildContent
 </div>
 

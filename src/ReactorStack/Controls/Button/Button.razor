@@ -1,6 +1,12 @@
 @inherits ReactorStack.Primitives.View
 
-<button @attributes="AdditionalAttributes" type="button" disabled="@(!IsEnabled)" class="@ButtonClasses.Build(Horizontal, Vertical, Class)" style="@FrameStyle" @onclick="OnClicked">
+<button
+    @attributes="AdditionalAttributes"
+    type="button"
+    disabled="@(!IsEnabled)"
+    class="@ButtonClasses.Build(Horizontal, Vertical, Class)"
+    style="@FrameStyle"
+    @onclick="OnClicked">
     @if (string.IsNullOrWhiteSpace(Text))
     {
         @ChildContent

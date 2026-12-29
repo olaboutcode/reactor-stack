@@ -1,6 +1,10 @@
 @inherits ReactorStack.Primitives.View
 
-<div @attributes="AdditionalAttributes" inert="@(!IsEnabled)" class="@BorderClasses.Build(Horizontal, Vertical, Padding, Stroke, StrokeThickness, StrokeShape, Class)" style="@Frame.Join(BorderClasses.Style(Stroke, StrokeThickness), FrameStyle)">
+<div
+    @attributes="AdditionalAttributes"
+    inert="@(!IsEnabled)"
+    class="@BorderClasses.Build(Horizontal, Vertical, Padding, Stroke, StrokeThickness, StrokeShape, Class)"
+    style="@Frame.Join(BorderClasses.Style(Stroke, StrokeThickness), FrameStyle)">
     @ChildContent
 </div>
 
