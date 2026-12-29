@@ -1,0 +1,69 @@
+@inherits ReactorStack.Primitives.Layout
+
+<style>
+    .reactor-flex > * { align-self: auto; }
+    .reactor-flex-absolute > * { position: absolute; top: 0; left: 0; }
+</style>
+<div
+    @attributes="AdditionalAttributes"
+    inert="@(!IsEnabled)"
+    class="@Classes"
+    style="@FrameStyle">
+    @ChildContent
+</div>
+
+@code {
+    private string Classes => FlexLayoutClasses.Build(
+        Direction,
+        JustifyContent,
+        AlignContent,
+        AlignItems,
+        Position,
+        Wrap,
+        Horizontal,
+        Vertical,
+        Padding,
+        Class);
+
+    /// <summary>
+    /// Direction of the main axis. The default is <see cref="FlexDirection.Row"/>.
+    /// </summary>
+    [Parameter]
+    public FlexDirection Direction { get; set; } = FlexDirection.Row;
+
+    /// <summary>
+    /// How free space is shared along the main axis. The default is <see cref="FlexJustify.Start"/>.
+    /// </summary>
+    [Parameter]
+    public FlexJustify JustifyContent { get; set; } = FlexJustify.Start;
+
+    /// <summary>
+    /// How wrapped lines share space on the cross axis. The default is <see cref="FlexAlignContent.Stretch"/>.
+    /// </summary>
+    [Parameter]
+    public FlexAlignContent AlignContent { get; set; } = FlexAlignContent.Stretch;
+
+    /// <summary>
+    /// How children sit on the cross axis. The default is <see cref="FlexAlignItems.Stretch"/>.
+    /// </summary>
+    [Parameter]
+    public FlexAlignItems AlignItems { get; set; } = FlexAlignItems.Stretch;
+
+    /// <summary>
+    /// How children are positioned. The default is <see cref="FlexPosition.Relative"/>.
+    /// </summary>
+    [Parameter]
+    public FlexPosition Position { get; set; } = FlexPosition.Relative;
+
+    /// <summary>
+    /// Whether children stay on one line. The default is <see cref="FlexWrap.NoWrap"/>.
+    /// </summary>
+    [Parameter]
+    public FlexWrap Wrap { get; set; } = FlexWrap.NoWrap;
+
+    /// <summary>
+    /// Children laid out on the flex axes.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

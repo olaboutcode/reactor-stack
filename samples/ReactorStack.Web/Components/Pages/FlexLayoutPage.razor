@@ -1,0 +1,165 @@
+@page "/flexlayout"
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+
+<PageTitle>FlexLayout</PageTitle>
+
+<main>
+    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="1" Text="FlexLayout" />
+            <Label Text="A flex layout. Direction defaults to Row. JustifyContent defaults to Start. AlignItems and AlignContent default to Stretch. Wrap defaults to NoWrap. Position defaults to Relative. Absolute takes each child out of the line. Padding comes from Layout. IsEnabled false marks it inert." />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Direction" />
+            <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Row</span>
+                    <FlexLayout id="row" Class="rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <BoxView id="row-a" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+                        <BoxView id="row-b" Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">B</BoxView>
+                    </FlexLayout>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">RowReverse</span>
+                    <FlexLayout id="reverse" Direction="FlexDirection.RowReverse" Class="rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <BoxView id="reverse-a" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+                        <BoxView id="reverse-b" Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">B</BoxView>
+                    </FlexLayout>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Column</span>
+                    <FlexLayout id="column" Direction="FlexDirection.Column" Class="rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <BoxView id="column-a" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+                        <BoxView id="column-b" Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">B</BoxView>
+                    </FlexLayout>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">ColumnReverse</span>
+                    <FlexLayout id="up" Direction="FlexDirection.ColumnReverse" Class="rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <BoxView id="up-a" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+                        <BoxView id="up-b" Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">B</BoxView>
+                    </FlexLayout>
+                </VStack>
+            </div>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="JustifyContent" />
+            <FlexLayout id="center" JustifyContent="FlexJustify.Center" Class="w-64 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                <BoxView id="center-a" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+            </FlexLayout>
+            <FlexLayout JustifyContent="FlexJustify.SpaceBetween" Class="w-64 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                <BoxView CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+                <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">B</BoxView>
+            </FlexLayout>
+            <FlexLayout JustifyContent="FlexJustify.End" Class="w-64 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                <BoxView CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+            </FlexLayout>
+            <FlexLayout JustifyContent="FlexJustify.SpaceAround" Class="w-64 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                <BoxView CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+                <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">B</BoxView>
+            </FlexLayout>
+            <FlexLayout JustifyContent="FlexJustify.SpaceEvenly" Class="w-64 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                <BoxView CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+                <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">B</BoxView>
+            </FlexLayout>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="AlignItems" />
+            <FlexLayout id="end" AlignItems="FlexAlignItems.End" Class="h-24 w-48 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                <BoxView id="end-a" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+            </FlexLayout>
+            <FlexLayout AlignItems="FlexAlignItems.Center" Class="h-24 w-48 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                <BoxView CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+            </FlexLayout>
+            <FlexLayout AlignItems="FlexAlignItems.Start" Class="h-24 w-48 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                <BoxView CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+            </FlexLayout>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Wrap" />
+            <FlexLayout id="wrap" Wrap="FlexWrap.Wrap" Class="w-40 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                <BoxView id="wrap-a" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">A</BoxView>
+                <BoxView id="wrap-b" Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">B</BoxView>
+                <BoxView id="wrap-c" Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">C</BoxView>
+            </FlexLayout>
+            <FlexLayout id="line" Class="w-40 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                <BoxView id="line-a" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">A</BoxView>
+                <BoxView id="line-b" Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">B</BoxView>
+                <BoxView id="line-c" Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">C</BoxView>
+            </FlexLayout>
+            <FlexLayout Wrap="FlexWrap.Reverse" Class="h-28 w-40 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">A</BoxView>
+                <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">B</BoxView>
+                <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">C</BoxView>
+            </FlexLayout>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="AlignContent" />
+            <FlexLayout id="lines" Wrap="FlexWrap.Wrap" AlignContent="FlexAlignContent.Center" Class="h-36 w-40 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                <BoxView id="lines-a" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">A</BoxView>
+                <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">B</BoxView>
+                <BoxView id="lines-c" Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">C</BoxView>
+            </FlexLayout>
+            <FlexLayout Wrap="FlexWrap.Wrap" AlignContent="FlexAlignContent.SpaceBetween" Class="h-36 w-40 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">A</BoxView>
+                <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">B</BoxView>
+                <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">C</BoxView>
+            </FlexLayout>
+            <FlexLayout Wrap="FlexWrap.Wrap" AlignContent="FlexAlignContent.End" Class="h-36 w-40 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">A</BoxView>
+                <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">B</BoxView>
+                <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">C</BoxView>
+            </FlexLayout>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Position" />
+            <FlexLayout id="absolute" Position="FlexPosition.Absolute" Class="h-24 w-48 rounded-[var(--radius)] border border-[hsl(var(--border))]">
+                <BoxView id="absolute-a" CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+                <BoxView id="absolute-b" Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">B</BoxView>
+            </FlexLayout>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Padding" />
+            <FlexLayout id="padded" Padding="LayoutSpacing.Md" Class="w-fit rounded-[var(--radius)] border border-[hsl(var(--border))]">
+                <BoxView CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+            </FlexLayout>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Enabled" />
+            <FlexLayout id="off" IsEnabled="false" Class="rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                <BoxView CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+            </FlexLayout>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Alignment" />
+            <Grid Columns="* *" Rows="* *" Class="h-48 bg-[hsl(var(--muted))]">
+                <FlexLayout HStart VStart>
+                    <BoxView CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+                </FlexLayout>
+                <FlexLayout HEnd VStart>
+                    <BoxView CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+                </FlexLayout>
+                <FlexLayout Center>
+                    <BoxView CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+                </FlexLayout>
+                <FlexLayout HFill VEnd>
+                    <BoxView CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
+                </FlexLayout>
+            </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Size" />
+            <FlexLayout id="wide" Width="12rem" Height="4rem" Class="rounded-[var(--radius)] border border-[hsl(var(--border))]" />
+        </VStack>
+    </VStack>
+</main>
