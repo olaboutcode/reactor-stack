@@ -1,0 +1,70 @@
+@inherits ReactorStack.Primitives.View
+
+@switch (LabelClasses.Tag(Heading))
+{
+    case "h1":
+        <h1
+            @attributes="AdditionalAttributes"
+            inert="@(!IsEnabled)"
+            class="@Classes"
+            style="@FrameStyle">@Text</h1>
+        break;
+    case "h2":
+        <h2
+            @attributes="AdditionalAttributes"
+            inert="@(!IsEnabled)"
+            class="@Classes"
+            style="@FrameStyle">@Text</h2>
+        break;
+    case "h3":
+        <h3
+            @attributes="AdditionalAttributes"
+            inert="@(!IsEnabled)"
+            class="@Classes"
+            style="@FrameStyle">@Text</h3>
+        break;
+    case "h4":
+        <h4
+            @attributes="AdditionalAttributes"
+            inert="@(!IsEnabled)"
+            class="@Classes"
+            style="@FrameStyle">@Text</h4>
+        break;
+    case "h5":
+        <h5
+            @attributes="AdditionalAttributes"
+            inert="@(!IsEnabled)"
+            class="@Classes"
+            style="@FrameStyle">@Text</h5>
+        break;
+    case "h6":
+        <h6
+            @attributes="AdditionalAttributes"
+            inert="@(!IsEnabled)"
+            class="@Classes"
+            style="@FrameStyle">@Text</h6>
+        break;
+    default:
+        <p
+            @attributes="AdditionalAttributes"
+            inert="@(!IsEnabled)"
+            class="@Classes"
+            style="@FrameStyle">@Text</p>
+        break;
+}
+
+@code {
+    private string Classes => LabelClasses.Build(Horizontal, Vertical, Heading, Class);
+
+    /// <summary>
+    /// Text drawn by the label.
+    /// </summary>
+    [Parameter]
+    public string? Text { get; set; }
+
+    /// <summary>
+    /// Heading level from 1 through 6. Leave unset and the label is a paragraph.
+    /// </summary>
+    [Parameter]
+    public int? Heading { get; set; }
+}
