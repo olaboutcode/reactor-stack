@@ -1,0 +1,33 @@
+@inherits ReactorStack.Primitives.View
+
+<iframe
+    @attributes="AdditionalAttributes"
+    src="@WebViewClasses.Url(Source)"
+    title="@WebViewClasses.Url(Source)"
+    inert="@(!IsEnabled)"
+    class="@Classes"
+    style="@FrameStyle"
+    @onload="Navigated">
+</iframe>
+
+@code {
+    private string Classes => WebViewClasses.Build(Horizontal, Vertical, Class);
+
+    /// <summary>
+    /// Address of the page. A URL. A blank value omits the address.
+    /// </summary>
+    [Parameter]
+    public string? Source { get; set; }
+
+    /// <summary>
+    /// Raised with the URL when the frame loads.
+    /// </summary>
+    [Parameter]
+    public EventCallback<string> OnNavigated { get; set; }
+
+    private Task Navigated()
+    {
+        var url = WebViewClasses.Url(Source);
+        return url is null ? Task.CompletedTask : OnNavigated.InvokeAsync(url);
+    }
+}
