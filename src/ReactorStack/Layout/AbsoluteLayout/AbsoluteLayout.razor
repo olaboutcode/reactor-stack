@@ -1,0 +1,26 @@
+@inherits ReactorStack.Primitives.Layout
+
+<style>
+    .reactor-absolute > * { justify-self: start; align-self: start; }
+</style>
+<CascadingValue Value="AbsoluteLayoutScope.Active" IsFixed="true">
+    <div
+        @attributes="AdditionalAttributes"
+        inert="@(!IsEnabled)"
+        class="@Classes"
+        style="@FrameStyle">
+        <div class="relative min-h-0 w-full flex-1 reactor-absolute">
+            @ChildContent
+        </div>
+    </div>
+</CascadingValue>
+
+@code {
+    private string Classes => AbsoluteLayoutClasses.Build(Horizontal, Vertical, Padding, Class);
+
+    /// <summary>
+    /// Children placed by their absolute bounds.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

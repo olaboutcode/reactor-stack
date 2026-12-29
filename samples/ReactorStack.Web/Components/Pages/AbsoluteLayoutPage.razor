@@ -1,0 +1,112 @@
+@page "/absolutelayout"
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+
+<PageTitle>AbsoluteLayout</PageTitle>
+
+<main>
+    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="1" Text="AbsoluteLayout" />
+            <Label Text="Children place themselves. AbsoluteLayoutBounds is x, y, width, and height, separated by a comma or a space. Auto keeps that side at the child's size. AbsoluteLayoutFlags marks the proportional sides. A proportional value is a fraction from 0 to 1. Padding comes from Layout. IsEnabled false marks it inert." />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Bounds" />
+            <AbsoluteLayout id="board" Width="16rem" Height="12rem" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                <BoxView id="pin" AbsoluteLayoutBounds="16, 24, 48, 32" CornerRadius="BoxRadius.Md">Pin</BoxView>
+                <BoxView id="origin" AbsoluteLayoutBounds="0, 0, Auto, Auto" CornerRadius="BoxRadius.Md" Width="2rem" Height="2rem">0</BoxView>
+            </AbsoluteLayout>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Flags" />
+            <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
+                    <AbsoluteLayout Width="16rem" Height="8rem" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView AbsoluteLayoutBounds="12 12 32 24" AbsoluteLayoutFlags="AbsoluteLayoutFlags.None" CornerRadius="BoxRadius.Md">None</BoxView>
+                    </AbsoluteLayout>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">XProportional</span>
+                    <AbsoluteLayout id="right-board" Width="16rem" Height="8rem" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView id="right" AbsoluteLayoutBounds="1, 8, 40, 24" AbsoluteLayoutFlags="AbsoluteLayoutFlags.XProportional" CornerRadius="BoxRadius.Md">Right</BoxView>
+                    </AbsoluteLayout>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">YProportional</span>
+                    <AbsoluteLayout id="bottom-board" Width="16rem" Height="8rem" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView id="bottom" AbsoluteLayoutBounds="8, 1, 40, 24" AbsoluteLayoutFlags="AbsoluteLayoutFlags.YProportional" CornerRadius="BoxRadius.Md">Bottom</BoxView>
+                    </AbsoluteLayout>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">WidthProportional</span>
+                    <AbsoluteLayout id="half-board" Width="16rem" Height="8rem" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView id="half" AbsoluteLayoutBounds="8, 8, 0.5, 24" AbsoluteLayoutFlags="AbsoluteLayoutFlags.WidthProportional" CornerRadius="BoxRadius.Md">Half</BoxView>
+                    </AbsoluteLayout>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">HeightProportional</span>
+                    <AbsoluteLayout id="tall-board" Width="16rem" Height="8rem" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView id="tall" AbsoluteLayoutBounds="8, 8, 40, 0.5" AbsoluteLayoutFlags="AbsoluteLayoutFlags.HeightProportional" CornerRadius="BoxRadius.Md">Tall</BoxView>
+                    </AbsoluteLayout>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">PositionProportional</span>
+                    <AbsoluteLayout id="middle-board" Width="16rem" Height="12rem" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView id="middle" AbsoluteLayoutBounds="0.5, 0.5, Auto, Auto" AbsoluteLayoutFlags="AbsoluteLayoutFlags.PositionProportional" CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">Mid</BoxView>
+                    </AbsoluteLayout>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">SizeProportional</span>
+                    <AbsoluteLayout id="size-board" Width="16rem" Height="8rem" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView id="size" AbsoluteLayoutBounds="8, 8, 0.5, 0.5" AbsoluteLayoutFlags="AbsoluteLayoutFlags.SizeProportional" CornerRadius="BoxRadius.Md">Size</BoxView>
+                    </AbsoluteLayout>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">All</span>
+                    <AbsoluteLayout id="quarter-board" Width="16rem" Height="12rem" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView id="quarter" AbsoluteLayoutBounds="0, 0, 0.5, 0.5" AbsoluteLayoutFlags="AbsoluteLayoutFlags.All" CornerRadius="BoxRadius.Md">Quarter</BoxView>
+                    </AbsoluteLayout>
+                </VStack>
+            </div>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Padding" />
+            <AbsoluteLayout id="padded" Padding="LayoutSpacing.Md" Width="16rem" Height="8rem" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                <BoxView id="inset" AbsoluteLayoutBounds="0, 0, 32, 24" CornerRadius="BoxRadius.Md" />
+            </AbsoluteLayout>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Enabled" />
+            <AbsoluteLayout id="off" IsEnabled="false" Width="16rem" Height="4rem" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                <BoxView AbsoluteLayoutBounds="8, 8, 32, 24" CornerRadius="BoxRadius.Md" />
+            </AbsoluteLayout>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Alignment" />
+            <Grid Columns="* *" Rows="* *" Class="h-48 bg-[hsl(var(--muted))]">
+                <AbsoluteLayout HStart VStart Width="6rem" Height="4rem" Class="bg-[hsl(var(--primary))]">
+                    <BoxView Color="BoxColor.Foreground" AbsoluteLayoutBounds="4, 4, 24, 16" CornerRadius="BoxRadius.Sm" />
+                </AbsoluteLayout>
+                <AbsoluteLayout HEnd VStart Width="6rem" Height="4rem" Class="bg-[hsl(var(--primary))]">
+                    <BoxView Color="BoxColor.Foreground" AbsoluteLayoutBounds="4, 4, 24, 16" CornerRadius="BoxRadius.Sm" />
+                </AbsoluteLayout>
+                <AbsoluteLayout Center Width="6rem" Height="4rem" Class="bg-[hsl(var(--primary))]">
+                    <BoxView Color="BoxColor.Foreground" AbsoluteLayoutBounds="4, 4, 24, 16" CornerRadius="BoxRadius.Sm" />
+                </AbsoluteLayout>
+                <AbsoluteLayout HFill VEnd Height="4rem" Class="bg-[hsl(var(--primary))]">
+                    <BoxView Color="BoxColor.Foreground" AbsoluteLayoutBounds="4, 4, 24, 16" CornerRadius="BoxRadius.Sm" />
+                </AbsoluteLayout>
+            </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Size" />
+            <AbsoluteLayout id="wide" Width="12rem" Height="4rem" Class="rounded-[var(--radius)] border border-[hsl(var(--border))]" />
+        </VStack>
+    </VStack>
+</main>

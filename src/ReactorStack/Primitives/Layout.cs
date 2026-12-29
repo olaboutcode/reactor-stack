@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Components;
 namespace ReactorStack.Primitives;
 
 /// <summary>
-/// A view that insets its children. Stacks, grids, scroll views, and flex layouts inherit this.
+/// A view that insets its children. Stacks, grids, scroll views, flex layouts, and absolute layouts inherit this.
 /// </summary>
 public abstract class Layout : View
 {

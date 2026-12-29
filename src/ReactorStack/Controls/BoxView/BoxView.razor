@@ -4,7 +4,7 @@
     @attributes="AdditionalAttributes"
     inert="@(!IsEnabled)"
     class="@BoxClasses.Build(Horizontal, Vertical, Color, CornerRadius, Width, Height, Class, Fill, Radius)"
-    style="@Frame.Join(BoxClasses.Style(Horizontal, Vertical, Width, Height, Fill), PlacementStyle)">
+    style="@Frame.Join(BoxClasses.Style(Horizontal, Vertical, Width, Height, Fill), FrameStyle)">
     @ChildContent
 </div>
 

@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Components;
 
+using ReactorStack.Layout.AbsoluteLayout;
+
 namespace ReactorStack.Primitives;
 
 /// <summary>
@@ -86,6 +88,18 @@ public abstract class View : ComponentBase
     public int GridRowSpan { get; set; } = 1;
 
     /// <summary>
+    /// Position and size inside an absolute layout: x, y, width, and height. Auto keeps that side at the child's size.
+    /// </summary>
+    [Parameter]
+    public string? AbsoluteLayoutBounds { get; set; }
+
+    /// <summary>
+    /// Which sides of <see cref="AbsoluteLayoutBounds"/> are fractions of the layout. The default is <see cref="AbsoluteLayoutFlags.None"/>.
+    /// </summary>
+    [Parameter]
+    public AbsoluteLayoutFlags AbsoluteLayoutFlags { get; set; } = AbsoluteLayoutFlags.None;
+
+    /// <summary>
     /// Width request, as a CSS length.
     /// </summary>
     [Parameter]
@@ -128,12 +142,26 @@ public abstract class View : ComponentBase
     protected LayoutOptions Vertical => LayoutAlign.Vertical(Center, VStart, VCenter, VEnd, VFill);
 
     /// <summary>
+    /// Present when this view sits inside an absolute layout.
+    /// </summary>
+    [CascadingParameter]
+    private AbsoluteLayoutScope? AbsoluteScope { get; set; }
+
+    /// <summary>
     /// Grid placement for this view. Null when the view flows in a single cell.
     /// </summary>
     protected string? PlacementStyle => Frame.Placement(GridColumn, GridRow, GridColumnSpan, GridRowSpan);
 
     /// <summary>
-    /// Inline style for grid placement, width, and height. Null when none of those are set.
+    /// Inline style for grid placement, width, height, and absolute bounds. Null when none of those are set.
     /// </summary>
-    protected string? FrameStyle => Frame.Join(PlacementStyle, Frame.Size(Width, Height));
+    protected string? FrameStyle
+    {
+        get
+        {
+            var placed = Frame.Join(PlacementStyle, Frame.Size(Width, Height));
+            var bounds = AbsoluteLayoutPlacement.Style(AbsoluteLayoutBounds, AbsoluteLayoutFlags, AbsoluteScope is not null);
+            return Frame.Join(placed, bounds);
+        }
+    }
 }
