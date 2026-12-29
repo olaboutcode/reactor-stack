@@ -1,0 +1,73 @@
+@page "/switch"
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+
+<PageTitle>Switch</PageTitle>
+
+<main>
+    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="1" Text="Switch" />
+            <Label Text="A switch. IsToggled is the state. OnToggled reports the next value. Text is the optional label. The role is switch. The theme paints the track. IsEnabled false disables it." />
+            <Label id="state" Text="@("Toggled " + _toggled)" />
+            <Label id="changes" Text="@("Changes " + _changes)" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Text" />
+            <Switch id="agree" Text="Agree" IsToggled="@_toggled" OnToggled="Change" HStart />
+            <Switch id="plain" HStart />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Toggled" />
+            <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
+                <Switch Text="Off" HStart />
+                <Switch id="on" Text="On" IsToggled="true" HStart />
+            </div>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Enabled" />
+            <Label id="blocked" Text="@("Blocked " + _blocked)" />
+            <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
+                <Switch Text="On" IsToggled="@_toggled" OnToggled="Change" HStart />
+                <Switch id="off" Text="Off" IsToggled="true" IsEnabled="false" OnToggled="Blocked" HStart />
+            </div>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Alignment" />
+            <Grid Columns="* *" Rows="* *" Class="h-40">
+                <Switch Text="Start" HStart VStart />
+                <Switch Text="End" HEnd VStart />
+                <Switch Text="Center" Center />
+                <Switch Text="Fill" HFill VEnd />
+            </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Size" />
+            <Switch id="wide" Text="Wide" Width="12rem" Height="4rem" />
+        </VStack>
+    </VStack>
+</main>
+
+@code {
+    private bool _toggled;
+    private int _changes;
+    private int _blocked;
+
+    private Task Change(bool value)
+    {
+        _toggled = value;
+        _changes++;
+        return Task.CompletedTask;
+    }
+
+    private Task Blocked(bool value)
+    {
+        _ = value;
+        _blocked++;
+        return Task.CompletedTask;
+    }
+}

@@ -1,0 +1,50 @@
+@inherits ReactorStack.Primitives.View
+
+<label
+    class="@Classes"
+    style="@FrameStyle">
+    <span class="@SwitchClasses.Well">
+        <input
+            @attributes="AdditionalAttributes"
+            type="checkbox"
+            role="@SwitchClasses.Role"
+            checked="@IsToggled"
+            disabled="@(!IsEnabled)"
+            class="@SwitchClasses.Input"
+            @onchange="HandleToggle" />
+        <span class="@SwitchClasses.Track" aria-hidden="true"></span>
+        <span class="@SwitchClasses.Thumb" aria-hidden="true"></span>
+    </span>
+    @if (!string.IsNullOrWhiteSpace(Text))
+    {
+        <span class="min-w-0 break-words">@Text</span>
+    }
+</label>
+
+@code {
+    private string Classes => SwitchClasses.Build(Horizontal, Vertical, IsEnabled, Class);
+
+    /// <summary>
+    /// Whether the switch is on. The default is false.
+    /// </summary>
+    [Parameter]
+    public bool IsToggled { get; set; }
+
+    /// <summary>
+    /// Raised with the next value. The parent updates <see cref="IsToggled"/>.
+    /// </summary>
+    [Parameter]
+    public EventCallback<bool> OnToggled { get; set; }
+
+    /// <summary>
+    /// Optional words beside the switch.
+    /// </summary>
+    [Parameter]
+    public string? Text { get; set; }
+
+    private Task HandleToggle(ChangeEventArgs change)
+    {
+        var next = change.Value is true;
+        return next == IsToggled ? Task.CompletedTask : OnToggled.InvokeAsync(next);
+    }
+}
