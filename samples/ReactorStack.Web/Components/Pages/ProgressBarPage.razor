@@ -1,0 +1,57 @@
+@page "/progressbar"
+@using System.Globalization
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+
+<PageTitle>ProgressBar</PageTitle>
+
+<main>
+    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="1" Text="ProgressBar" />
+            <Label Text="A progress bar. Progress is a fraction from 0 to 1. A value outside that range is rejected. The track reads the theme muted color. The fill reads the theme primary. The role is progressbar. IsEnabled false marks it inert." />
+            <Label id="amount" Text="@("Progress " + Shown(_progress))" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Progress" />
+            <Slider id="level" Value="@_progress" OnValueChanged="Level" />
+            <ProgressBar id="live" Progress="_progress" />
+            <ProgressBar id="empty" Progress="0" />
+            <ProgressBar id="half" Progress="0.5" />
+            <ProgressBar id="full" Progress="1" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Enabled" />
+            <ProgressBar id="off" Progress="0.5" IsEnabled="false" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Alignment" />
+            <Grid Columns="* *" Rows="* *" Class="h-40">
+                <ProgressBar Progress="0.5" HStart VStart />
+                <ProgressBar Progress="0.5" HEnd VStart />
+                <ProgressBar Progress="0.5" Center />
+                <ProgressBar Progress="0.5" HFill VEnd />
+            </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Size" />
+            <ProgressBar id="wide" Progress="0.5" Width="12rem" Height="4rem" />
+        </VStack>
+    </VStack>
+</main>
+
+@code {
+    private double _progress = 0.4;
+
+    private Task Level(double progress)
+    {
+        _progress = progress;
+        return Task.CompletedTask;
+    }
+
+    private static string Shown(double progress) =>
+        progress.ToString("0.##", CultureInfo.InvariantCulture);
+}

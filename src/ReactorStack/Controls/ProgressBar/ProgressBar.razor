@@ -1,0 +1,19 @@
+@inherits ReactorStack.Primitives.View
+
+<div
+    @attributes="AdditionalAttributes"
+    role="@ProgressBarClasses.Role"
+    aria-valuemin="@ProgressBarClasses.Minimum"
+    aria-valuemax="@ProgressBarClasses.Maximum"
+    aria-valuenow="@ProgressBarClasses.Now(Progress)"
+    inert="@(!IsEnabled)"
+    class="@ProgressBarClasses.Build(Horizontal, Vertical, Class)"
+    style="@FrameStyle">
+    <span class="sr-only">@ProgressBarClasses.Label</span>
+    <div class="@ProgressBarClasses.Meter" style="@ProgressBarClasses.Portion(Progress)"></div>
+</div>
+
+@code {
+    [Parameter]
+    public double Progress { get; set; }
+}
