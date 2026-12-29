@@ -1,0 +1,73 @@
+@page "/checkbox"
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+
+<PageTitle>CheckBox</PageTitle>
+
+<main>
+    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="1" Text="CheckBox" />
+            <Label Text="A native checkbox. IsChecked is the state. OnCheckedChanged reports the next value. Text is the optional label. The theme paints the box. IsEnabled false disables it." />
+            <Label id="state" Text="@("Checked " + _checked)" />
+            <Label id="changes" Text="@("Changes " + _changes)" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Text" />
+            <CheckBox id="agree" Text="Agree" IsChecked="@_checked" OnCheckedChanged="Change" HStart />
+            <CheckBox id="plain" HStart />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Checked" />
+            <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
+                <CheckBox Text="Off" HStart />
+                <CheckBox id="on" Text="On" IsChecked="true" HStart />
+            </div>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Enabled" />
+            <Label id="blocked" Text="@("Blocked " + _blocked)" />
+            <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
+                <CheckBox Text="On" IsChecked="@_checked" OnCheckedChanged="Change" HStart />
+                <CheckBox id="off" Text="Off" IsChecked="true" IsEnabled="false" OnCheckedChanged="Blocked" HStart />
+            </div>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Alignment" />
+            <Grid Columns="* *" Rows="* *" Class="h-40">
+                <CheckBox Text="Start" HStart VStart />
+                <CheckBox Text="End" HEnd VStart />
+                <CheckBox Text="Center" Center />
+                <CheckBox Text="Fill" HFill VEnd />
+            </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Size" />
+            <CheckBox id="wide" Text="Wide" Width="12rem" Height="4rem" />
+        </VStack>
+    </VStack>
+</main>
+
+@code {
+    private bool _checked;
+    private int _changes;
+    private int _blocked;
+
+    private Task Change(bool value)
+    {
+        _checked = value;
+        _changes++;
+        return Task.CompletedTask;
+    }
+
+    private Task Blocked(bool value)
+    {
+        _ = value;
+        _blocked++;
+        return Task.CompletedTask;
+    }
+}

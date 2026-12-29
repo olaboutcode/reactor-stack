@@ -1,0 +1,45 @@
+@inherits ReactorStack.Primitives.View
+
+<label
+    class="@Classes"
+    style="@FrameStyle">
+    <input
+        @attributes="AdditionalAttributes"
+        type="checkbox"
+        checked="@IsChecked"
+        disabled="@(!IsEnabled)"
+        class="@CheckBoxClasses.Input"
+        @onchange="HandleChange" />
+    @if (!string.IsNullOrWhiteSpace(Text))
+    {
+        <span class="min-w-0 break-words">@Text</span>
+    }
+</label>
+
+@code {
+    private string Classes => CheckBoxClasses.Build(Horizontal, Vertical, IsEnabled, Class);
+
+    /// <summary>
+    /// Whether the box is checked. The default is false.
+    /// </summary>
+    [Parameter]
+    public bool IsChecked { get; set; }
+
+    /// <summary>
+    /// Raised with the next checked value. The parent updates <see cref="IsChecked"/>.
+    /// </summary>
+    [Parameter]
+    public EventCallback<bool> OnCheckedChanged { get; set; }
+
+    /// <summary>
+    /// Optional words beside the box.
+    /// </summary>
+    [Parameter]
+    public string? Text { get; set; }
+
+    private Task HandleChange(ChangeEventArgs change)
+    {
+        var next = change.Value is true;
+        return next == IsChecked ? Task.CompletedTask : OnCheckedChanged.InvokeAsync(next);
+    }
+}
