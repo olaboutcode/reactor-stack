@@ -1,0 +1,66 @@
+@inherits ReactorStack.Primitives.View
+
+<div
+    @attributes="AdditionalAttributes"
+    class="@StepperClasses.Build(Horizontal, Vertical, Class)"
+    style="@FrameStyle">
+    <button
+        type="button"
+        aria-label="Decrease"
+        disabled="@(!IsEnabled || !StepperClasses.CanDecrease(Value, Minimum, Maximum, Increment))"
+        class="@StepperClasses.Button"
+        @onclick="Decrease">
+        −
+    </button>
+    <span class="@StepperClasses.Value">@StepperClasses.Shown(Value, Minimum, Maximum, Increment)</span>
+    <button
+        type="button"
+        aria-label="Increase"
+        disabled="@(!IsEnabled || !StepperClasses.CanIncrease(Value, Minimum, Maximum, Increment))"
+        class="@StepperClasses.Button"
+        @onclick="Increase">
+        +
+    </button>
+</div>
+
+@code {
+    /// <summary>
+    /// Lowest value. The default is 0.
+    /// </summary>
+    [Parameter]
+    public double Minimum { get; set; }
+
+    /// <summary>
+    /// Highest value. The default is 100.
+    /// </summary>
+    [Parameter]
+    public double Maximum { get; set; } = 100;
+
+    /// <summary>
+    /// Current value. The default is 0.
+    /// </summary>
+    [Parameter]
+    public double Value { get; set; }
+
+    /// <summary>
+    /// Amount added or removed by a button. The default is 1.
+    /// </summary>
+    [Parameter]
+    public double Increment { get; set; } = 1;
+
+    /// <summary>
+    /// Raised with the next value. The parent updates <see cref="Value"/>.
+    /// </summary>
+    [Parameter]
+    public EventCallback<double> OnValueChanged { get; set; }
+
+    private Task Decrease() => Move(-1);
+
+    private Task Increase() => Move(1);
+
+    private Task Move(int direction)
+    {
+        var next = StepperClasses.Next(direction, Value, Minimum, Maximum, Increment);
+        return next is null ? Task.CompletedTask : OnValueChanged.InvokeAsync(next.Value);
+    }
+}

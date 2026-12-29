@@ -1,0 +1,79 @@
+@page "/stepper"
+@using System.Globalization
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+
+<PageTitle>Stepper</PageTitle>
+
+<main>
+    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="1" Text="Stepper" />
+            <Label Text="A stepper. Minimum defaults to 0. Maximum defaults to 100. Value defaults to 0. Increment defaults to 1. OnValueChanged reports the next value. Two buttons step Value by Increment. A value outside the range is shown at the nearest end. IsEnabled false disables it." />
+            <Label id="value" Text="@("Value " + Shown(_value))" />
+            <Label id="changes" Text="@("Changes " + _changes)" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Value" />
+            <Stepper id="count" Value="@_value" OnValueChanged="Change" />
+            <Stepper id="top" Value="100" HStart />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Increment" />
+            <Label id="fives" Text="@("Fives " + Shown(_fives))" />
+            <Stepper id="step" Minimum="0" Maximum="20" Increment="5" Value="@_fives" OnValueChanged="Fives" HStart />
+            <Stepper id="clamped" Maximum="10" Value="40" HStart />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Enabled" />
+            <Label id="blocked" Text="@("Blocked " + _blocked)" />
+            <Stepper id="off" Value="4" IsEnabled="false" OnValueChanged="Blocked" HStart />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Alignment" />
+            <Grid Columns="* *" Rows="* *" Class="h-40">
+                <Stepper HStart VStart />
+                <Stepper HEnd VStart />
+                <Stepper Center />
+                <Stepper HFill VEnd />
+            </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Size" />
+            <Stepper id="wide" Width="12rem" Height="3rem" />
+        </VStack>
+    </VStack>
+</main>
+
+@code {
+    private double _value;
+    private double _fives;
+    private int _changes;
+    private int _blocked;
+
+    private Task Change(double value)
+    {
+        _value = value;
+        _changes++;
+        return Task.CompletedTask;
+    }
+
+    private Task Fives(double value)
+    {
+        _fives = value;
+        return Task.CompletedTask;
+    }
+
+    private Task Blocked(double value)
+    {
+        _ = value;
+        _blocked++;
+        return Task.CompletedTask;
+    }
+
+    private static string Shown(double value) => value.ToString(CultureInfo.InvariantCulture);
+}
