@@ -1,0 +1,91 @@
+@page "/entry"
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+@using GridSpacing = ReactorStack.Layout.Grid.GridSpacing
+
+<PageTitle>Entry</PageTitle>
+
+<main>
+    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="VStackSpacing.Sm">
+            <h1 class="text-3xl font-semibold tracking-tight">Entry</h1>
+            <p class="text-[hsl(var(--muted-foreground))]">
+                A single-line field. Text, Placeholder, MaxLength, IsReadOnly, and OnTextChanged come from InputView. IsPassword hides the text. OnCompleted runs when Enter is pressed. IsEnabled false disables the field.
+            </p>
+            <p id="text" class="text-sm font-medium">Text @_text</p>
+            <p id="change" class="text-sm font-medium">@(_old ?? "none") to @(_next ?? "none")</p>
+            <p id="completed" class="text-sm font-medium">Completed @_completed</p>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Text</h2>
+            <Entry id="name" Text="@_text" Placeholder="Name" OnTextChanged="TextChanged" OnCompleted="Complete" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Password</h2>
+            <Entry id="password" IsPassword="true" Text="@_password" Placeholder="Password" OnTextChanged="PasswordChanged" />
+            <p id="secret" class="text-sm font-medium">Password @_password</p>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Max length</h2>
+            <Entry id="limited" MaxLength="4" Text="@_limited" Placeholder="Four" OnTextChanged="LimitedChanged" />
+            <p id="capped" class="text-sm font-medium">Limited @_limited</p>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Read only</h2>
+            <Entry id="locked" IsReadOnly="true" Text="Read only" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Enabled</h2>
+            <Grid Columns="* *" ColumnSpacing="GridSpacing.Md">
+                <Entry id="on" Text="On" />
+                <Entry id="off" Text="Off" IsEnabled="false" />
+            </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Alignment</h2>
+            <Grid Columns="* *" Rows="* *" Class="h-40">
+                <Entry Placeholder="Start" HStart VStart />
+                <Entry Placeholder="End" HEnd VStart />
+                <Entry Placeholder="Center" Center />
+                <Entry Placeholder="Fill" HFill VEnd />
+            </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Size</h2>
+            <Entry id="wide" Placeholder="Wide" Width="12rem" Height="3rem" />
+        </VStack>
+    </VStack>
+</main>
+
+@code {
+    private string? _text;
+
+    private string? _old;
+
+    private string? _next;
+
+    private string? _password;
+
+    private string? _limited;
+
+    private int _completed;
+
+    private void TextChanged(TextChangedEventArgs change)
+    {
+        _old = change.OldTextValue;
+        _next = change.NewTextValue;
+        _text = change.NewTextValue;
+    }
+
+    private void PasswordChanged(TextChangedEventArgs change) => _password = change.NewTextValue;
+
+    private void LimitedChanged(TextChangedEventArgs change) => _limited = change.NewTextValue;
+
+    private void Complete() => _completed++;
+}
