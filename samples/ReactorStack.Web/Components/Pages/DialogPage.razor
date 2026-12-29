@@ -1,0 +1,68 @@
+@page "/dialog"
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+
+<PageTitle>Dialog</PageTitle>
+
+<main>
+    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="1" Text="Dialog" />
+            <Label Text="An overlay. Open shows it. Title is the heading. OnDismiss runs when the backdrop is clicked or Escape is pressed, and the parent updates Open. Focus stays inside while it is open. Child content is the body." />
+            <Label id="state" Text="@("Open " + _open)" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Open" />
+            <Button id="open" Text="Open" OnClicked="Show" HStart />
+            <Button id="plain" Text="Open untitled" OnClicked="ShowPlain" HStart />
+        </VStack>
+
+        <Dialog Open="_open" Title="@_title" OnDismiss="Dismiss">
+            <Label id="copy" Text="Review the name, then close the dialog." />
+            <Label id="name-state" Text="@("Name " + (_name ?? "none"))" />
+            <Entry id="name" Text="@_name" OnTextChanged="Rename" />
+            <Button id="close" Text="Close" OnClicked="Close" HStart />
+        </Dialog>
+    </VStack>
+</main>
+
+@code {
+    private bool _open;
+    private string? _title = "Save changes";
+    private string? _name;
+
+    private Task Show(MouseEventArgs args)
+    {
+        _ = args;
+        _title = "Save changes";
+        _open = true;
+        return Task.CompletedTask;
+    }
+
+    private Task ShowPlain(MouseEventArgs args)
+    {
+        _ = args;
+        _title = null;
+        _open = true;
+        return Task.CompletedTask;
+    }
+
+    private Task Dismiss()
+    {
+        _open = false;
+        return Task.CompletedTask;
+    }
+
+    private Task Close(MouseEventArgs args)
+    {
+        _ = args;
+        _open = false;
+        return Task.CompletedTask;
+    }
+
+    private Task Rename(TextChangedEventArgs change)
+    {
+        _name = change.NewTextValue;
+        return Task.CompletedTask;
+    }
+}
