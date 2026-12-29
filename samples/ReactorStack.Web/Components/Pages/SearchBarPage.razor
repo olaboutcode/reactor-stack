@@ -1,0 +1,79 @@
+@page "/searchbar"
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+@using GridSpacing = ReactorStack.Layout.Grid.GridSpacing
+
+<PageTitle>SearchBar</PageTitle>
+
+<main>
+    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="1" Text="SearchBar" />
+            <Label Text="A search field. Text, Placeholder, MaxLength, IsReadOnly, and OnTextChanged come from InputView. OnSearchButtonPressed runs when Enter is pressed. IsEnabled false disables the field." />
+            <Label id="text" Text="@("Text " + _text)" />
+            <Label id="change" Text="@((_old ?? "none") + " to " + (_next ?? "none"))" />
+            <Label id="searches" Text="@("Searches " + _searches)" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Search" />
+            <SearchBar id="query" Text="@_text" Placeholder="Search" OnTextChanged="TextChanged" OnSearchButtonPressed="Search" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Max length" />
+            <SearchBar id="limited" MaxLength="4" Text="@_limited" Placeholder="Four" OnTextChanged="LimitedChanged" />
+            <Label id="capped" Text="@("Limited " + _limited)" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Read only" />
+            <SearchBar id="locked" IsReadOnly="true" Text="Read only" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Enabled" />
+            <Grid Columns="* *" ColumnSpacing="GridSpacing.Md">
+                <SearchBar id="on" Text="On" />
+                <SearchBar id="off" Text="Off" IsEnabled="false" />
+            </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Alignment" />
+            <Grid Columns="* *" Rows="* *" Class="h-40">
+                <SearchBar Placeholder="Start" HStart VStart />
+                <SearchBar Placeholder="End" HEnd VStart />
+                <SearchBar Placeholder="Center" Center />
+                <SearchBar Placeholder="Fill" HFill VEnd />
+            </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Size" />
+            <SearchBar id="wide" Placeholder="Wide" Width="12rem" Height="3rem" />
+        </VStack>
+    </VStack>
+</main>
+
+@code {
+    private string? _text;
+
+    private string? _old;
+
+    private string? _next;
+
+    private string? _limited;
+
+    private int _searches;
+
+    private void TextChanged(TextChangedEventArgs change)
+    {
+        _old = change.OldTextValue;
+        _next = change.NewTextValue;
+        _text = change.NewTextValue;
+    }
+
+    private void LimitedChanged(TextChangedEventArgs change) => _limited = change.NewTextValue;
+
+    private void Search() => _searches++;
+}

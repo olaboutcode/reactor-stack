@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Components;
 namespace ReactorStack.Primitives;
 
 /// <summary>
-/// A view that edits text. Entry and editor inherit this.
+/// A view that edits text. Entry, editor, and search bar inherit this.
 /// </summary>
 public abstract class InputView : View
 {
