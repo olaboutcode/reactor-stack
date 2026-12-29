@@ -6,21 +6,19 @@
 <main>
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
-            <h1 class="text-3xl font-semibold tracking-tight">Border</h1>
-            <p class="text-[hsl(var(--muted-foreground))]">
-                One child. Stroke reads --border. StrokeThickness is the width in pixels. StrokeShape is the corner radius, and the default reads --radius. Padding reads the theme scale.
-            </p>
+            <Label Heading="1" Text="Border" />
+            <Label Text="One child. Stroke reads --border. StrokeThickness is the width in pixels. StrokeShape is the corner radius, and the default reads --radius. Padding reads the theme scale." />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Default</h2>
+            <Label Heading="2" Text="Default" />
             <Border>
                 <BoxView CornerRadius="BoxRadius.Md" Height="3rem">Child</BoxView>
             </Border>
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Padding</h2>
+            <Label Heading="2" Text="Padding" />
             <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
@@ -62,7 +60,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Stroke</h2>
+            <Label Heading="2" Text="Stroke" />
             <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">
                 <Border Padding="LayoutSpacing.Sm">
                     <BoxView CornerRadius="BoxRadius.Md" Width="5rem" Height="2.5rem">Theme</BoxView>
@@ -77,7 +75,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Stroke thickness</h2>
+            <Label Heading="2" Text="Stroke thickness" />
             <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">0</span>
@@ -107,10 +105,8 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Stroke shape</h2>
-            <p class="text-sm text-[hsl(var(--muted-foreground))]">
-                One length sets every corner. Four lengths are the top-left, top-right, bottom-left, and bottom-right. A number is pixels.
-            </p>
+            <Label Heading="2" Text="Stroke shape" />
+            <Label Text="One length sets every corner. Four lengths are the top-left, top-right, bottom-left, and bottom-right. A number is pixels." />
             <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Theme</span>
@@ -140,7 +136,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Alignment</h2>
+            <Label Heading="2" Text="Alignment" />
             <Grid Columns="* *" Rows="* *" Class="h-48">
                 <Border HStart VStart Width="7rem" Height="3.5rem" Padding="LayoutSpacing.Sm">
                     <BoxView CornerRadius="BoxRadius.Md" Height="1.5rem">Start</BoxView>
@@ -158,10 +154,8 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Enabled</h2>
-            <p class="text-sm text-[hsl(var(--muted-foreground))]">
-                IsEnabled false marks the border inert. The default is true.
-            </p>
+            <Label Heading="2" Text="Enabled" />
+            <Label Text="IsEnabled false marks the border inert. The default is true." />
             <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">
                 <Border Padding="LayoutSpacing.Sm">
                     <BoxView CornerRadius="BoxRadius.Md" Width="5rem" Height="2.5rem">On</BoxView>

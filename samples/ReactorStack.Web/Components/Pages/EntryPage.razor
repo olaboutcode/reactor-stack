@@ -7,39 +7,37 @@
 <main>
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
-            <h1 class="text-3xl font-semibold tracking-tight">Entry</h1>
-            <p class="text-[hsl(var(--muted-foreground))]">
-                A single-line field. Text, Placeholder, MaxLength, IsReadOnly, and OnTextChanged come from InputView. IsPassword hides the text. OnCompleted runs when Enter is pressed. IsEnabled false disables the field.
-            </p>
-            <p id="text" class="text-sm font-medium">Text @_text</p>
-            <p id="change" class="text-sm font-medium">@(_old ?? "none") to @(_next ?? "none")</p>
-            <p id="completed" class="text-sm font-medium">Completed @_completed</p>
+            <Label Heading="1" Text="Entry" />
+            <Label Text="A single-line field. Text, Placeholder, MaxLength, IsReadOnly, and OnTextChanged come from InputView. IsPassword hides the text. OnCompleted runs when Enter is pressed. IsEnabled false disables the field." />
+            <Label id="text" Text="@("Text " + _text)" />
+            <Label id="change" Text="@((_old ?? "none") + " to " + (_next ?? "none"))" />
+            <Label id="completed" Text="@("Completed " + _completed)" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Text</h2>
+            <Label Heading="2" Text="Text" />
             <Entry id="name" Text="@_text" Placeholder="Name" OnTextChanged="TextChanged" OnCompleted="Complete" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Password</h2>
+            <Label Heading="2" Text="Password" />
             <Entry id="password" IsPassword="true" Text="@_password" Placeholder="Password" OnTextChanged="PasswordChanged" />
-            <p id="secret" class="text-sm font-medium">Password @_password</p>
+            <Label id="secret" Text="@("Password " + _password)" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Max length</h2>
+            <Label Heading="2" Text="Max length" />
             <Entry id="limited" MaxLength="4" Text="@_limited" Placeholder="Four" OnTextChanged="LimitedChanged" />
-            <p id="capped" class="text-sm font-medium">Limited @_limited</p>
+            <Label id="capped" Text="@("Limited " + _limited)" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Read only</h2>
+            <Label Heading="2" Text="Read only" />
             <Entry id="locked" IsReadOnly="true" Text="Read only" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Enabled</h2>
+            <Label Heading="2" Text="Enabled" />
             <Grid Columns="* *" ColumnSpacing="GridSpacing.Md">
                 <Entry id="on" Text="On" />
                 <Entry id="off" Text="Off" IsEnabled="false" />
@@ -47,7 +45,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Alignment</h2>
+            <Label Heading="2" Text="Alignment" />
             <Grid Columns="* *" Rows="* *" Class="h-40">
                 <Entry Placeholder="Start" HStart VStart />
                 <Entry Placeholder="End" HEnd VStart />
@@ -57,7 +55,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Size</h2>
+            <Label Heading="2" Text="Size" />
             <Entry id="wide" Placeholder="Wide" Width="12rem" Height="3rem" />
         </VStack>
     </VStack>

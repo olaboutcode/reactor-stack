@@ -7,39 +7,37 @@
 <main>
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
-            <h1 class="text-3xl font-semibold tracking-tight">Editor</h1>
-            <p class="text-[hsl(var(--muted-foreground))]">
-                A multi-line field. Text, Placeholder, MaxLength, IsReadOnly, and OnTextChanged come from InputView. AutoSize Disabled keeps the height. TextChanges grows with the text. OnCompleted runs on Ctrl+Enter or Command+Enter. IsEnabled false disables the field.
-            </p>
-            <p id="text" class="whitespace-pre-wrap text-sm font-medium">Text @_text</p>
-            <p id="change" class="whitespace-pre-wrap text-sm font-medium">@(_old ?? "none") to @(_next ?? "none")</p>
-            <p id="completed" class="text-sm font-medium">Completed @_completed</p>
+            <Label Heading="1" Text="Editor" />
+            <Label Text="A multi-line field. Text, Placeholder, MaxLength, IsReadOnly, and OnTextChanged come from InputView. AutoSize Disabled keeps the height. TextChanges grows with the text. OnCompleted runs on Ctrl+Enter or Command+Enter. IsEnabled false disables the field." />
+            <Label id="text" Text="@("Text " + _text)" />
+            <Label id="change" Text="@((_old ?? "none") + " to " + (_next ?? "none"))" />
+            <Label id="completed" Text="@("Completed " + _completed)" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Text</h2>
+            <Label Heading="2" Text="Text" />
             <Editor id="note" Text="@_text" Placeholder="Note" AutoSize="EditorAutoSize.TextChanges" OnTextChanged="TextChanged" OnCompleted="Complete" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Auto size</h2>
+            <Label Heading="2" Text="Auto size" />
             <Editor id="fixed" AutoSize="EditorAutoSize.Disabled" Text="@Long" />
             <Editor id="grow" AutoSize="EditorAutoSize.TextChanges" Text="@Long" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Max length</h2>
+            <Label Heading="2" Text="Max length" />
             <Editor id="limited" MaxLength="8" Text="@_limited" Placeholder="Eight" OnTextChanged="LimitedChanged" />
-            <p id="capped" class="whitespace-pre-wrap text-sm font-medium">Limited @_limited</p>
+            <Label id="capped" Text="@("Limited " + _limited)" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Read only</h2>
+            <Label Heading="2" Text="Read only" />
             <Editor id="locked" IsReadOnly="true" Text="Read only" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Enabled</h2>
+            <Label Heading="2" Text="Enabled" />
             <Grid Columns="* *" ColumnSpacing="GridSpacing.Md">
                 <Editor id="on" Text="On" />
                 <Editor id="off" Text="Off" IsEnabled="false" />
@@ -47,7 +45,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Alignment</h2>
+            <Label Heading="2" Text="Alignment" />
             <Grid Columns="* *" Rows="* *" Class="h-80">
                 <Editor Placeholder="Start" HStart VStart />
                 <Editor Placeholder="End" HEnd VStart />
@@ -57,7 +55,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Size</h2>
+            <Label Heading="2" Text="Size" />
             <Editor id="wide" Placeholder="Wide" Width="12rem" Height="6rem" />
         </VStack>
     </VStack>

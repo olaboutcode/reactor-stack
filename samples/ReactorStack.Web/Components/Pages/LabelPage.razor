@@ -7,19 +7,17 @@
 <main>
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
-            <h1 class="text-3xl font-semibold tracking-tight">Label</h1>
-            <p class="text-[hsl(var(--muted-foreground))]">
-                Text is the content. The default element is a paragraph. Heading from 1 through 6 renders h1 through h6. The color reads the theme foreground. IsEnabled false blocks interaction.
-            </p>
+            <Label Heading="1" Text="Label" />
+            <Label Text="Text is the content. The default element is a paragraph. Heading from 1 through 6 renders h1 through h6. The color reads the theme foreground. IsEnabled false blocks interaction." />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Paragraph</h2>
+            <Label Heading="2" Text="Paragraph" />
             <Label id="body" Text="@("First line" + '\n' + "Second line")" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Heading</h2>
+            <Label Heading="2" Text="Heading" />
             <Label id="h1" Heading="1" Text="Heading 1" />
             <Label id="h2" Heading="2" Text="Heading 2" />
             <Label id="h3" Heading="3" Text="Heading 3" />
@@ -29,13 +27,13 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Enabled</h2>
+            <Label Heading="2" Text="Enabled" />
             <Label id="on" Text="On" />
             <Label id="off" Text="Off" IsEnabled="false" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Alignment</h2>
+            <Label Heading="2" Text="Alignment" />
             <Grid Columns="* *" Rows="* *" Class="h-40">
                 <Label Text="Start" HStart VStart />
                 <Label Text="End" HEnd VStart />
@@ -45,7 +43,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Size</h2>
+            <Label Heading="2" Text="Size" />
             <Label id="wide" Text="Wide" Width="12rem" Height="4rem" />
         </VStack>
     </VStack>

@@ -7,15 +7,12 @@
 <main>
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
-            <h1 class="text-3xl font-semibold tracking-tight">Stack</h1>
-            <p class="text-[hsl(var(--muted-foreground))]">
-                Spacing, padding, and alignment. HStart, HCenter, HEnd, and HFill place a child across the row. VStart, VCenter, VEnd, and VFill place it along the column. Center sets both. The default is fill.
-                A VStack honors the horizontal flags and stacks from the top. An HStack honors the vertical flags and stacks from the start. BoxView shows its color, corner radius, and fill.
-            </p>
+            <Label Heading="1" Text="Stack" />
+            <Label Text="Spacing, padding, and alignment. HStart, HCenter, HEnd, and HFill place a child across the row. VStart, VCenter, VEnd, and VFill place it along the column. Center sets both. The default is fill. A VStack honors the horizontal flags and stacks from the top. An HStack honors the vertical flags and stacks from the start. BoxView shows its color, corner radius, and fill." />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">VStack spacing</h2>
+            <Label Heading="2" Text="VStack spacing" />
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
@@ -63,7 +60,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">VStack horizontal</h2>
+            <Label Heading="2" Text="VStack horizontal" />
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Start</span>
@@ -97,7 +94,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">VStack ignores vertical options</h2>
+            <Label Heading="2" Text="VStack ignores vertical options" />
             <VStack Spacing="VStackSpacing.Sm" Class="h-36 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
                 <BoxView VStart CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">Start</BoxView>
                 <BoxView Color="BoxColor.Muted" VCenter CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">Center</BoxView>
@@ -106,7 +103,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">VStack padding</h2>
+            <Label Heading="2" Text="VStack padding" />
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
@@ -148,7 +145,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">HStack spacing</h2>
+            <Label Heading="2" Text="HStack spacing" />
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
@@ -196,7 +193,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">HStack vertical</h2>
+            <Label Heading="2" Text="HStack vertical" />
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Start</span>
@@ -230,7 +227,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">HStack ignores horizontal options</h2>
+            <Label Heading="2" Text="HStack ignores horizontal options" />
             <HStack Spacing="HStackSpacing.Sm" Class="h-16 w-full rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
                 <BoxView HStart CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">Start</BoxView>
                 <BoxView Color="BoxColor.Muted" HCenter CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">Center</BoxView>
@@ -239,7 +236,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">HStack padding</h2>
+            <Label Heading="2" Text="HStack padding" />
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
@@ -281,7 +278,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">BoxView color</h2>
+            <Label Heading="2" Text="BoxView color" />
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Primary</span>
@@ -299,7 +296,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">BoxView corner radius</h2>
+            <Label Heading="2" Text="BoxView corner radius" />
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
@@ -333,10 +330,8 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">BoxView fill</h2>
-            <p class="text-sm text-[hsl(var(--muted-foreground))]">
-                Fill is a CSS color or gradient. It replaces Color. Radius replaces CornerRadius, in top-left, top-right, bottom-left, bottom-right order.
-            </p>
+            <Label Heading="2" Text="BoxView fill" />
+            <Label Text="Fill is a CSS color or gradient. It replaces Color. Radius replaces CornerRadius, in top-left, top-right, bottom-left, bottom-right order." />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
                 <BoxView Color="BoxColor.Primary" Fill="#64748b" Radius="10" Width="6rem" Height="3rem" Class="text-white">Fill</BoxView>
                 <BoxView Fill="linear-gradient(90deg, #6d28d9, #f97316, #dc2626)" Radius="60,20,20,60" Width="12rem" Height="4rem" Class="text-white">Linear</BoxView>
@@ -345,10 +340,8 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Both axes</h2>
-            <p class="text-sm text-[hsl(var(--muted-foreground))]">
-                Center on both options places the view in the middle of a parent that honors both axes. A Grid does. The view stays its own size.
-            </p>
+            <Label Heading="2" Text="Both axes" />
+            <Label Text="Center on both options places the view in the middle of a parent that honors both axes. A Grid does. The view stays its own size." />
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">BoxView</span>
@@ -378,10 +371,8 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Enabled</h2>
-            <p class="text-sm text-[hsl(var(--muted-foreground))]">
-                IsEnabled false marks the view inert. The default is true.
-            </p>
+            <Label Heading="2" Text="Enabled" />
+            <Label Text="IsEnabled false marks the view inert. The default is true." />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
                 <BoxView CornerRadius="BoxRadius.Md" Width="6rem" Height="3rem">On</BoxView>
                 <BoxView IsEnabled="false" Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="6rem" Height="3rem">Off</BoxView>

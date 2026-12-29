@@ -6,14 +6,12 @@
 <main>
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
-            <h1 class="text-3xl font-semibold tracking-tight">Grid</h1>
-            <p class="text-[hsl(var(--muted-foreground))]">
-                Column tracks, row tracks, gaps, padding, spans, and placed children. A comma or a space separates tracks. HStart, HCenter, HEnd, HFill, VStart, VCenter, VEnd, and VFill place a child in its cell. Center sets both. The default is fill.
-            </p>
+            <Label Heading="1" Text="Grid" />
+            <Label Text="Column tracks, row tracks, gaps, padding, spans, and placed children. A comma or a space separates tracks. HStart, HCenter, HEnd, HFill, VStart, VCenter, VEnd, and VFill place a child in its cell. Center sets both. The default is fill." />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">1 column</h2>
+            <Label Heading="2" Text="1 column" />
             <Grid RowSpacing="GridSpacing.Sm" Class="max-w-40">
                 <BoxView CornerRadius="BoxRadius.Md" Height="3rem">One</BoxView>
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3rem">Two</BoxView>
@@ -22,7 +20,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">2 columns</h2>
+            <Label Heading="2" Text="2 columns" />
             <Grid Columns="* *" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm">
                 <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">One</BoxView>
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3.5rem">Two</BoxView>
@@ -32,7 +30,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">3 columns</h2>
+            <Label Heading="2" Text="3 columns" />
             <Grid Columns="*,*,*" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm">
                 <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">One</BoxView>
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3.5rem">Two</BoxView>
@@ -44,7 +42,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">4 columns</h2>
+            <Label Heading="2" Text="4 columns" />
             <Grid Columns="*,*,*,*" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm">
                 <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">1</BoxView>
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3.5rem">2</BoxView>
@@ -58,7 +56,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Wide rows, tight columns</h2>
+            <Label Heading="2" Text="Wide rows, tight columns" />
             <Grid Columns="*,*,*" RowSpacing="GridSpacing.Xl" ColumnSpacing="GridSpacing.Xs">
                 <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">One</BoxView>
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3.5rem">Two</BoxView>
@@ -70,7 +68,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Tight rows, wide columns</h2>
+            <Label Heading="2" Text="Tight rows, wide columns" />
             <Grid Columns="*,*,*" RowSpacing="GridSpacing.Xs" ColumnSpacing="GridSpacing.Xl">
                 <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">One</BoxView>
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3.5rem">Two</BoxView>
@@ -82,10 +80,8 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Column definitions</h2>
-            <p class="text-sm text-[hsl(var(--muted-foreground))]">
-                2*, *, and 6rem. Star tracks share the leftover width. A length stays fixed.
-            </p>
+            <Label Heading="2" Text="Column definitions" />
+            <Label Text="2*, *, and 6rem. Star tracks share the leftover width. A length stays fixed." />
             <Grid Columns="2*,*,6rem" ColumnSpacing="GridSpacing.Sm">
                 <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">2*</BoxView>
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3.5rem">*</BoxView>
@@ -94,7 +90,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Auto column</h2>
+            <Label Heading="2" Text="Auto column" />
             <Grid Columns="*,Auto,*" ColumnSpacing="GridSpacing.Sm">
                 <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">*</BoxView>
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="5rem" Height="3.5rem">Auto</BoxView>
@@ -103,10 +99,8 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Row definitions</h2>
-            <p class="text-sm text-[hsl(var(--muted-foreground))]">
-                Auto, *, and 4rem. The star row takes the leftover height.
-            </p>
+            <Label Heading="2" Text="Row definitions" />
+            <Label Text="Auto, *, and 4rem. The star row takes the leftover height." />
             <Grid Rows="Auto,*,4rem" RowSpacing="GridSpacing.Sm" Class="h-64">
                 <BoxView CornerRadius="BoxRadius.Md" Height="2.5rem">Auto</BoxView>
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md">*</BoxView>
@@ -115,7 +109,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Padding</h2>
+            <Label Heading="2" Text="Padding" />
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
@@ -157,7 +151,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Column span</h2>
+            <Label Heading="2" Text="Column span" />
             <Grid Columns="*,*,*" RowSpacing="GridSpacing.Md" ColumnSpacing="GridSpacing.Md">
                 <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem" GridColumnSpan="2">Span 2</BoxView>
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3.5rem">One</BoxView>
@@ -167,7 +161,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Row span</h2>
+            <Label Heading="2" Text="Row span" />
             <Grid Columns="*,*,*" RowSpacing="GridSpacing.Md" ColumnSpacing="GridSpacing.Md">
                 <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Height="8rem" GridRowSpan="2">Rows</BoxView>
                 <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem">A</BoxView>
@@ -178,7 +172,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Row and column span</h2>
+            <Label Heading="2" Text="Row and column span" />
             <Grid Columns="*,*,*,*" RowSpacing="GridSpacing.Md" ColumnSpacing="GridSpacing.Md">
                 <BoxView CornerRadius="BoxRadius.Md" Height="8rem" GridColumnSpan="2" GridRowSpan="2">2 × 2</BoxView>
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3.5rem">A</BoxView>
@@ -191,7 +185,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Placed row and column</h2>
+            <Label Heading="2" Text="Placed row and column" />
             <Grid Columns="*,*,*" RowSpacing="GridSpacing.Md" ColumnSpacing="GridSpacing.Md">
                 <BoxView CornerRadius="BoxRadius.Md" Height="3.5rem" GridColumn="2" GridRow="0">0, 2</BoxView>
                 <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="3.5rem" GridColumn="0" GridRow="1">1, 0</BoxView>
@@ -200,7 +194,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Horizontal alignment</h2>
+            <Label Heading="2" Text="Horizontal alignment" />
             <VStack Spacing="VStackSpacing.Md">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Start</span>
@@ -242,7 +236,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Vertical alignment</h2>
+            <Label Heading="2" Text="Vertical alignment" />
             <VStack Spacing="VStackSpacing.Md">
                 <VStack Spacing="VStackSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Start</span>
@@ -284,7 +278,7 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
-            <h2 class="text-sm font-medium text-[hsl(var(--muted-foreground))]">Both axes</h2>
+            <Label Heading="2" Text="Both axes" />
             <Grid Columns="*,*" RowSpacing="GridSpacing.Sm" ColumnSpacing="GridSpacing.Sm" Class="h-40 grid-rows-2">
                 <BoxView Center CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">A</BoxView>
                 <BoxView Color="BoxColor.Muted" Center CornerRadius="BoxRadius.Md" Width="5rem" Height="2.5rem">B</BoxView>
