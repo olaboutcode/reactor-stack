@@ -1,0 +1,32 @@
+@inherits ReactorStack.Primitives.View
+
+<img
+    @attributes="AdditionalAttributes"
+    src="@ImageClasses.Url(Source)"
+    alt="@ImageClasses.Alt(Alt)"
+    inert="@(!IsEnabled)"
+    class="@Classes"
+    style="@FrameStyle" />
+
+@code {
+    private string Classes => ImageClasses.Build(Horizontal, Vertical, Aspect, Alt, Class);
+
+    /// <summary>
+    /// Address of the picture. A URL.
+    /// </summary>
+    [Parameter]
+    public string? Source { get; set; }
+
+    /// <summary>
+    /// How the picture fits its box. The default, <see cref="Aspect.AspectFit"/>, contains the picture.
+    /// </summary>
+    [Parameter]
+    public Aspect Aspect { get; set; } = Aspect.AspectFit;
+
+    /// <summary>
+    /// Accessible name. Required.
+    /// </summary>
+    [Parameter]
+    [EditorRequired]
+    public string? Alt { get; set; }
+}
