@@ -13,8 +13,12 @@ public sealed class CheckBoxTests
         Assert.Equal(
             "justify-self-stretch self-stretch inline-flex items-center gap-[var(--spacing-sm)] min-w-0 w-full text-sm text-[hsl(var(--foreground))] cursor-pointer",
             classes);
-        Assert.Contains("accent-[hsl(var(--primary))]", CheckBoxClasses.Input);
-        Assert.Contains("disabled:cursor-not-allowed", CheckBoxClasses.Input);
+        Assert.Equal("peer sr-only", CheckBoxClasses.Input);
+        Assert.Contains(" h-[1.125rem] ", $" {CheckBoxClasses.Box} ");
+        Assert.Contains(" w-[1.125rem] ", $" {CheckBoxClasses.Box} ");
+        Assert.Contains("peer-checked:bg-[hsl(var(--primary))]", CheckBoxClasses.Box);
+        Assert.Contains("peer-checked:text-[hsl(var(--primary-foreground))]", CheckBoxClasses.Box);
+        Assert.DoesNotContain("accent-[hsl(var(--primary))]", CheckBoxClasses.Box);
     }
 
     [Fact]

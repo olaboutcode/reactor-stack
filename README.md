@@ -140,7 +140,7 @@ Alignment is `HStart`, `HCenter`, `HEnd`, `HFill`, `VStart`, `VCenter`, `VEnd`, 
 <WebView Source="@page" OnNavigated="Visit" />
 ```
 
-`CheckBox` is a native checkbox. `IsChecked` is the state. `OnCheckedChanged` reports the next value, and the parent updates `IsChecked`. `Text` is the optional label. The theme paints the box. `IsEnabled` false disables it.
+`CheckBox` is a checkbox. `IsChecked` is the state. `OnCheckedChanged` reports the next value, and the parent updates `IsChecked`. `Text` is the optional label. The box is 1.125rem. Checked, it is primary with a check. `IsEnabled` false disables it.
 
 ```razor
 <CheckBox Text="Agree" IsChecked="@agree" OnCheckedChanged="Agree" />

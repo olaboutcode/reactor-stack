@@ -3,13 +3,20 @@
 <label
     class="@Classes"
     style="@FrameStyle">
-    <input
-        @attributes="AdditionalAttributes"
-        type="checkbox"
-        checked="@IsChecked"
-        disabled="@(!IsEnabled)"
-        class="@CheckBoxClasses.Input"
-        @onchange="HandleChange" />
+    <span class="@CheckBoxClasses.Well">
+        <input
+            @attributes="AdditionalAttributes"
+            type="checkbox"
+            checked="@IsChecked"
+            disabled="@(!IsEnabled)"
+            class="@CheckBoxClasses.Input"
+            @onchange="HandleChange" />
+        <span class="@CheckBoxClasses.Box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="@CheckBoxClasses.Mark">
+                <path d="M20 6 9 17l-5-5" />
+            </svg>
+        </span>
+    </span>
     @if (!string.IsNullOrWhiteSpace(Text))
     {
         <span class="min-w-0 break-words">@Text</span>

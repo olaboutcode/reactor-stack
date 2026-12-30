@@ -3,12 +3,18 @@ using ReactorStack.Primitives;
 namespace ReactorStack.Controls.CheckBox;
 
 /// <summary>
-/// Tailwind class strings for <see cref="CheckBox"/>. The box reads the theme primary color.
+/// Tailwind class strings for <see cref="CheckBox"/>. The box is 1.125rem. Checked, it is primary with a check.
 /// </summary>
 internal static class CheckBoxClasses
 {
-    public const string Input =
-        "h-4 w-4 shrink-0 accent-[hsl(var(--primary))] disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--primary))]";
+    public const string Well = "relative inline-flex shrink-0";
+
+    public const string Input = "peer sr-only";
+
+    public const string Box =
+        "inline-grid h-[1.125rem] w-[1.125rem] shrink-0 place-items-center rounded-[calc(var(--radius)-0.25rem)] border border-[hsl(var(--border))] bg-[hsl(var(--background))] text-transparent transition-colors peer-checked:border-[hsl(var(--primary))] peer-checked:bg-[hsl(var(--primary))] peer-checked:text-[hsl(var(--primary-foreground))] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[hsl(var(--primary))]";
+
+    public const string Mark = "h-3 w-3";
 
     public static string Build(LayoutOptions horizontal, LayoutOptions vertical, bool isEnabled, string? extra)
     {
