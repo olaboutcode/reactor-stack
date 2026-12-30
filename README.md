@@ -158,7 +158,7 @@ Alignment is `HStart`, `HCenter`, `HEnd`, `HFill`, `VStart`, `VCenter`, `VEnd`, 
 <RadioButton GroupName="color" Value="red" Content="Red" IsChecked="@(_color == "red")" OnCheckedChanged="@(value => Choose("red", value))" />
 ```
 
-`Slider` is a native range. `Minimum` defaults to 0. `Maximum` defaults to 1. `Value` is the position. `OnValueChanged` reports the next value, and the parent updates `Value`. A value outside the range is shown at the nearest end. `Minimum` above `Maximum`, or a value that is not finite, is rejected. The theme paints the track. `IsEnabled` false disables it.
+`Slider` is a native range. `Minimum` defaults to 0. `Maximum` defaults to 1. `Value` is the position. `OnValueChanged` reports the next value, and the parent updates `Value`. A value outside the range is shown at the nearest end. `Minimum` above `Maximum`, or a value that is not finite, is rejected. The theme paints the track. The knob is a circle. `IsEnabled` false disables it.
 
 ```razor
 <Slider Value="@level" OnValueChanged="Level" />

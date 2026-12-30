@@ -9,7 +9,7 @@
     value="@SliderClasses.ValueText(Value, Minimum, Maximum)"
     disabled="@(!IsEnabled)"
     class="@SliderClasses.Build(Horizontal, Vertical, Class)"
-    style="@FrameStyle"
+    style="@SliderClasses.Paint(FrameStyle, Value, Minimum, Maximum)"
     @oninput="HandleInput" />
 
 @code {
