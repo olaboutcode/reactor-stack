@@ -16,6 +16,8 @@ internal static class PickerClasses
 
     public const string Sizer = "invisible col-start-1 row-start-1 whitespace-nowrap";
 
+    public const string List = "flex w-full flex-col gap-[var(--spacing-xs)]";
+
     public static string Trigger()
     {
         string?[] parts =
@@ -50,6 +52,7 @@ internal static class PickerClasses
         string?[] parts =
         [
             "flex",
+            "w-full",
             "items-center",
             "gap-[var(--spacing-sm)]",
             "rounded-[var(--radius)]",

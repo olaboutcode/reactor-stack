@@ -15,6 +15,8 @@ public sealed class PickerTests
         Assert.Contains(" col-start-1 ", $" {PickerClasses.Ink(true)} ");
         Assert.Contains(" invisible ", $" {PickerClasses.Sizer} ");
         Assert.Contains(" whitespace-nowrap ", $" {PickerClasses.Sizer} ");
+        Assert.Contains(" w-full ", $" {PickerClasses.List} ");
+        Assert.Contains(" w-full ", $" {PickerClasses.Row(true)} ");
         Assert.Contains(" bg-[hsl(var(--muted))] ", $" {PickerClasses.Row(true)} ");
         Assert.DoesNotContain(" bg-[hsl(var(--muted))] ", $" {PickerClasses.Row(false)} ");
         Assert.Contains(" text-[hsl(var(--primary))] ", $" {PickerClasses.Mark} ");

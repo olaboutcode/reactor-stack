@@ -50,7 +50,7 @@
         </button>
     </Trigger>
     <ChildContent Context="menu">
-        <div id="@_listId" role="listbox">
+        <div id="@_listId" role="listbox" class="@PickerClasses.List">
             @for (var index = 0; index < Items.Count; index++)
             {
                 var option = index;
