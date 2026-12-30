@@ -1,10 +1,14 @@
 @inherits ReactorStack.Primitives.View
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+@inject IJSRuntime Js
 
 <div
     @attributes="AdditionalAttributes"
     class="@Classes"
     style="@FrameStyle">
     <button
+        @ref="_trigger"
         type="button"
         disabled="@(!IsEnabled)"
         aria-haspopup="listbox"
@@ -14,7 +18,17 @@
         class="@PickerClasses.Trigger()"
         @onclick="Toggle"
         @onkeydown="HandleTriggerKey">
-        <span class="@PickerClasses.Ink(Prompt)">@Caption</span>
+        <span class="grid min-w-0">
+            @foreach (var item in Items)
+            {
+                <span class="@PickerClasses.Sizer" aria-hidden="true">@item</span>
+            }
+            @if (Caption.Length > 0)
+            {
+                <span class="@PickerClasses.Sizer" aria-hidden="true">@Caption</span>
+            }
+            <span class="@PickerClasses.Ink(Prompt)">@Caption</span>
+        </span>
         <svg viewBox="0 0 24 24" class="@PickerClasses.Chevron(_open)" aria-hidden="true">
             <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
@@ -22,7 +36,13 @@
     @if (_open)
     {
         <div class="@PickerClasses.Backdrop" @onclick="Close"></div>
-        <div id="@_listId" role="listbox" class="@PickerClasses.Menu()" @onkeydown="HandleListKey">
+        <div
+            @ref="_menu"
+            id="@_listId"
+            role="listbox"
+            class="@MenuClass"
+            style="@MenuStyle"
+            @onkeydown="HandleListKey">
             @for (var index = 0; index < Items.Count; index++)
             {
                 var option = index;
@@ -41,7 +61,7 @@
                             </svg>
                         }
                     </span>
-                    <span class="truncate">@Items[option]</span>
+                    <span class="min-w-0 truncate">@Items[option]</span>
                 </button>
             }
         </div>
@@ -50,10 +70,21 @@
 
 @code {
     private readonly string _listId = $"picker-{Guid.NewGuid():N}";
+    private ElementReference _trigger;
+    private ElementReference _menu;
+    private IJSObjectReference? _module;
     private bool _open;
+    private bool _above;
+    private bool _placed;
+    private int _place;
+    private double _limit;
     private int _highlight = -1;
 
     private string Classes => PickerClasses.Build(Horizontal, Vertical, Class, _open);
+
+    private string MenuClass => PickerClasses.Menu(_above, _placed, Horizontal.Alignment);
+
+    private string? MenuStyle => PickerClasses.LimitStyle(_limit);
 
     private string Expanded => _open ? "true" : "false";
 
@@ -93,9 +124,9 @@
 
     protected override void OnParametersSet()
     {
-        if (!IsEnabled)
+        if (!IsEnabled && _open)
         {
-            _open = false;
+            Close();
         }
     }
 
@@ -107,9 +138,73 @@
     {
         _open = true;
         _highlight = SelectedIndex >= 0 ? SelectedIndex : 0;
+        _above = false;
+        _placed = false;
+        _limit = 0;
+        _place++;
     }
 
-    private void Close() => _open = false;
+    private void Close()
+    {
+        _open = false;
+        _above = false;
+        _placed = false;
+        _limit = 0;
+        _place++;
+    }
+
+    /// <inheritdoc />
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender || !_open || _placed)
+        {
+            return;
+        }
+
+        var place = _place;
+        var above = false;
+        var limit = 0d;
+        try
+        {
+            _module ??= await Js.InvokeAsync<IJSObjectReference>("import", "./_content/Reactor.Stack/picker.js");
+            var room = await _module.InvokeAsync<double[]>("room", _trigger, _menu);
+            if (room is { Length: 4 })
+            {
+                above = PickerClasses.OpensUp(room[0], room[1], room[2], room[3]);
+                limit = PickerClasses.Limit(room[0], room[1], room[3], above);
+            }
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or ObjectDisposedException or TaskCanceledException or InvalidOperationException)
+        {
+        }
+
+        if (place != _place || !_open)
+        {
+            return;
+        }
+
+        _above = above;
+        _limit = limit;
+        _placed = true;
+        StateHasChanged();
+    }
+
+    /// <inheritdoc />
+    public async ValueTask DisposeAsync()
+    {
+        if (_module is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await _module.DisposeAsync();
+        }
+        catch (Exception ex) when (ex is JSDisconnectedException or ObjectDisposedException or TaskCanceledException)
+        {
+        }
+    }
 
     private void Toggle(MouseEventArgs click)
     {
@@ -129,7 +224,7 @@
 
     private async Task Choose(int index)
     {
-        _open = false;
+        Close();
         if (index < 0)
         {
             return;
@@ -151,7 +246,7 @@
 
         if (key.Key == "Escape")
         {
-            _open = false;
+            Close();
             return;
         }
 
@@ -183,7 +278,7 @@
     {
         if (key.Key == "Escape")
         {
-            _open = false;
+            Close();
         }
     }
 }

@@ -11,14 +11,24 @@ public sealed class PickerTests
         var classes = PickerClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, null, false);
 
         Assert.Equal(
-            "relative justify-self-stretch self-stretch min-w-0 w-full max-w-full",
+            "relative isolate justify-self-stretch self-stretch min-w-0 w-full max-w-full",
             classes);
         Assert.Contains(" border-[hsl(var(--border))] ", $" {PickerClasses.Trigger()} ");
         Assert.Contains(" bg-[hsl(var(--background))] ", $" {PickerClasses.Trigger()} ");
         Assert.Contains(" focus-visible:outline-[hsl(var(--primary))] ", $" {PickerClasses.Trigger()} ");
-        Assert.Contains(" bg-[hsl(var(--background))] ", $" {PickerClasses.Menu()} ");
+        var menu = PickerClasses.Menu(false, true, LayoutAlignment.Fill);
+        Assert.Contains(" bg-[hsl(var(--background))] ", $" {menu} ");
+        Assert.Contains(" top-full ", $" {menu} ");
+        Assert.Contains(" left-0 ", $" {menu} ");
+        Assert.Contains(" w-max ", $" {menu} ");
+        Assert.Contains(" min-w-full ", $" {menu} ");
+        Assert.DoesNotContain(" w-full ", $" {menu} ");
+        Assert.DoesNotContain(" invisible ", $" {menu} ");
         Assert.Contains(" text-[hsl(var(--muted-foreground))] ", $" {PickerClasses.Ink(true)} ");
         Assert.Contains(" text-[hsl(var(--foreground))] ", $" {PickerClasses.Ink(false)} ");
+        Assert.Contains(" col-start-1 ", $" {PickerClasses.Ink(true)} ");
+        Assert.Contains(" invisible ", $" {PickerClasses.Sizer} ");
+        Assert.Contains(" whitespace-nowrap ", $" {PickerClasses.Sizer} ");
         Assert.Contains(" bg-[hsl(var(--muted))] ", $" {PickerClasses.Row(true)} ");
         Assert.DoesNotContain(" bg-[hsl(var(--muted))] ", $" {PickerClasses.Row(false)} ");
         Assert.Contains(" text-[hsl(var(--primary))] ", $" {PickerClasses.Mark} ");
@@ -93,5 +103,26 @@ public sealed class PickerTests
         Assert.Equal(1, PickerClasses.Move(0, 3, 1));
         Assert.Equal(2, PickerClasses.Move(2, 3, 1));
         Assert.Equal(0, PickerClasses.Move(0, 3, -1));
+    }
+
+    [Fact]
+    public void List_opens_above_when_the_space_below_is_smaller()
+    {
+        var above = PickerClasses.Menu(true, false, LayoutAlignment.End);
+
+        Assert.Contains(" bottom-full ", $" {above} ");
+        Assert.Contains(" right-0 ", $" {above} ");
+        Assert.Contains(" invisible ", $" {above} ");
+        Assert.DoesNotContain(" top-full ", $" {above} ");
+        Assert.DoesNotContain(" left-0 ", $" {above} ");
+        Assert.False(PickerClasses.OpensUp(100, 500, 40, 800));
+        Assert.True(PickerClasses.OpensUp(400, 700, 120, 760));
+        Assert.False(PickerClasses.OpensUp(40, 100, 120, 760));
+        Assert.False(PickerClasses.OpensUp(50, 700, 200, 760));
+        Assert.Equal(92, PickerClasses.Limit(100, 500, 600, false));
+        Assert.Equal(92, PickerClasses.Limit(100, 500, 600, true));
+        Assert.Equal(0, PickerClasses.Limit(4, 590, 600, true));
+        Assert.Equal("max-height: 92px", PickerClasses.LimitStyle(92));
+        Assert.Null(PickerClasses.LimitStyle(0));
     }
 }

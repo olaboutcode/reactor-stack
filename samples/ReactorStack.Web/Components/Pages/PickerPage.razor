@@ -7,7 +7,7 @@
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="1" Text="Picker" />
-            <Label Text="A picker. ItemsSource lists the choices. SelectedIndex is the choice. -1 means none. OnSelectedIndexChanged reports the next index. The closed control shows the selected item, or Title when nothing is selected. The list is painted by the component. IsEnabled false disables it." />
+            <Label Text="A picker. ItemsSource lists the choices. SelectedIndex is the choice. -1 means none. OnSelectedIndexChanged reports the next index. The closed control shows the selected item, or Title when nothing is selected. The list is painted by the component. The field is wide enough for its items. The list is at least as wide as the field, and it opens above the field when more room is there. IsEnabled false disables it." />
             <Label id="index" Text="@("Index " + _index)" />
             <Label id="changes" Text="@("Changes " + _changes)" />
         </VStack>

@@ -18,11 +18,14 @@ internal static class PickerClasses
 
     public const string Mark = "inline-flex h-4 w-4 shrink-0 items-center justify-center text-[hsl(var(--primary))]";
 
+    public const string Sizer = "invisible col-start-1 row-start-1 whitespace-nowrap";
+
     public static string Build(LayoutOptions horizontal, LayoutOptions vertical, string? extra, bool open)
     {
         string?[] parts =
         [
             "relative",
+            "isolate",
             open ? "z-50" : null,
             Place("justify-self", horizontal),
             Place("self", vertical),
@@ -63,34 +66,52 @@ internal static class PickerClasses
         return string.Join(' ', parts);
     }
 
-    public static string Menu()
+    public static string Menu(bool above, bool shown, LayoutAlignment align)
     {
         string?[] parts =
         [
             "absolute",
-            "left-0",
-            "top-full",
+            align == LayoutAlignment.End ? "right-0" : "left-0",
+            above ? "bottom-full" : "top-full",
             "z-50",
-            "mt-1",
+            above ? "mb-1" : "mt-1",
             "flex",
-            "w-full",
+            "w-max",
+            "min-w-full",
+            "max-w-[calc(100vw-2rem)]",
             "flex-col",
             "gap-[var(--spacing-xs)]",
+            "overflow-y-auto",
             "rounded-[var(--radius)]",
             "border",
             "border-[hsl(var(--border))]",
             "bg-[hsl(var(--background))]",
             "p-[var(--spacing-xs)]",
+            shown ? null : "invisible",
+            shown ? null : "pointer-events-none",
         ];
-        return string.Join(' ', parts);
+        return string.Join(' ', parts.OfType<string>());
     }
+
+    public static bool OpensUp(double top, double bottom, double menuHeight, double viewportHeight)
+    {
+        var below = viewportHeight - bottom;
+        return menuHeight > below && top > below;
+    }
+
+    public static double Limit(double top, double bottom, double viewportHeight, bool above)
+    {
+        var room = above ? top : viewportHeight - bottom;
+        return Math.Max(0, room - 8);
+    }
+
+    public static string? LimitStyle(double limit) => limit > 0 ? $"max-height: {limit.ToString(CultureInfo.InvariantCulture)}px" : null;
 
     public static string Row(bool active)
     {
         string?[] parts =
         [
             "flex",
-            "w-full",
             "items-center",
             "gap-[var(--spacing-sm)]",
             "rounded-[var(--radius)]",
@@ -107,8 +128,7 @@ internal static class PickerClasses
         return string.Join(' ', parts.OfType<string>());
     }
 
-    public static string Ink(bool prompt) =>
-        prompt ? "truncate text-[hsl(var(--muted-foreground))]" : "truncate text-[hsl(var(--foreground))]";
+    public static string Ink(bool prompt) => prompt ? "col-start-1 row-start-1 truncate text-[hsl(var(--muted-foreground))]" : "col-start-1 row-start-1 truncate text-[hsl(var(--foreground))]";
 
     public static string Chevron(bool open) =>
         open
