@@ -12,4 +12,15 @@ public abstract class Layout : View
     /// </summary>
     [Parameter]
     public LayoutSpacing Padding { get; set; } = LayoutSpacing.None;
+
+    /// <summary>
+    /// When true, children outside the layout are clipped. The default is false.
+    /// </summary>
+    [Parameter]
+    public bool IsClippedToBounds { get; set; }
+
+    /// <summary>
+    /// Inline style for placement, size, and the shared visual properties. Clipping sets <c>overflow: hidden</c>.
+    /// </summary>
+    protected override string? FrameStyle => Paint(IsClippedToBounds);
 }

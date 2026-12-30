@@ -8,7 +8,7 @@
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="1" Text="Stack" />
-            <Label Text="Spacing, padding, and alignment. HStart, HCenter, HEnd, and HFill place a child across the row. VStart, VCenter, VEnd, and VFill place it along the column. Center sets both. The default is fill. A VStack honors the horizontal flags and stacks from the top. An HStack honors the vertical flags and stacks from the start. BoxView shows its color, corner radius, and fill." />
+            <Label Text="Spacing, padding, and alignment. HStart, HCenter, HEnd, and HFill place a child across the row. VStart, VCenter, VEnd, and VFill place it along the column. Center sets both. The default is fill. A VStack honors the horizontal flags and stacks from the top. An HStack honors the vertical flags and stacks from the start. BoxView shows its color, corner radius, and fill. Opacity, background, margin, direction, and a transform are on every view. A layout can clip its children." />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
@@ -378,5 +378,74 @@
                 <BoxView IsEnabled="false" Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="6rem" Height="3rem">Off</BoxView>
             </div>
         </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Surface" />
+            <Label Text="Opacity is a fraction from 0 to 1. BackgroundColor is a CSS color. Background is a CSS color or gradient and replaces BackgroundColor. Margin is a theme step on every side. IsVisible false keeps the view in the tree and removes it from layout. InputTransparent ignores pointer input. Translation, rotation, and scale share one transform. IsClippedToBounds clips a layout. On a scroll view it clips the outer frame, and the scrollport still scrolls." />
+            <div class="flex flex-wrap items-end gap-[var(--spacing-lg)]">
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Opacity</span>
+                    <BoxView id="opacity-box" Opacity="0.4" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">40%</BoxView>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Background</span>
+                    <BoxView id="background-box" BackgroundColor="#b45309" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" Class="text-white">Color</BoxView>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Gradient</span>
+                    <BoxView id="gradient-box" Background="linear-gradient(to right, #1d4ed8, #86efac)" CornerRadius="BoxRadius.Md" Width="6rem" Height="2.5rem">Gradient</BoxView>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Margin</span>
+                    <div class="bg-[hsl(var(--muted))]">
+                        <BoxView id="margin-box" Margin="LayoutSpacing.Lg" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem" />
+                    </div>
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Left to right</span>
+                    <Label id="ltr-label" FlowDirection="FlowDirection.LeftToRight" Text="Left to right" />
+                </VStack>
+                <VStack Spacing="VStackSpacing.Xs">
+                    <span class="text-xs text-[hsl(var(--muted-foreground))]">Right to left</span>
+                    <Label id="flow-label" FlowDirection="FlowDirection.RightToLeft" Text="Right to left" />
+                </VStack>
+            </div>
+            <div id="stack-layer" class="relative h-16 w-48">
+                <BoxView id="low-box" Class="absolute left-0 top-0" ZIndex="1" TranslationX="12" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">Low</BoxView>
+                <BoxView id="high-box" Color="BoxColor.Foreground" Class="absolute left-6 top-2" ZIndex="2" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">High</BoxView>
+            </div>
+            <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
+                <BoxView id="turn-box" Rotation="12" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">Turn</BoxView>
+                <BoxView id="scale-box" Scale="1.25" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">Scale</BoxView>
+                <BoxView id="wide-box" ScaleX="1.4" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">Wide</BoxView>
+                <Label id="hidden-view" IsVisible="false" Text="Hidden" />
+                <Button id="pass-button" Text="@($"Passes {passes}")" InputTransparent="true" OnClicked="Pass" />
+                <Button id="hit-button" Text="@($"Hits {hits}")" OnClicked="Hit" />
+            </div>
+            <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">
+                <VStack id="clipped" IsClippedToBounds="true" Height="3rem" Width="6rem" Class="min-h-0 rounded-[var(--radius)] border border-[hsl(var(--border))]">
+                    <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="6rem">Tall</BoxView>
+                </VStack>
+                <VScrollView id="clip-scroll" IsClippedToBounds="true" Height="4rem" Class="w-40 min-h-0 rounded-[var(--radius)] border border-[hsl(var(--border))]">
+                    <VStack Spacing="VStackSpacing.Sm">
+                        <Label Text="One" />
+                        <Label Text="Two" />
+                        <Label Text="Three" />
+                        <Label Text="Four" />
+                        <Label Text="Five" />
+                    </VStack>
+                </VScrollView>
+            </div>
+        </VStack>
     </VStack>
 </main>
+
+@code {
+    private int passes;
+
+    private int hits;
+
+    private void Pass() => passes++;
+
+    private void Hit() => hits++;
+}

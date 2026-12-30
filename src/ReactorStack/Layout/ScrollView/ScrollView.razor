@@ -2,7 +2,7 @@
 @using Microsoft.JSInterop
 @implements IAsyncDisposable
 
-<div @attributes="AdditionalAttributes" inert="@(!IsEnabled)" class="@ScrollClasses.Frame(Horizontal, Vertical, Padding, Class)" style="@FrameStyle">
+<div @attributes="AdditionalAttributes" dir="@Dir" inert="@(!IsEnabled)" class="@ScrollClasses.Frame(Horizontal, Vertical, Padding, Class)" style="@FrameStyle">
     <div @ref="_port" class="@ScrollClasses.Port(Orientation, HorizontalScrollBarVisibility, VerticalScrollBarVisibility)">
         @ChildContent
     </div>

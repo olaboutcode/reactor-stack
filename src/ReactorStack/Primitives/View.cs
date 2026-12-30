@@ -118,6 +118,90 @@ public abstract class View : ComponentBase
     public bool IsEnabled { get; set; } = true;
 
     /// <summary>
+    /// Fraction from 0 to 1. Unset leaves the view fully opaque.
+    /// </summary>
+    [Parameter]
+    public double? Opacity { get; set; }
+
+    /// <summary>
+    /// Background color. A CSS color. Unset keeps the control's background.
+    /// </summary>
+    [Parameter]
+    public string? BackgroundColor { get; set; }
+
+    /// <summary>
+    /// Background paint. A CSS color or gradient. When set, this replaces <see cref="BackgroundColor"/>.
+    /// </summary>
+    [Parameter]
+    public string? Background { get; set; }
+
+    /// <summary>
+    /// When false, the view stays in the tree and leaves the layout. The default is true.
+    /// </summary>
+    [Parameter]
+    public bool IsVisible { get; set; } = true;
+
+    /// <summary>
+    /// Stacking order. Unset writes no z-index.
+    /// </summary>
+    [Parameter]
+    public int? ZIndex { get; set; }
+
+    /// <summary>
+    /// Space outside the view, on every side. The default is <see cref="LayoutSpacing.None"/>.
+    /// </summary>
+    [Parameter]
+    public LayoutSpacing Margin { get; set; } = LayoutSpacing.None;
+
+    /// <summary>
+    /// Which way the view flows. The default is <see cref="FlowDirection.MatchParent"/>.
+    /// </summary>
+    [Parameter]
+    public FlowDirection FlowDirection { get; set; } = FlowDirection.MatchParent;
+
+    /// <summary>
+    /// When true, the view and its children ignore pointer input. The default is false.
+    /// </summary>
+    [Parameter]
+    public bool InputTransparent { get; set; }
+
+    /// <summary>
+    /// Horizontal shift, in pixels. The default is 0.
+    /// </summary>
+    [Parameter]
+    public double TranslationX { get; set; }
+
+    /// <summary>
+    /// Vertical shift, in pixels. The default is 0.
+    /// </summary>
+    [Parameter]
+    public double TranslationY { get; set; }
+
+    /// <summary>
+    /// Clockwise turn, in degrees. The default is 0.
+    /// </summary>
+    [Parameter]
+    public double Rotation { get; set; }
+
+    /// <summary>
+    /// Scale on both axes. The default is 1.
+    /// </summary>
+    [Parameter]
+    public double Scale { get; set; } = 1;
+
+    /// <summary>
+    /// Horizontal scale. Unset uses <see cref="Scale"/>.
+    /// </summary>
+    [Parameter]
+    public double? ScaleX { get; set; }
+
+    /// <summary>
+    /// Vertical scale. Unset uses <see cref="Scale"/>.
+    /// </summary>
+    [Parameter]
+    public double? ScaleY { get; set; }
+
+    /// <summary>
     /// Extra Tailwind classes appended after the component classes.
     /// </summary>
     [Parameter]
@@ -153,15 +237,37 @@ public abstract class View : ComponentBase
     protected string? PlacementStyle => Frame.Placement(GridColumn, GridRow, GridColumnSpan, GridRowSpan);
 
     /// <summary>
-    /// Inline style for grid placement, width, height, and absolute bounds. Null when none of those are set.
+    /// <c>dir</c> for <see cref="FlowDirection"/>. Null follows the parent.
     /// </summary>
-    protected string? FrameStyle
+    protected string? Dir => Frame.Direction(FlowDirection);
+
+    /// <summary>
+    /// Inline style for placement, size, and the shared visual properties. Null when none of those are set.
+    /// </summary>
+    protected virtual string? FrameStyle => Paint(false);
+
+    /// <summary>
+    /// Inline style for this view. <paramref name="clip"/> sets <c>overflow: hidden</c>.
+    /// </summary>
+    protected string? Paint(bool clip)
     {
-        get
-        {
-            var placed = Frame.Join(PlacementStyle, Frame.Size(Width, Height));
-            var bounds = AbsoluteLayoutPlacement.Style(AbsoluteLayoutBounds, AbsoluteLayoutFlags, AbsoluteScope is not null);
-            return Frame.Join(placed, bounds);
-        }
+        var placed = Frame.Join(PlacementStyle, Frame.Size(Width, Height));
+        var bounds = AbsoluteLayoutPlacement.Style(AbsoluteLayoutBounds, AbsoluteLayoutFlags, AbsoluteScope is not null);
+        var surface = Frame.Surface(
+            Opacity,
+            BackgroundColor,
+            Background,
+            IsVisible,
+            ZIndex,
+            Margin,
+            InputTransparent,
+            TranslationX,
+            TranslationY,
+            Rotation,
+            Scale,
+            ScaleX,
+            ScaleY,
+            clip);
+        return Frame.Join(Frame.Join(placed, bounds), surface);
     }
 }
