@@ -8,7 +8,7 @@
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="1" Text="Label" />
-            <Label Text="Text is the content. The default element is a paragraph. Heading from 1 through 6 renders h1 through h6. The color reads the theme foreground. TextColor, FontFamily, FontSize, FontAttributes, CharacterSpacing, and TextTransform style the text. Unset keeps that type. A heading keeps its weight when FontSize is set. IsEnabled false blocks interaction." />
+            <Label Text="Text is the content. The default element is a paragraph. Heading from 1 through 6 renders h1 through h6. The color reads the theme foreground. TextColor, FontFamily, FontSize, FontAttributes, CharacterSpacing, and TextTransform style the text. Unset keeps that type. A heading keeps its weight when FontSize is set. TextDecorations, LineHeight, and Padding lay out the text. IsEnabled false blocks interaction." />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
@@ -56,6 +56,17 @@
             <Label id="upper" Text="Upper" TextTransform="TextTransform.Uppercase" />
             <Label id="lower" Text="Lower" TextTransform="TextTransform.Lowercase" />
             <Label id="flat" Text="Flat" TextTransform="TextTransform.None" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Layout" />
+            <Label id="underline" Text="Underline" TextDecorations="TextDecorations.Underline" />
+            <Label id="strike" Text="Strike" TextDecorations="TextDecorations.Strikethrough" />
+            <Label id="marked" Text="Marked" TextDecorations="TextDecorations.Underline | TextDecorations.Strikethrough" />
+            <Label id="bare" Text="Bare" TextDecorations="TextDecorations.None" />
+            <Label id="lines" Text="@("First" + '\n' + "Second")" LineHeight="2" />
+            <Label id="tight" Heading="1" Text="Tight" LineHeight="1" />
+            <Label id="padded" Text="Padded" Padding="LayoutSpacing.Lg" BackgroundColor="#e2e8f0" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">

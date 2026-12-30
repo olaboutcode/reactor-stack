@@ -45,4 +45,68 @@ public sealed class LabelTests
     [InlineData(-1)]
     public void Heading_outside_1_through_6_throws(int heading) =>
         Assert.Throws<ArgumentOutOfRangeException>(() => LabelClasses.Tag(heading));
+
+    [Fact]
+    public void Unset_decoration_and_line_height_write_nothing() =>
+        Assert.Null(LabelClasses.Style(null, null));
+
+    [Theory]
+    [InlineData(TextDecorations.None, "text-decoration-line: none;")]
+    [InlineData(TextDecorations.Underline, "text-decoration-line: underline;")]
+    [InlineData(TextDecorations.Strikethrough, "text-decoration-line: line-through;")]
+    [InlineData(TextDecorations.Underline | TextDecorations.Strikethrough, "text-decoration-line: underline line-through;")]
+    public void Text_decorations_set_the_line(TextDecorations decorations, string expected) =>
+        Assert.Equal(expected, LabelClasses.Style(decorations, null));
+
+    [Fact]
+    public void Unknown_decoration_is_rejected() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => LabelClasses.Style((TextDecorations)4, null));
+
+    [Theory]
+    [InlineData(1, "line-height: 1;")]
+    [InlineData(1.5, "line-height: 1.5;")]
+    [InlineData(2, "line-height: 2;")]
+    public void Line_height_is_a_multiplier(double lineHeight, string expected) =>
+        Assert.Equal(expected, LabelClasses.Style(null, lineHeight));
+
+    [Fact]
+    public void Decoration_and_line_height_share_one_style() =>
+        Assert.Equal(
+            "text-decoration-line: underline; line-height: 1.5;",
+            LabelClasses.Style(TextDecorations.Underline, 1.5));
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    [InlineData(double.NaN)]
+    [InlineData(double.PositiveInfinity)]
+    public void Line_height_must_be_greater_than_zero(double lineHeight) =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => LabelClasses.Style(null, lineHeight));
+
+    [Theory]
+    [InlineData(LayoutSpacing.Xs, "p-[var(--spacing-xs)]")]
+    [InlineData(LayoutSpacing.Sm, "p-[var(--spacing-sm)]")]
+    [InlineData(LayoutSpacing.Md, "p-[var(--spacing-md)]")]
+    [InlineData(LayoutSpacing.Lg, "p-[var(--spacing-lg)]")]
+    [InlineData(LayoutSpacing.Xl, "p-[var(--spacing-xl)]")]
+    public void Padding_is_a_theme_step_on_every_side(LayoutSpacing padding, string token)
+    {
+        var classes = LabelClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, null, null, false, false, padding);
+
+        Assert.Contains($" {token} ", $" {classes} ");
+        Assert.Contains(" text-base ", $" {classes} ");
+    }
+
+    [Fact]
+    public void Padding_none_adds_no_class()
+    {
+        var classes = LabelClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, null, null, false, false, LayoutSpacing.None);
+
+        Assert.DoesNotContain(" p-[var(--spacing-", classes);
+    }
+
+    [Fact]
+    public void Padding_outside_the_scale_throws() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            LabelClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, null, null, false, false, (LayoutSpacing)42));
 }

@@ -67,19 +67,22 @@
         Heading,
         Class,
         FontSize is not null,
-        TextStyle.HasColor(TextColor));
+        TextStyle.HasColor(TextColor),
+        Padding);
 
     private string? TypeStyle()
     {
-        return TextStyle.Paint(
-            FrameStyle,
-            TextColor,
-            FontFamily,
-            FontSize,
-            FontAttributes,
-            CharacterSpacing,
-            TextTransform,
-            null);
+        return Frame.Join(
+            TextStyle.Paint(
+                FrameStyle,
+                TextColor,
+                FontFamily,
+                FontSize,
+                FontAttributes,
+                CharacterSpacing,
+                TextTransform,
+                null),
+            LabelClasses.Style(TextDecorations, LineHeight));
     }
 
     /// <summary>
@@ -129,4 +132,22 @@
     /// </summary>
     [Parameter]
     public TextTransform? TextTransform { get; set; }
+
+    /// <summary>
+    /// Lines drawn on the text. Leave unset and the label keeps its decoration.
+    /// </summary>
+    [Parameter]
+    public TextDecorations? TextDecorations { get; set; }
+
+    /// <summary>
+    /// Line height as a multiplier of the font size. Leave unset and the line height stays normal.
+    /// </summary>
+    [Parameter]
+    public double? LineHeight { get; set; }
+
+    /// <summary>
+    /// Padding inside the label, on every side. The default is <see cref="LayoutSpacing.None"/>.
+    /// </summary>
+    [Parameter]
+    public LayoutSpacing Padding { get; set; } = LayoutSpacing.None;
 }

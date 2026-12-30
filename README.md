@@ -114,7 +114,7 @@ Alignment is `HStart`, `HCenter`, `HEnd`, `HFill`, `VStart`, `VCenter`, `VEnd`, 
 <Editor Text="@note" Placeholder="Note" AutoSize="EditorAutoSize.TextChanges" OnTextChanged="Retype" OnCompleted="Save" />
 ```
 
-`Label` shows `Text`. The default element is a paragraph. `Heading` from 1 to 6 renders `h1` through `h6`. Leave `Heading` unset and the label stays a paragraph. The color reads `--foreground`. `TextColor` replaces it. `FontFamily`, `FontSize`, `FontAttributes`, `CharacterSpacing`, and `TextTransform` style the text. A heading keeps its weight when `FontSize` is set. A level outside 1 through 6 is rejected.
+`Label` shows `Text`. The default element is a paragraph. `Heading` from 1 to 6 renders `h1` through `h6`. Leave `Heading` unset and the label stays a paragraph. The color reads `--foreground`. `TextColor` replaces it. `FontFamily`, `FontSize`, `FontAttributes`, `CharacterSpacing`, and `TextTransform` style the text. A heading keeps its weight when `FontSize` is set. `TextDecorations` is `None`, `Underline`, `Strikethrough`, or both. `LineHeight` is a multiplier of the font size. A value that is not greater than 0, or a value that is not finite, is rejected. `Padding` is a theme spacing step on every side. A level outside 1 through 6 is rejected.
 
 ```razor
 <Label Text="Hello" />
