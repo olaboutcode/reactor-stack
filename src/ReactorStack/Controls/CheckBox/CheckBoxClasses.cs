@@ -16,6 +16,23 @@ internal static class CheckBoxClasses
 
     public const string Mark = "h-3 w-3";
 
+    public static string Square(string? color)
+    {
+        var paint = TextStyle.Color(color, nameof(color), "Color is not a CSS color.");
+        return paint is null
+            ? Box
+            : Box.Replace(
+                "peer-checked:border-[hsl(var(--primary))] peer-checked:bg-[hsl(var(--primary))]",
+                "peer-checked:border-[var(--check)] peer-checked:bg-[var(--check)]",
+                StringComparison.Ordinal);
+    }
+
+    public static string? Paint(string? frame, string? color)
+    {
+        var paint = TextStyle.Color(color, nameof(color), "Color is not a CSS color.");
+        return Frame.Join(frame, paint is null ? null : $"--check: {paint};");
+    }
+
     public static string Build(LayoutOptions horizontal, LayoutOptions vertical, bool isEnabled, string? extra)
     {
         string?[] parts =

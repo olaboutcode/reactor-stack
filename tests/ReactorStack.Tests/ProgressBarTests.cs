@@ -66,4 +66,26 @@ public sealed class ProgressBarTests
 
         Assert.Equal("progress", error.ParamName);
     }
+
+    [Fact]
+    public void Progress_color_paints_the_fill_and_leaves_the_track()
+    {
+        Assert.Equal(ProgressBarClasses.Meter, ProgressBarClasses.Bar(null));
+        Assert.Equal(ProgressBarClasses.Meter, ProgressBarClasses.Bar("  "));
+        Assert.Equal("h-full bg-[var(--progress)]", ProgressBarClasses.Bar(" #b45309 "));
+        Assert.Equal("width: 60%; --progress: #b45309;", ProgressBarClasses.Portion(0.6, " #b45309 "));
+        Assert.Contains(
+            "bg-[hsl(var(--muted))]",
+            ProgressBarClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, null));
+    }
+
+    [Theory]
+    [InlineData("red!important")]
+    [InlineData("red;")]
+    public void Progress_color_rejects_a_value_that_is_not_a_css_color(string color)
+    {
+        var error = Assert.Throws<ArgumentOutOfRangeException>(() => ProgressBarClasses.Bar(color));
+
+        Assert.Equal("progressColor", error.ParamName);
+    }
 }

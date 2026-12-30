@@ -9,8 +9,8 @@
     step="@SliderClasses.Step"
     value="@SliderClasses.ValueText(Value, Minimum, Maximum)"
     disabled="@(!IsEnabled)"
-    class="@SliderClasses.Build(Horizontal, Vertical, Class)"
-    style="@SliderClasses.Paint(FrameStyle, Value, Minimum, Maximum)"
+    class="@SliderClasses.Build(Horizontal, Vertical, Class, MinimumTrackColor, MaximumTrackColor, ThumbColor, ThumbImageSource)"
+    style="@SliderClasses.Paint(FrameStyle, Value, Minimum, Maximum, MinimumTrackColor, MaximumTrackColor, ThumbColor, ThumbImageSource)"
     @oninput="HandleInput" />
 
 @code {
@@ -37,6 +37,30 @@
     /// </summary>
     [Parameter]
     public EventCallback<double> OnValueChanged { get; set; }
+
+    /// <summary>
+    /// Color of the filled part. A CSS color. Leave unset and the fill stays primary.
+    /// </summary>
+    [Parameter]
+    public string? MinimumTrackColor { get; set; }
+
+    /// <summary>
+    /// Color of the empty part. A CSS color. Leave unset and the rest stays muted.
+    /// </summary>
+    [Parameter]
+    public string? MaximumTrackColor { get; set; }
+
+    /// <summary>
+    /// Knob color. A CSS color. Leave unset and the knob stays on the theme background.
+    /// </summary>
+    [Parameter]
+    public string? ThumbColor { get; set; }
+
+    /// <summary>
+    /// Picture drawn on the knob. A URL. Leave unset and the knob stays a circle.
+    /// </summary>
+    [Parameter]
+    public string? ThumbImageSource { get; set; }
 
     private Task HandleInput(ChangeEventArgs change)
     {

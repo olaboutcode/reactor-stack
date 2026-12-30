@@ -3,7 +3,7 @@
 <label
     dir="@Dir"
     class="@Classes"
-    style="@FrameStyle">
+    style="@CheckBoxClasses.Paint(FrameStyle, Color)">
     <span class="@CheckBoxClasses.Well">
         <input
             @attributes="AdditionalAttributes"
@@ -12,7 +12,7 @@
             disabled="@(!IsEnabled)"
             class="@CheckBoxClasses.Input"
             @onchange="HandleChange" />
-        <span class="@CheckBoxClasses.Box" aria-hidden="true">
+        <span class="@CheckBoxClasses.Square(Color)" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="@CheckBoxClasses.Mark">
                 <path d="M20 6 9 17l-5-5" />
             </svg>
@@ -44,6 +44,12 @@
     /// </summary>
     [Parameter]
     public string? Text { get; set; }
+
+    /// <summary>
+    /// Color of the checked box and its border. A CSS color. Leave unset and the box stays primary. The check stays on the primary foreground.
+    /// </summary>
+    [Parameter]
+    public string? Color { get; set; }
 
     private Task HandleChange(ChangeEventArgs change)
     {

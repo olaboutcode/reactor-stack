@@ -38,4 +38,46 @@ public sealed class SwitchTests
         Assert.DoesNotContain(" w-full ", $" {classes} ");
         Assert.EndsWith("uppercase", classes);
     }
+
+    [Fact]
+    public void Colors_paint_the_track_and_the_knob()
+    {
+        Assert.Equal(SwitchClasses.Track, SwitchClasses.Rail(null, "  "));
+        Assert.Equal(SwitchClasses.Thumb, SwitchClasses.Knob("  "));
+        Assert.Null(SwitchClasses.Paint(null, null, "  ", null));
+
+        var on = SwitchClasses.Rail("#b45309", null);
+        var off = SwitchClasses.Rail(null, "#0f766e");
+        var knob = SwitchClasses.Knob(" #fef3c7 ");
+
+        Assert.Contains("bg-[hsl(var(--muted))]", on);
+        Assert.Contains("peer-checked:bg-[var(--switch-on)]", on);
+        Assert.Contains("bg-[var(--switch-off)]", off);
+        Assert.Contains("peer-checked:bg-[hsl(var(--primary))]", off);
+        Assert.Contains("bg-[var(--switch-thumb)]", knob);
+        Assert.Contains("border-[hsl(var(--border))]", knob);
+        Assert.Equal(
+            "opacity: 1; --switch-on: #b45309; --switch-off: #0f766e; --switch-thumb: #fef3c7;",
+            SwitchClasses.Paint("opacity: 1;", " #b45309 ", " #0f766e ", " #fef3c7 "));
+    }
+
+    [Theory]
+    [InlineData("red!important")]
+    [InlineData("red;")]
+    public void On_color_rejects_a_value_that_is_not_a_css_color(string color)
+    {
+        var error = Assert.Throws<ArgumentOutOfRangeException>(() => SwitchClasses.Rail(color, null));
+
+        Assert.Equal("onColor", error.ParamName);
+    }
+
+    [Fact]
+    public void Off_color_and_thumb_color_reject_a_value_that_is_not_a_css_color()
+    {
+        var off = Assert.Throws<ArgumentOutOfRangeException>(() => SwitchClasses.Rail(null, "red}"));
+        var thumb = Assert.Throws<ArgumentOutOfRangeException>(() => SwitchClasses.Knob("red{"));
+
+        Assert.Equal("offColor", off.ParamName);
+        Assert.Equal("thumbColor", thumb.ParamName);
+    }
 }

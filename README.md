@@ -140,13 +140,13 @@ Alignment is `HStart`, `HCenter`, `HEnd`, `HFill`, `VStart`, `VCenter`, `VEnd`, 
 <WebView Source="@page" OnNavigated="Visit" />
 ```
 
-`CheckBox` is a checkbox. `IsChecked` is the state. `OnCheckedChanged` reports the next value, and the parent updates `IsChecked`. `Text` is the optional label. The box is 1.125rem. Checked, it is primary with a check. `IsEnabled` false disables it.
+`CheckBox` is a checkbox. `IsChecked` is the state. `OnCheckedChanged` reports the next value, and the parent updates `IsChecked`. `Text` is the optional label. The box is 1.125rem. Checked, it is primary with a check. `Color` paints the checked box and its border. The check stays on the primary foreground. Unset keeps primary. A value that is not a CSS color is rejected. `IsEnabled` false disables it.
 
 ```razor
 <CheckBox Text="Agree" IsChecked="@agree" OnCheckedChanged="Agree" />
 ```
 
-`Switch` is a switch. `IsToggled` is the state. `OnToggled` reports the next value, and the parent updates `IsToggled`. `Text` is the optional label. The role is `switch`. The theme paints the track. `IsEnabled` false disables it.
+`Switch` is a switch. `IsToggled` is the state. `OnToggled` reports the next value, and the parent updates `IsToggled`. `Text` is the optional label. The role is `switch`. The theme paints the track. `OnColor` is the track when on. Unset keeps primary. `OffColor` is the track when off. Unset keeps muted. `ThumbColor` is the knob. Unset keeps the theme background. A value that is not a CSS color is rejected. `IsEnabled` false disables it.
 
 ```razor
 <Switch Text="Agree" IsToggled="@agree" OnToggled="Agree" />
@@ -158,7 +158,7 @@ Alignment is `HStart`, `HCenter`, `HEnd`, `HFill`, `VStart`, `VCenter`, `VEnd`, 
 <RadioButton GroupName="color" Value="red" Content="Red" IsChecked="@(_color == "red")" OnCheckedChanged="@(value => Choose("red", value))" />
 ```
 
-`Slider` is a native range. `Minimum` defaults to 0. `Maximum` defaults to 1. `Value` is the position. `OnValueChanged` reports the next value, and the parent updates `Value`. A value outside the range is shown at the nearest end. `Minimum` above `Maximum`, or a value that is not finite, is rejected. The theme paints the track. The knob is a circle. `IsEnabled` false disables it.
+`Slider` is a native range. `Minimum` defaults to 0. `Maximum` defaults to 1. `Value` is the position. `OnValueChanged` reports the next value, and the parent updates `Value`. A value outside the range is shown at the nearest end. `Minimum` above `Maximum`, or a value that is not finite, is rejected. The theme paints the track. The knob is a circle. `MinimumTrackColor` is the filled part. Unset keeps primary. `MaximumTrackColor` is the empty part. Unset keeps muted. `ThumbColor` is the knob. Unset keeps the theme background. `ThumbImageSource` is a URL drawn on the knob. Unset keeps the circle. A track or thumb color that is not a CSS color is rejected. `IsEnabled` false disables it.
 
 ```razor
 <Slider Value="@level" OnValueChanged="Level" />
@@ -222,7 +222,7 @@ Alignment is `HStart`, `HCenter`, `HEnd`, `HFill`, `VStart`, `VCenter`, `VEnd`, 
 <ActivityIndicator IsRunning="@busy" />
 ```
 
-`ProgressBar` shows `Progress`, a fraction from 0 to 1. A value outside that range is rejected. The track reads the theme muted color. The fill reads the theme primary. The role is `progressbar`. `IsEnabled` false marks it inert.
+`ProgressBar` shows `Progress`, a fraction from 0 to 1. A value outside that range is rejected. The track reads the theme muted color. The fill reads the theme primary. `ProgressColor` paints the fill. Unset keeps primary. The track stays muted. A value that is not a CSS color is rejected. The role is `progressbar`. `IsEnabled` false marks it inert.
 
 ```razor
 <ProgressBar Progress="@fraction" />

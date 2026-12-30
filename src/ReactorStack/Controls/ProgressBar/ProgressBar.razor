@@ -11,10 +11,16 @@
     class="@ProgressBarClasses.Build(Horizontal, Vertical, Class)"
     style="@FrameStyle">
     <span class="sr-only">@ProgressBarClasses.Label</span>
-    <div class="@ProgressBarClasses.Meter" style="@ProgressBarClasses.Portion(Progress)"></div>
+    <div class="@ProgressBarClasses.Bar(ProgressColor)" style="@ProgressBarClasses.Portion(Progress, ProgressColor)"></div>
 </div>
 
 @code {
     [Parameter]
     public double Progress { get; set; }
+
+    /// <summary>
+    /// Color of the fill. A CSS color. Leave unset and the fill stays primary. The track stays muted.
+    /// </summary>
+    [Parameter]
+    public string? ProgressColor { get; set; }
 }

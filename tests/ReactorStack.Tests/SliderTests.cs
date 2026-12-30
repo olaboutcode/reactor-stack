@@ -80,4 +80,60 @@ public sealed class SliderTests
         Assert.Null(SliderClasses.Next(null, 0, 0, 1));
         Assert.Null(SliderClasses.Next(double.NaN, 0, 0, 1));
     }
+
+    [Fact]
+    public void Unset_colors_keep_the_theme_track_and_the_circle()
+    {
+        var plain = SliderClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, null);
+
+        Assert.Equal(plain, SliderClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, null, " ", " ", " ", " "));
+        Assert.Equal("--fill: 40%;", SliderClasses.Paint(null, 0.4, 0, 1, " ", " ", " ", " "));
+    }
+
+    [Fact]
+    public void Colors_and_a_thumb_image_are_variables()
+    {
+        var classes = SliderClasses.Build(
+            LayoutOptions.Fill,
+            LayoutOptions.Fill,
+            null,
+            "#b45309",
+            "#e2e8f0",
+            "#0f766e",
+            " image-mark.svg ");
+
+        Assert.Contains("var(--minimum-track)_var(--fill),var(--maximum-track)_var(--fill)", classes);
+        Assert.Contains("[&::-webkit-slider-thumb]:bg-[var(--thumb)]", classes);
+        Assert.Contains("[&::-moz-range-thumb]:[background-image:var(--thumb-image)]", classes);
+        Assert.DoesNotContain("hsl(var(--primary))_var(--fill)", classes);
+        Assert.Equal(
+            "--fill: 50%; --minimum-track: #b45309; --maximum-track: hsl(var(--muted)); --thumb: #0f766e;",
+            SliderClasses.Paint(null, 0.5, 0, 1, " #b45309 ", null, " #0f766e ", null));
+        Assert.Equal(
+            "width: 12rem; --fill: 50%; --minimum-track: hsl(var(--primary)); --maximum-track: #e2e8f0; --thumb-image: url(\"image-mark.svg\");",
+            SliderClasses.Paint("width: 12rem;", 0.5, 0, 1, null, " #e2e8f0 ", " ", " image-mark.svg "));
+    }
+
+    [Theory]
+    [InlineData("red!important")]
+    [InlineData("red;")]
+    public void Track_color_rejects_a_value_that_is_not_a_css_color(string color)
+    {
+        var error = Assert.Throws<ArgumentOutOfRangeException>(() =>
+            SliderClasses.Paint(null, 0, 0, 1, color, null, null, null));
+
+        Assert.Equal("minimumTrack", error.ParamName);
+    }
+
+    [Fact]
+    public void Thumb_image_rejects_a_value_that_is_not_a_url()
+    {
+        var quote = Assert.Throws<ArgumentOutOfRangeException>(() =>
+            SliderClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, null, null, null, null, "mark\".svg"));
+        var space = Assert.Throws<ArgumentOutOfRangeException>(() =>
+            SliderClasses.Paint(null, 0, 0, 1, null, null, null, "mark svg"));
+
+        Assert.Equal("thumbImage", quote.ParamName);
+        Assert.Equal("thumbImage", space.ParamName);
+    }
 }

@@ -7,7 +7,7 @@
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="1" Text="Switch" />
-            <Label Text="A switch. IsToggled is the state. OnToggled reports the next value. Text is the optional label. The role is switch. The theme paints the track. IsEnabled false disables it." />
+            <Label Text="A switch. IsToggled is the state. OnToggled reports the next value. Text is the optional label. The role is switch. OnColor, OffColor, and ThumbColor paint the track and the knob. Unset keeps primary, muted, and the theme background. IsEnabled false disables it." />
             <Label id="state" Text="@("Toggled " + _toggled)" />
             <Label id="changes" Text="@("Changes " + _changes)" />
         </VStack>
@@ -43,6 +43,14 @@
                 <Switch Text="Center" Center />
                 <Switch Text="Fill" HFill VEnd />
             </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Color" />
+            <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
+                <Switch id="ink" Text="On" IsToggled="true" OnColor="#b45309" OffColor="#0f766e" ThumbColor="#fef3c7" HStart />
+                <Switch id="ink-off" Text="Off" OnColor="#b45309" OffColor="#0f766e" ThumbColor="#fef3c7" HStart />
+            </div>
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">

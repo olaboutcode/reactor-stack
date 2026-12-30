@@ -18,6 +18,12 @@ internal static class ProgressBarClasses
 
     public const string Meter = "h-full bg-[hsl(var(--primary))]";
 
+    public static string Bar(string? progressColor)
+    {
+        var paint = TextStyle.Color(progressColor, nameof(progressColor), "Progress color is not a CSS color.");
+        return paint is null ? Meter : "h-full bg-[var(--progress)]";
+    }
+
     public static string Build(LayoutOptions horizontal, LayoutOptions vertical, string? extra)
     {
         string?[] parts =
@@ -43,11 +49,13 @@ internal static class ProgressBarClasses
         return progress.ToString(CultureInfo.InvariantCulture);
     }
 
-    public static string Portion(double progress)
+    public static string Portion(double progress, string? progressColor = null)
     {
         Check(progress);
         var percent = (progress * 100).ToString("0.##", CultureInfo.InvariantCulture);
-        return $"width: {percent}%;";
+        var width = $"width: {percent}%;";
+        var paint = TextStyle.Color(progressColor, nameof(progressColor), "Progress color is not a CSS color.");
+        return paint is null ? width : $"{width} --progress: {paint};";
     }
 
     private static void Check(double progress)

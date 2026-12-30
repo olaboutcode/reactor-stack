@@ -8,7 +8,7 @@
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="1" Text="ProgressBar" />
-            <Label Text="A progress bar. Progress is a fraction from 0 to 1. A value outside that range is rejected. The track reads the theme muted color. The fill reads the theme primary. The role is progressbar. IsEnabled false marks it inert." />
+            <Label Text="A progress bar. Progress is a fraction from 0 to 1. A value outside that range is rejected. The track reads the theme muted color. The fill reads the theme primary. ProgressColor paints the fill. The track stays muted. The role is progressbar. IsEnabled false marks it inert." />
             <Label id="amount" Text="@("Progress " + Shown(_progress))" />
         </VStack>
 
@@ -34,6 +34,11 @@
                 <ProgressBar Progress="0.5" Center />
                 <ProgressBar Progress="0.5" HFill VEnd />
             </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Color" />
+            <ProgressBar id="ink" Progress="0.6" ProgressColor="#b45309" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">

@@ -8,7 +8,7 @@
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="1" Text="Slider" />
-            <Label Text="A slider. Minimum defaults to 0. Maximum defaults to 1. Value is the position. OnValueChanged reports the next value. The input is a native range. The knob is a circle. IsEnabled false disables it." />
+            <Label Text="A slider. Minimum defaults to 0. Maximum defaults to 1. Value is the position. OnValueChanged reports the next value. The input is a native range. MinimumTrackColor, MaximumTrackColor, and ThumbColor paint the track and the knob. ThumbImageSource draws a URL on the knob. Unset keeps the theme and a circle. IsEnabled false disables it." />
             <Label id="value" Text="@("Value " + Shown(_value))" />
             <Label id="changes" Text="@("Changes " + _changes)" />
         </VStack>
@@ -43,6 +43,12 @@
                 <Slider Center />
                 <Slider HFill VEnd />
             </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Color" />
+            <Slider id="ink" Value="0.5" MinimumTrackColor="#b45309" MaximumTrackColor="#e2e8f0" ThumbColor="#0f766e" />
+            <Slider id="mark" Value="0.5" ThumbImageSource="image-mark.svg" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">

@@ -40,4 +40,32 @@ public sealed class CheckBoxTests
         Assert.DoesNotContain(" w-full ", $" {classes} ");
         Assert.EndsWith("uppercase", classes);
     }
+
+    [Fact]
+    public void Color_paints_the_checked_box_and_leaves_the_check()
+    {
+        Assert.Equal(CheckBoxClasses.Box, CheckBoxClasses.Square(null));
+        Assert.Equal(CheckBoxClasses.Box, CheckBoxClasses.Square("  "));
+        Assert.Null(CheckBoxClasses.Paint(null, "  "));
+
+        var box = CheckBoxClasses.Square(" #b45309 ");
+
+        Assert.Contains("peer-checked:border-[var(--check)]", box);
+        Assert.Contains("peer-checked:bg-[var(--check)]", box);
+        Assert.Contains("peer-checked:text-[hsl(var(--primary-foreground))]", box);
+        Assert.DoesNotContain("peer-checked:bg-[hsl(var(--primary))]", box);
+        Assert.Equal("opacity: 1; --check: #b45309;", CheckBoxClasses.Paint("opacity: 1;", " #b45309 "));
+    }
+
+    [Theory]
+    [InlineData("red!important")]
+    [InlineData("red;")]
+    [InlineData("red {")]
+    [InlineData("red}")]
+    public void Color_rejects_a_value_that_is_not_a_css_color(string color)
+    {
+        var error = Assert.Throws<ArgumentOutOfRangeException>(() => CheckBoxClasses.Square(color));
+
+        Assert.Equal("color", error.ParamName);
+    }
 }

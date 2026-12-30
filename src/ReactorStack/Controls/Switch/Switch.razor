@@ -3,7 +3,7 @@
 <label
     dir="@Dir"
     class="@Classes"
-    style="@FrameStyle">
+    style="@SwitchClasses.Paint(FrameStyle, OnColor, OffColor, ThumbColor)">
     <span class="@SwitchClasses.Well">
         <input
             @attributes="AdditionalAttributes"
@@ -13,8 +13,8 @@
             disabled="@(!IsEnabled)"
             class="@SwitchClasses.Input"
             @onchange="HandleToggle" />
-        <span class="@SwitchClasses.Track" aria-hidden="true"></span>
-        <span class="@SwitchClasses.Thumb" aria-hidden="true"></span>
+        <span class="@SwitchClasses.Rail(OnColor, OffColor)" aria-hidden="true"></span>
+        <span class="@SwitchClasses.Knob(ThumbColor)" aria-hidden="true"></span>
     </span>
     @if (!string.IsNullOrWhiteSpace(Text))
     {
@@ -42,6 +42,24 @@
     /// </summary>
     [Parameter]
     public string? Text { get; set; }
+
+    /// <summary>
+    /// Track color when the switch is on. A CSS color. Leave unset and the track stays primary.
+    /// </summary>
+    [Parameter]
+    public string? OnColor { get; set; }
+
+    /// <summary>
+    /// Track color when the switch is off. A CSS color. Leave unset and the track stays muted.
+    /// </summary>
+    [Parameter]
+    public string? OffColor { get; set; }
+
+    /// <summary>
+    /// Knob color. A CSS color. Leave unset and the knob stays on the theme background.
+    /// </summary>
+    [Parameter]
+    public string? ThumbColor { get; set; }
 
     private Task HandleToggle(ChangeEventArgs change)
     {
