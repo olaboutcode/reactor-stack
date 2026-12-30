@@ -1,0 +1,119 @@
+@page "/dropdown"
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+
+<PageTitle>Dropdown</PageTitle>
+
+<main>
+    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="1" Text="Dropdown" />
+            <Label Text="A trigger and a dropped view. The trigger can be any content. The dropped view can be any content. Escape and a click outside close it. It opens above the trigger when more room is there. IsEnabled false does not open it." />
+            <Label id="closed" Text="@("Closed " + _closed)" />
+            <Label id="checks" Text="@("Red " + _red + " Blue " + _blue)" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Trigger" />
+            <Dropdown id="note" HStart>
+                <Trigger Context="menu">
+                    <Button Text="Note" OnClicked="@(_ => menu.Toggle())" IsEnabled="@menu.Enabled" HStart />
+                </Trigger>
+                <ChildContent Context="menu">
+                    <Label Text="A dropped view can hold any content." />
+                    <Button id="close-note" Text="Close" OnClicked="@(_ => CloseNote(menu))" HStart />
+                </ChildContent>
+            </Dropdown>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Checks" />
+            <Dropdown id="colors" HStart>
+                <Trigger Context="menu">
+                    <Button Text="Colors" OnClicked="@(_ => menu.Toggle())" IsEnabled="@menu.Enabled" HStart />
+                </Trigger>
+                <ChildContent>
+                    <CheckBox id="red" Text="Red" IsChecked="@_red" OnCheckedChanged="SetRed" />
+                    <CheckBox id="blue" Text="Blue" IsChecked="@_blue" OnCheckedChanged="SetBlue" />
+                </ChildContent>
+            </Dropdown>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Enabled" />
+            <Dropdown id="off" IsEnabled="false" HStart>
+                <Trigger Context="menu">
+                    <Button Text="Off" OnClicked="@(_ => menu.Toggle())" IsEnabled="@menu.Enabled" HStart />
+                </Trigger>
+                <ChildContent>
+                    <Label Text="Hidden" />
+                </ChildContent>
+            </Dropdown>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Alignment" />
+            <Grid Columns="* *" Rows="* *" Class="h-40">
+                <Dropdown HStart VStart>
+                    <Trigger Context="menu">
+                        <Button Text="Start" OnClicked="@(_ => menu.Toggle())" HStart />
+                    </Trigger>
+                    <ChildContent>
+                        <Label Text="Start" />
+                    </ChildContent>
+                </Dropdown>
+                <Dropdown HEnd VStart>
+                    <Trigger Context="menu">
+                        <Button Text="End" OnClicked="@(_ => menu.Toggle())" HStart />
+                    </Trigger>
+                    <ChildContent>
+                        <Label Text="End" />
+                    </ChildContent>
+                </Dropdown>
+                <Dropdown Center>
+                    <Trigger Context="menu">
+                        <Button Text="Center" OnClicked="@(_ => menu.Toggle())" HStart />
+                    </Trigger>
+                    <ChildContent>
+                        <Label Text="Center" />
+                    </ChildContent>
+                </Dropdown>
+                <Dropdown HFill VEnd>
+                    <Trigger Context="menu">
+                        <Button Text="Fill" OnClicked="@(_ => menu.Toggle())" HStart />
+                    </Trigger>
+                    <ChildContent>
+                        <Label Text="Fill" />
+                    </ChildContent>
+                </Dropdown>
+            </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Size" />
+            <Dropdown id="wide" Width="12rem" Height="4rem">
+                <Trigger Context="menu">
+                    <Button Text="Wide" OnClicked="@(_ => menu.Toggle())" Class="h-full w-full" />
+                </Trigger>
+                <ChildContent>
+                    <Label Text="Sized" />
+                </ChildContent>
+            </Dropdown>
+        </VStack>
+    </VStack>
+</main>
+
+@code {
+    private int _closed;
+    private bool _red;
+    private bool _blue;
+
+    private void CloseNote(DropdownContext menu)
+    {
+        _closed++;
+        menu.Close();
+    }
+
+    private void SetRed(bool value) => _red = value;
+
+    private void SetBlue(bool value) => _blue = value;
+}

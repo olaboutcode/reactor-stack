@@ -1,0 +1,188 @@
+@inherits ReactorStack.Primitives.View
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+@inject IJSRuntime Js
+
+<div
+    @attributes="AdditionalAttributes"
+    class="@Classes"
+    style="@FrameStyle"
+    @onkeydown="OnKey">
+    <div @ref="_anchor" class="@DropdownClasses.Anchor">
+        @Trigger?.Invoke(_context)
+    </div>
+    @if (_open)
+    {
+        <div class="@DropdownClasses.Backdrop" @onclick="Close"></div>
+        <div
+            @ref="_panel"
+            id="@_panelId"
+            class="@PanelClass"
+            style="@PanelStyle">
+            @ChildContent?.Invoke(_context)
+        </div>
+    }
+</div>
+
+@code {
+    private readonly DropdownContext _context;
+    private readonly string _panelId = $"dropdown-{Guid.NewGuid():N}";
+    private ElementReference _anchor;
+    private ElementReference _panel;
+    private IJSObjectReference? _module;
+    private bool _open;
+    private bool _above;
+    private bool _placed;
+    private int _place;
+    private double _limit;
+
+    public Dropdown() => _context = new DropdownContext(this);
+
+    private string Classes => DropdownClasses.Build(Horizontal, Vertical, Class, _open);
+
+    private string PanelClass => DropdownClasses.Panel(_above, _placed, Horizontal.Alignment);
+
+    private string? PanelStyle => DropdownClasses.LimitStyle(_limit);
+
+    internal bool IsOpen => _open;
+
+    internal string PanelId => _panelId;
+
+    /// <summary>
+    /// Content that opens and closes the dropped view.
+    /// </summary>
+    [Parameter]
+    public RenderFragment<DropdownContext>? Trigger { get; set; }
+
+    /// <summary>
+    /// Content shown while the dropdown is open.
+    /// </summary>
+    [Parameter]
+    public RenderFragment<DropdownContext>? ChildContent { get; set; }
+
+    /// <inheritdoc />
+    protected override void OnParametersSet()
+    {
+        if (!IsEnabled && _open)
+        {
+            Shut();
+        }
+    }
+
+    internal void Toggle()
+    {
+        if (!IsEnabled)
+        {
+            return;
+        }
+
+        if (_open)
+        {
+            Shut();
+            StateHasChanged();
+            return;
+        }
+
+        Show();
+    }
+
+    internal void Open()
+    {
+        if (!IsEnabled || _open)
+        {
+            return;
+        }
+
+        Show();
+    }
+
+    internal void Close()
+    {
+        if (!_open)
+        {
+            return;
+        }
+
+        Shut();
+    }
+
+    /// <inheritdoc />
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender || !_open || _placed)
+        {
+            return;
+        }
+
+        var place = _place;
+        var above = false;
+        var limit = 0d;
+        try
+        {
+            _module ??= await Js.InvokeAsync<IJSObjectReference>("import", "./_content/Reactor.Stack/dropdown.js");
+            var room = await _module.InvokeAsync<double[]>("room", _anchor, _panel);
+            if (room is { Length: 4 })
+            {
+                above = DropdownClasses.OpensUp(room[0], room[1], room[2], room[3]);
+                limit = DropdownClasses.Limit(room[0], room[1], room[3], above);
+            }
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or ObjectDisposedException or TaskCanceledException or InvalidOperationException)
+        {
+        }
+
+        if (place != _place || !_open)
+        {
+            return;
+        }
+
+        _above = above;
+        _limit = limit;
+        _placed = true;
+        StateHasChanged();
+    }
+
+    /// <inheritdoc />
+    public async ValueTask DisposeAsync()
+    {
+        if (_module is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await _module.DisposeAsync();
+        }
+        catch (Exception ex) when (ex is JSDisconnectedException or ObjectDisposedException or TaskCanceledException)
+        {
+        }
+    }
+
+    private void Show()
+    {
+        _open = true;
+        _above = false;
+        _placed = false;
+        _limit = 0;
+        _place++;
+        StateHasChanged();
+    }
+
+    private void Shut()
+    {
+        _open = false;
+        _above = false;
+        _placed = false;
+        _limit = 0;
+        _place++;
+    }
+
+    private void OnKey(KeyboardEventArgs key)
+    {
+        if (key.Key == "Escape")
+        {
+            Close();
+        }
+    }
+}

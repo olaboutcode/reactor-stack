@@ -1,48 +1,56 @@
 @inherits ReactorStack.Primitives.View
-@using Microsoft.JSInterop
-@implements IAsyncDisposable
-@inject IJSRuntime Js
+@using ReactorStack.Controls.Dropdown
 
-<div
-    @attributes="AdditionalAttributes"
-    class="@Classes"
-    style="@FrameStyle">
-    <button
-        @ref="_trigger"
-        type="button"
-        disabled="@(!IsEnabled)"
-        aria-haspopup="listbox"
-        aria-expanded="@Expanded"
-        aria-controls="@(_open ? _listId : null)"
-        aria-activedescendant="@ActiveOption"
-        class="@PickerClasses.Trigger()"
-        @onclick="Toggle"
-        @onkeydown="HandleTriggerKey">
-        <span class="grid min-w-0">
-            @foreach (var item in Items)
-            {
-                <span class="@PickerClasses.Sizer" aria-hidden="true">@item</span>
-            }
-            @if (Caption.Length > 0)
-            {
-                <span class="@PickerClasses.Sizer" aria-hidden="true">@Caption</span>
-            }
-            <span class="@PickerClasses.Ink(Prompt)">@Caption</span>
-        </span>
-        <svg viewBox="0 0 24 24" class="@PickerClasses.Chevron(_open)" aria-hidden="true">
-            <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-    </button>
-    @if (_open)
-    {
-        <div class="@PickerClasses.Backdrop" @onclick="Close"></div>
-        <div
-            @ref="_menu"
-            id="@_listId"
-            role="listbox"
-            class="@MenuClass"
-            style="@MenuStyle"
-            @onkeydown="HandleListKey">
+<Dropdown
+    Center="@Center"
+    HStart="@HStart"
+    HCenter="@HCenter"
+    HEnd="@HEnd"
+    HFill="@HFill"
+    VStart="@VStart"
+    VCenter="@VCenter"
+    VEnd="@VEnd"
+    VFill="@VFill"
+    GridColumn="@GridColumn"
+    GridRow="@GridRow"
+    GridColumnSpan="@GridColumnSpan"
+    GridRowSpan="@GridRowSpan"
+    AbsoluteLayoutBounds="@AbsoluteLayoutBounds"
+    AbsoluteLayoutFlags="@AbsoluteLayoutFlags"
+    Width="@Width"
+    Height="@Height"
+    IsEnabled="@IsEnabled"
+    Class="@Class"
+    AdditionalAttributes="@AdditionalAttributes">
+    <Trigger Context="menu">
+        <button
+            type="button"
+            disabled="@(!IsEnabled)"
+            aria-haspopup="listbox"
+            aria-expanded="@(menu.IsOpen ? "true" : "false")"
+            aria-controls="@(menu.IsOpen ? _listId : null)"
+            aria-activedescendant="@ActiveOption(menu)"
+            class="@PickerClasses.Trigger()"
+            @onclick="click => OnClick(menu, click)"
+            @onkeydown="key => OnKey(menu, key)">
+            <span class="grid min-w-0">
+                @foreach (var item in Items)
+                {
+                    <span class="@PickerClasses.Sizer" aria-hidden="true">@item</span>
+                }
+                @if (Caption.Length > 0)
+                {
+                    <span class="@PickerClasses.Sizer" aria-hidden="true">@Caption</span>
+                }
+                <span class="@PickerClasses.Ink(Prompt)">@Caption</span>
+            </span>
+            <svg viewBox="0 0 24 24" class="@PickerClasses.Chevron(menu.IsOpen)" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </button>
+    </Trigger>
+    <ChildContent Context="menu">
+        <div id="@_listId" role="listbox">
             @for (var index = 0; index < Items.Count; index++)
             {
                 var option = index;
@@ -52,7 +60,7 @@
                     role="option"
                     aria-selected="@SelectedState(option)"
                     class="@PickerClasses.Row(option == Highlight)"
-                    @onclick="() => Choose(option)">
+                    @onclick="() => Choose(menu, option)">
                     <span class="@PickerClasses.Mark">
                         @if (option == SelectedIndex)
                         {
@@ -65,28 +73,12 @@
                 </button>
             }
         </div>
-    }
-</div>
+    </ChildContent>
+</Dropdown>
 
 @code {
     private readonly string _listId = $"picker-{Guid.NewGuid():N}";
-    private ElementReference _trigger;
-    private ElementReference _menu;
-    private IJSObjectReference? _module;
-    private bool _open;
-    private bool _above;
-    private bool _placed;
-    private int _place;
-    private double _limit;
     private int _highlight = -1;
-
-    private string Classes => PickerClasses.Build(Horizontal, Vertical, Class, _open);
-
-    private string MenuClass => PickerClasses.Menu(_above, _placed, Horizontal.Alignment);
-
-    private string? MenuStyle => PickerClasses.LimitStyle(_limit);
-
-    private string Expanded => _open ? "true" : "false";
 
     private IReadOnlyList<string> Items => PickerClasses.Items(ItemsSource);
 
@@ -95,8 +87,6 @@
     private string Caption => PickerClasses.Text(SelectedIndex, Items, Title);
 
     private int Highlight => Items.Count == 0 ? -1 : Math.Clamp(_highlight, 0, Items.Count - 1);
-
-    private string? ActiveOption => _open && Highlight >= 0 ? OptionId(Highlight) : null;
 
     /// <summary>
     /// Choices shown in the picker. Each item is the option text.
@@ -122,139 +112,44 @@
     [Parameter]
     public string? Title { get; set; }
 
-    protected override void OnParametersSet()
-    {
-        if (!IsEnabled && _open)
-        {
-            Close();
-        }
-    }
-
     private string OptionId(int index) => $"{_listId}-{index.ToString(System.Globalization.CultureInfo.InvariantCulture)}";
 
     private string SelectedState(int option) => option == SelectedIndex ? "true" : "false";
 
-    private void Open()
-    {
-        _open = true;
-        _highlight = SelectedIndex >= 0 ? SelectedIndex : 0;
-        _above = false;
-        _placed = false;
-        _limit = 0;
-        _place++;
-    }
+    private string? ActiveOption(DropdownContext menu) => menu.IsOpen && Highlight >= 0 ? OptionId(Highlight) : null;
 
-    private void Close()
-    {
-        _open = false;
-        _above = false;
-        _placed = false;
-        _limit = 0;
-        _place++;
-    }
+    private void Prepare() => _highlight = SelectedIndex >= 0 ? SelectedIndex : 0;
 
-    /// <inheritdoc />
-    protected override async Task OnAfterRenderAsync(bool firstRender)
+    private void OnClick(DropdownContext menu, MouseEventArgs click)
     {
-        if (firstRender || !_open || _placed)
+        if (click.Detail == 0 || !IsEnabled)
         {
             return;
         }
 
-        var place = _place;
-        var above = false;
-        var limit = 0d;
-        try
+        if (menu.IsOpen)
         {
-            _module ??= await Js.InvokeAsync<IJSObjectReference>("import", "./_content/Reactor.Stack/picker.js");
-            var room = await _module.InvokeAsync<double[]>("room", _trigger, _menu);
-            if (room is { Length: 4 })
-            {
-                above = PickerClasses.OpensUp(room[0], room[1], room[2], room[3]);
-                limit = PickerClasses.Limit(room[0], room[1], room[3], above);
-            }
-        }
-        catch (Exception ex) when (ex is JSException or JSDisconnectedException or ObjectDisposedException or TaskCanceledException or InvalidOperationException)
-        {
-        }
-
-        if (place != _place || !_open)
-        {
+            menu.Close();
             return;
         }
 
-        _above = above;
-        _limit = limit;
-        _placed = true;
-        StateHasChanged();
+        Prepare();
+        menu.Open();
     }
 
-    /// <inheritdoc />
-    public async ValueTask DisposeAsync()
-    {
-        if (_module is null)
-        {
-            return;
-        }
-
-        try
-        {
-            await _module.DisposeAsync();
-        }
-        catch (Exception ex) when (ex is JSDisconnectedException or ObjectDisposedException or TaskCanceledException)
-        {
-        }
-    }
-
-    private void Toggle(MouseEventArgs click)
-    {
-        if (click.Detail == 0)
-        {
-            return;
-        }
-
-        if (_open)
-        {
-            _open = false;
-            return;
-        }
-
-        Open();
-    }
-
-    private async Task Choose(int index)
-    {
-        Close();
-        if (index < 0)
-        {
-            return;
-        }
-
-        var next = PickerClasses.Next(index, SelectedIndex, Items.Count);
-        if (next is not null)
-        {
-            await OnSelectedIndexChanged.InvokeAsync(next.Value);
-        }
-    }
-
-    private async Task HandleTriggerKey(KeyboardEventArgs key)
+    private async Task OnKey(DropdownContext menu, KeyboardEventArgs key)
     {
         if (!IsEnabled)
         {
             return;
         }
 
-        if (key.Key == "Escape")
-        {
-            Close();
-            return;
-        }
-
         if (key.Key is "ArrowDown" or "ArrowUp")
         {
-            if (!_open)
+            if (!menu.IsOpen)
             {
-                Open();
+                Prepare();
+                menu.Open();
                 return;
             }
 
@@ -264,21 +159,29 @@
 
         if (key.Key is "Enter" or " ")
         {
-            if (!_open)
+            if (!menu.IsOpen)
             {
-                Open();
+                Prepare();
+                menu.Open();
                 return;
             }
 
-            await Choose(Highlight);
+            await Choose(menu, Highlight);
         }
     }
 
-    private void HandleListKey(KeyboardEventArgs key)
+    private async Task Choose(DropdownContext menu, int index)
     {
-        if (key.Key == "Escape")
+        menu.Close();
+        if (index < 0)
         {
-            Close();
+            return;
+        }
+
+        var next = PickerClasses.Next(index, SelectedIndex, Items.Count);
+        if (next is not null)
+        {
+            await OnSelectedIndexChanged.InvokeAsync(next.Value);
         }
     }
 }

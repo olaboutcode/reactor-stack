@@ -1,4 +1,3 @@
-using ReactorStack.Primitives;
 using ReactorStack.Controls.Picker;
 
 namespace ReactorStack.Tests;
@@ -8,22 +7,9 @@ public sealed class PickerTests
     [Fact]
     public void Default_is_a_closed_field_in_the_theme()
     {
-        var classes = PickerClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, null, false);
-
-        Assert.Equal(
-            "relative isolate justify-self-stretch self-stretch min-w-0 w-full max-w-full",
-            classes);
         Assert.Contains(" border-[hsl(var(--border))] ", $" {PickerClasses.Trigger()} ");
         Assert.Contains(" bg-[hsl(var(--background))] ", $" {PickerClasses.Trigger()} ");
         Assert.Contains(" focus-visible:outline-[hsl(var(--primary))] ", $" {PickerClasses.Trigger()} ");
-        var menu = PickerClasses.Menu(false, true, LayoutAlignment.Fill);
-        Assert.Contains(" bg-[hsl(var(--background))] ", $" {menu} ");
-        Assert.Contains(" top-full ", $" {menu} ");
-        Assert.Contains(" left-0 ", $" {menu} ");
-        Assert.Contains(" w-max ", $" {menu} ");
-        Assert.Contains(" min-w-full ", $" {menu} ");
-        Assert.DoesNotContain(" w-full ", $" {menu} ");
-        Assert.DoesNotContain(" invisible ", $" {menu} ");
         Assert.Contains(" text-[hsl(var(--muted-foreground))] ", $" {PickerClasses.Ink(true)} ");
         Assert.Contains(" text-[hsl(var(--foreground))] ", $" {PickerClasses.Ink(false)} ");
         Assert.Contains(" col-start-1 ", $" {PickerClasses.Ink(true)} ");
@@ -38,18 +24,6 @@ public sealed class PickerTests
         Assert.Empty(PickerClasses.Items(null));
         Assert.Equal("-1", PickerClasses.Value(-1, 0));
         Assert.True(PickerClasses.Prompt(-1));
-    }
-
-    [Fact]
-    public void Alignment_and_class_are_appended()
-    {
-        var classes = PickerClasses.Build(LayoutOptions.Center, LayoutOptions.End, " uppercase ", true);
-
-        Assert.Contains(" z-50 ", $" {classes} ");
-        Assert.Contains(" justify-self-center self-end ", $" {classes} ");
-        Assert.Contains(" w-fit ", $" {classes} ");
-        Assert.DoesNotContain(" w-full ", $" {classes} ");
-        Assert.EndsWith("uppercase", classes);
     }
 
     [Fact]
@@ -103,26 +77,5 @@ public sealed class PickerTests
         Assert.Equal(1, PickerClasses.Move(0, 3, 1));
         Assert.Equal(2, PickerClasses.Move(2, 3, 1));
         Assert.Equal(0, PickerClasses.Move(0, 3, -1));
-    }
-
-    [Fact]
-    public void List_opens_above_when_the_space_below_is_smaller()
-    {
-        var above = PickerClasses.Menu(true, false, LayoutAlignment.End);
-
-        Assert.Contains(" bottom-full ", $" {above} ");
-        Assert.Contains(" right-0 ", $" {above} ");
-        Assert.Contains(" invisible ", $" {above} ");
-        Assert.DoesNotContain(" top-full ", $" {above} ");
-        Assert.DoesNotContain(" left-0 ", $" {above} ");
-        Assert.False(PickerClasses.OpensUp(100, 500, 40, 800));
-        Assert.True(PickerClasses.OpensUp(400, 700, 120, 760));
-        Assert.False(PickerClasses.OpensUp(40, 100, 120, 760));
-        Assert.False(PickerClasses.OpensUp(50, 700, 200, 760));
-        Assert.Equal(92, PickerClasses.Limit(100, 500, 600, false));
-        Assert.Equal(92, PickerClasses.Limit(100, 500, 600, true));
-        Assert.Equal(0, PickerClasses.Limit(4, 590, 600, true));
-        Assert.Equal("max-height: 92px", PickerClasses.LimitStyle(92));
-        Assert.Null(PickerClasses.LimitStyle(0));
     }
 }
