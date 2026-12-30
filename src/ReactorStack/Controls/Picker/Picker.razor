@@ -1,25 +1,71 @@
 @inherits ReactorStack.Primitives.View
 
-<select
+<div
     @attributes="AdditionalAttributes"
-    value="@PickerClasses.Value(SelectedIndex, Items.Count)"
-    disabled="@(!IsEnabled)"
-    class="@PickerClasses.Build(Horizontal, Vertical, Class)"
-    style="@FrameStyle"
-    @onchange="HandleChange">
-    @if (PickerClasses.Prompt(SelectedIndex))
+    class="@Classes"
+    style="@FrameStyle">
+    <button
+        type="button"
+        disabled="@(!IsEnabled)"
+        aria-haspopup="listbox"
+        aria-expanded="@Expanded"
+        aria-controls="@(_open ? _listId : null)"
+        aria-activedescendant="@ActiveOption"
+        class="@PickerClasses.Trigger()"
+        @onclick="Toggle"
+        @onkeydown="HandleTriggerKey">
+        <span class="@PickerClasses.Ink(Prompt)">@Caption</span>
+        <svg viewBox="0 0 24 24" class="@PickerClasses.Chevron(_open)" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+    </button>
+    @if (_open)
     {
-        <option value="@PickerClasses.None" disabled>@PickerClasses.Title(Title)</option>
+        <div class="@PickerClasses.Backdrop" @onclick="Close"></div>
+        <div id="@_listId" role="listbox" class="@PickerClasses.Menu()" @onkeydown="HandleListKey">
+            @for (var index = 0; index < Items.Count; index++)
+            {
+                var option = index;
+                <button
+                    id="@OptionId(option)"
+                    type="button"
+                    role="option"
+                    aria-selected="@SelectedState(option)"
+                    class="@PickerClasses.Row(option == Highlight)"
+                    @onclick="() => Choose(option)">
+                    <span class="@PickerClasses.Mark">
+                        @if (option == SelectedIndex)
+                        {
+                            <svg viewBox="0 0 24 24" class="h-4 w-4" aria-hidden="true">
+                                <path d="m5 12 5 5L20 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        }
+                    </span>
+                    <span class="truncate">@Items[option]</span>
+                </button>
+            }
+        </div>
     }
-    @for (var index = 0; index < Items.Count; index++)
-    {
-        var option = index;
-        <option value="@option">@Items[option]</option>
-    }
-</select>
+</div>
 
 @code {
+    private readonly string _listId = $"picker-{Guid.NewGuid():N}";
+    private bool _open;
+    private int _highlight = -1;
+
+    private string Classes => PickerClasses.Build(Horizontal, Vertical, Class, _open);
+
+    private string Expanded => _open ? "true" : "false";
+
     private IReadOnlyList<string> Items => PickerClasses.Items(ItemsSource);
+
+    private bool Prompt => PickerClasses.Prompt(SelectedIndex);
+
+    private string Caption => PickerClasses.Text(SelectedIndex, Items, Title);
+
+    private int Highlight => Items.Count == 0 ? -1 : Math.Clamp(_highlight, 0, Items.Count - 1);
+
+    private string? ActiveOption => _open && Highlight >= 0 ? OptionId(Highlight) : null;
 
     /// <summary>
     /// Choices shown in the picker. Each item is the option text.
@@ -45,9 +91,99 @@
     [Parameter]
     public string? Title { get; set; }
 
-    private Task HandleChange(ChangeEventArgs change)
+    protected override void OnParametersSet()
     {
-        var next = PickerClasses.Next(change.Value, SelectedIndex, Items.Count);
-        return next is null ? Task.CompletedTask : OnSelectedIndexChanged.InvokeAsync(next.Value);
+        if (!IsEnabled)
+        {
+            _open = false;
+        }
+    }
+
+    private string OptionId(int index) => $"{_listId}-{index.ToString(System.Globalization.CultureInfo.InvariantCulture)}";
+
+    private string SelectedState(int option) => option == SelectedIndex ? "true" : "false";
+
+    private void Open()
+    {
+        _open = true;
+        _highlight = SelectedIndex >= 0 ? SelectedIndex : 0;
+    }
+
+    private void Close() => _open = false;
+
+    private void Toggle(MouseEventArgs click)
+    {
+        if (click.Detail == 0)
+        {
+            return;
+        }
+
+        if (_open)
+        {
+            _open = false;
+            return;
+        }
+
+        Open();
+    }
+
+    private async Task Choose(int index)
+    {
+        _open = false;
+        if (index < 0)
+        {
+            return;
+        }
+
+        var next = PickerClasses.Next(index, SelectedIndex, Items.Count);
+        if (next is not null)
+        {
+            await OnSelectedIndexChanged.InvokeAsync(next.Value);
+        }
+    }
+
+    private async Task HandleTriggerKey(KeyboardEventArgs key)
+    {
+        if (!IsEnabled)
+        {
+            return;
+        }
+
+        if (key.Key == "Escape")
+        {
+            _open = false;
+            return;
+        }
+
+        if (key.Key is "ArrowDown" or "ArrowUp")
+        {
+            if (!_open)
+            {
+                Open();
+                return;
+            }
+
+            _highlight = PickerClasses.Move(Highlight, Items.Count, key.Key == "ArrowDown" ? 1 : -1);
+            return;
+        }
+
+        if (key.Key is "Enter" or " ")
+        {
+            if (!_open)
+            {
+                Open();
+                return;
+            }
+
+            await Choose(Highlight);
+        }
+    }
+
+    private void HandleListKey(KeyboardEventArgs key)
+    {
+        if (key.Key == "Escape")
+        {
+            _open = false;
+        }
     }
 }

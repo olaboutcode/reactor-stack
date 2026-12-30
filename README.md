@@ -170,7 +170,7 @@ Alignment is `HStart`, `HCenter`, `HEnd`, `HFill`, `VStart`, `VCenter`, `VEnd`, 
 <Stepper Value="@count" OnValueChanged="Change" />
 ```
 
-`Picker` is a native select. `ItemsSource` lists the choices. `SelectedIndex` is the choice, and -1 means none. `OnSelectedIndexChanged` reports the next index, and the parent updates `SelectedIndex`. `Title` is the prompt when nothing is selected. An index below -1, or past the last item, is rejected. `IsEnabled` false disables it.
+`Picker` opens a list. The closed control shows the selected item, or `Title` when `SelectedIndex` is -1. `ItemsSource` lists the choices. `SelectedIndex` is the choice, and -1 means none. `OnSelectedIndexChanged` reports the next index, and the parent updates `SelectedIndex`. Escape and a click outside close the list. An index below -1, or past the last item, is rejected. `IsEnabled` false disables it.
 
 ```razor
 <Picker Title="Color" ItemsSource="@colors" SelectedIndex="@index" OnSelectedIndexChanged="Choose" />
