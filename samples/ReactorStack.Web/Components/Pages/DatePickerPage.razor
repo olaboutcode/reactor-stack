@@ -8,7 +8,7 @@
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="1" Text="DatePicker" />
-            <Label Text="A date picker. Date is the selected day. Null means none. MinimumDate and MaximumDate are the optional bounds. OnDateSelected reports the next day. The control is a native date input. The browser formats the day. IsEnabled false disables it." />
+            <Label Text="A date picker. Date is the selected day. Null means none. MinimumDate and MaximumDate are the optional bounds. OnDateSelected reports the next day. The closed control shows the selected day, or a prompt when Date is null. The dropped view is a calendar. Choosing an allowed day closes it. IsEnabled false disables it." />
             <Label id="date" Text="@("Date " + Shown(_date))" />
             <Label id="changes" Text="@("Changes " + _changes)" />
         </VStack>

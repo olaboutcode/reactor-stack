@@ -56,5 +56,9 @@ public sealed class DropdownTests
         Assert.Equal(0, DropdownClasses.Limit(4, 590, 600, true));
         Assert.Equal("max-height: 92px", DropdownClasses.LimitStyle(92));
         Assert.Null(DropdownClasses.LimitStyle(0));
+
+        var fit = DropdownClasses.Panel(false, true, LayoutAlignment.Start, true);
+        Assert.Contains(" w-max ", $" {fit} ");
+        Assert.DoesNotContain(" min-w-full ", $" {fit} ");
     }
 }

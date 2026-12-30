@@ -1,22 +1,60 @@
 @inherits ReactorStack.Primitives.View
+@using ReactorStack.Controls.Calendar
+@using ReactorStack.Controls.Dropdown
 
-<input
-    @attributes="AdditionalAttributes"
-    type="date"
-    min="@MinimumText"
-    max="@MaximumText"
-    value="@DateText"
-    disabled="@(!IsEnabled)"
-    class="@DatePickerClasses.Build(Horizontal, Vertical, Class)"
-    style="@FrameStyle"
-    @onchange="HandleChange" />
+<Dropdown
+    Center="@Center"
+    HStart="@HStart"
+    HCenter="@HCenter"
+    HEnd="@HEnd"
+    HFill="@HFill"
+    VStart="@VStart"
+    VCenter="@VCenter"
+    VEnd="@VEnd"
+    VFill="@VFill"
+    GridColumn="@GridColumn"
+    GridRow="@GridRow"
+    GridColumnSpan="@GridColumnSpan"
+    GridRowSpan="@GridRowSpan"
+    AbsoluteLayoutBounds="@AbsoluteLayoutBounds"
+    AbsoluteLayoutFlags="@AbsoluteLayoutFlags"
+    Width="@Width"
+    Height="@Height"
+    IsEnabled="@IsEnabled"
+    Class="@Class"
+    AdditionalAttributes="@AdditionalAttributes"
+    FitContent="true">
+    <Trigger Context="menu">
+        <button
+            type="button"
+            disabled="@(!IsEnabled)"
+            aria-haspopup="dialog"
+            aria-expanded="@(menu.IsOpen ? "true" : "false")"
+            aria-controls="@(menu.IsOpen ? menu.PanelId : null)"
+            class="@DatePickerClasses.Trigger()"
+            @onclick="click => OnClick(menu, click)"
+            @onkeydown="key => OnKey(menu, key)">
+            <svg viewBox="0 0 24 24" class="@DatePickerClasses.Icon" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span class="@DatePickerClasses.Ink(Prompt)">@Caption</span>
+        </button>
+    </Trigger>
+    <ChildContent Context="menu">
+        <Calendar
+            Date="@Date"
+            MinimumDate="@MinimumDate"
+            MaximumDate="@MaximumDate"
+            OnDateSelected="day => Choose(menu, day)"
+            HStart />
+    </ChildContent>
+</Dropdown>
 
 @code {
-    private string? MinimumText => DatePickerClasses.Bound(MinimumDate, MinimumDate, MaximumDate);
+    private bool Prompt => DatePickerClasses.Prompting(Date, MinimumDate, MaximumDate);
 
-    private string? MaximumText => DatePickerClasses.Bound(MaximumDate, MinimumDate, MaximumDate);
-
-    private string DateText => DatePickerClasses.Shown(Date, MinimumDate, MaximumDate);
+    private string Caption => DatePickerClasses.Caption(Date, MinimumDate, MaximumDate);
 
     /// <summary>
     /// Selected day. Null means none.
@@ -25,13 +63,13 @@
     public DateTime? Date { get; set; }
 
     /// <summary>
-    /// Earliest day. Null means the browser has no lower bound.
+    /// Earliest day. Null means there is no lower bound.
     /// </summary>
     [Parameter]
     public DateTime? MinimumDate { get; set; }
 
     /// <summary>
-    /// Latest day. Null means the browser has no upper bound.
+    /// Latest day. Null means there is no upper bound.
     /// </summary>
     [Parameter]
     public DateTime? MaximumDate { get; set; }
@@ -42,10 +80,41 @@
     [Parameter]
     public EventCallback<DateTime?> OnDateSelected { get; set; }
 
-    private Task HandleChange(ChangeEventArgs change)
+    private void OnClick(DropdownContext menu, MouseEventArgs click)
     {
-        return DatePickerClasses.TryNext(change.Value, Date, MinimumDate, MaximumDate, out var next)
-            ? OnDateSelected.InvokeAsync(next)
-            : Task.CompletedTask;
+        if (click.Detail == 0 || !IsEnabled)
+        {
+            return;
+        }
+
+        if (menu.IsOpen)
+        {
+            menu.Close();
+            return;
+        }
+
+        menu.Open();
+    }
+
+    private void OnKey(DropdownContext menu, KeyboardEventArgs key)
+    {
+        if (!IsEnabled)
+        {
+            return;
+        }
+
+        if (!menu.IsOpen && key.Key is "ArrowDown" or "ArrowUp" or "Enter" or " ")
+        {
+            menu.Open();
+        }
+    }
+
+    private async Task Choose(DropdownContext menu, DateTime? day)
+    {
+        menu.Close();
+        if (DatePickerClasses.TryNext(day, Date, MinimumDate, MaximumDate, out var next))
+        {
+            await OnDateSelected.InvokeAsync(next);
+        }
     }
 }

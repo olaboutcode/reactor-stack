@@ -1,0 +1,310 @@
+@inherits ReactorStack.Primitives.View
+@using Microsoft.JSInterop
+@using ReactorStack.Controls.Dropdown
+
+<div
+    @attributes="AdditionalAttributes"
+    inert="@(!IsEnabled)"
+    class="@CalendarClasses.Build(Horizontal, Vertical, Class, Menu is null)"
+    style="@FrameStyle">
+    <div class="@CalendarClasses.Header">
+        <button
+            type="button"
+            class="@CalendarClasses.Nav(false)"
+            disabled="@(!CanPrevious)"
+            aria-label="Previous month"
+            @onclick="() => ShowMonth(-1, false)">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </button>
+        <span id="@_captionId" class="@CalendarClasses.Caption">@CalendarClasses.MonthLabel(_month)</span>
+        <button
+            type="button"
+            class="@CalendarClasses.Nav(true)"
+            disabled="@(!CanNext)"
+            aria-label="Next month"
+            @onclick="() => ShowMonth(1, false)">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </button>
+    </div>
+    <div role="grid" aria-labelledby="@_captionId" class="@CalendarClasses.Grid">
+        <div role="row" class="@CalendarClasses.Week">
+            @foreach (var name in CalendarClasses.Weekdays)
+            {
+                <span role="columnheader" class="@CalendarClasses.Weekday">@name</span>
+            }
+        </div>
+        @for (var week = 0; week < 6; week++)
+        {
+            var row = week;
+            <div role="row" class="@CalendarClasses.Week">
+                @for (var column = 0; column < 7; column++)
+                {
+                    var date = Cells[(row * 7) + column];
+                    @if (IsCursor(date))
+                    {
+                        <button
+                            @ref="_cursorButton"
+                            type="button"
+                            role="gridcell"
+                            tabindex="0"
+                            aria-selected="@SelectedState(date)"
+                            aria-current="@Current(date)"
+                            aria-label="@CalendarClasses.Written(date)"
+                            disabled="@(!CanChoose(date))"
+                            class="@CalendarClasses.Cell(InMonth(date), IsSelected(date), true, CanChoose(date), IsToday(date))"
+                            @onclick="click => OnDayClick(date, click)"
+                            @onkeydown="OnDayKey">
+                            @CalendarClasses.Number(date)
+                        </button>
+                    }
+                    else
+                    {
+                        <button
+                            type="button"
+                            role="gridcell"
+                            tabindex="-1"
+                            aria-selected="@SelectedState(date)"
+                            aria-current="@Current(date)"
+                            aria-label="@CalendarClasses.Written(date)"
+                            disabled="@(!CanChoose(date))"
+                            class="@CalendarClasses.Cell(InMonth(date), IsSelected(date), false, CanChoose(date), IsToday(date))"
+                            @onclick="click => OnDayClick(date, click)"
+                            @onkeydown="OnDayKey">
+                            @CalendarClasses.Number(date)
+                        </button>
+                    }
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private readonly string _captionId = $"calendar-{Guid.NewGuid():N}";
+    private ElementReference _cursorButton;
+    private DateTime _month;
+    private DateTime _cursor;
+    private DateTime? _seen;
+    private bool _started;
+    private bool _focusCursor;
+    private int _openFocus;
+
+    private DateTime[] Cells => CalendarClasses.Cells(_month);
+
+    private bool CanPrevious => CalendarClasses.CanShift(_month, -1, MinimumDate, MaximumDate);
+
+    private bool CanNext => CalendarClasses.CanShift(_month, 1, MinimumDate, MaximumDate);
+
+    private DateTime? Shown => CalendarClasses.Clamp(Date, MinimumDate, MaximumDate);
+
+    /// <summary>
+    /// Present when this calendar is the dropped view. The dropdown panel supplies the card.
+    /// </summary>
+    [CascadingParameter]
+    private DropdownScope? Menu { get; set; }
+
+    /// <summary>
+    /// Selected day. Null means none.
+    /// </summary>
+    [Parameter]
+    public DateTime? Date { get; set; }
+
+    /// <summary>
+    /// Earliest day. Null means there is no lower bound.
+    /// </summary>
+    [Parameter]
+    public DateTime? MinimumDate { get; set; }
+
+    /// <summary>
+    /// Latest day. Null means there is no upper bound.
+    /// </summary>
+    [Parameter]
+    public DateTime? MaximumDate { get; set; }
+
+    /// <summary>
+    /// Raised with the next day. The parent updates <see cref="Date"/>.
+    /// </summary>
+    [Parameter]
+    public EventCallback<DateTime?> OnDateSelected { get; set; }
+
+    /// <inheritdoc />
+    protected override void OnParametersSet()
+    {
+        CalendarClasses.Check(MinimumDate, MaximumDate);
+        var shown = Shown;
+        if (!_started || !CalendarClasses.SameDay(_seen, Date))
+        {
+            var today = DateTime.Today;
+            _month = CalendarClasses.Visible(shown, today, MinimumDate, MaximumDate);
+            _cursor = shown ?? CalendarClasses.Anchor(_month, today.Day, MinimumDate, MaximumDate);
+            _seen = Date;
+            _started = true;
+            return;
+        }
+
+        if (!CalendarClasses.Allows(_cursor, MinimumDate, MaximumDate))
+        {
+            _cursor = CalendarClasses.Anchor(_month, _cursor.Day, MinimumDate, MaximumDate);
+        }
+    }
+
+    /// <inheritdoc />
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        _ = firstRender;
+        if (!IsEnabled)
+        {
+            return;
+        }
+
+        if (_focusCursor)
+        {
+            _focusCursor = false;
+            await FocusCursor();
+            return;
+        }
+
+        if (Menu is null || _openFocus != 0)
+        {
+            return;
+        }
+
+        _openFocus = 1;
+        // The dropdown places the panel on a later render. Wait so focus lands on the element that stays.
+        await Task.Delay(50);
+        await FocusCursor();
+    }
+
+    private async Task FocusCursor()
+    {
+        try
+        {
+            await _cursorButton.FocusAsync();
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or ObjectDisposedException or TaskCanceledException or InvalidOperationException)
+        {
+        }
+    }
+
+    private bool InMonth(DateTime day) => CalendarClasses.InMonth(day, _month);
+
+    private bool IsSelected(DateTime day) => CalendarClasses.SameDay(Shown, day);
+
+    private bool IsCursor(DateTime day) => day.Date == _cursor.Date;
+
+    private bool IsToday(DateTime day) => day.Date == DateTime.Today;
+
+    private bool CanChoose(DateTime day) => IsEnabled && CalendarClasses.Allows(day, MinimumDate, MaximumDate);
+
+    private string SelectedState(DateTime day) => IsSelected(day) ? "true" : "false";
+
+    private string? Current(DateTime day) => IsToday(day) ? "date" : null;
+
+    private Task OnDayClick(DateTime day, MouseEventArgs click)
+    {
+        if (click.Detail == 0)
+        {
+            return Task.CompletedTask;
+        }
+
+        return Choose(day);
+    }
+
+    private async Task OnDayKey(KeyboardEventArgs key)
+    {
+        if (!IsEnabled)
+        {
+            return;
+        }
+
+        switch (key.Key)
+        {
+            case "ArrowLeft":
+                Move(-1);
+                break;
+            case "ArrowRight":
+                Move(1);
+                break;
+            case "ArrowUp":
+                Move(-7);
+                break;
+            case "ArrowDown":
+                Move(7);
+                break;
+            case "Home":
+                MoveTo(CalendarClasses.WeekStart(_cursor));
+                break;
+            case "End":
+                MoveTo(CalendarClasses.WeekEnd(_cursor));
+                break;
+            case "PageUp":
+                ShowMonth(-1, true);
+                break;
+            case "PageDown":
+                ShowMonth(1, true);
+                break;
+            case "Enter":
+            case " ":
+                await Choose(_cursor);
+                break;
+        }
+    }
+
+    private void Move(int delta)
+    {
+        var next = CalendarClasses.Step(_cursor, delta, MinimumDate, MaximumDate);
+        if (next is null)
+        {
+            return;
+        }
+
+        _cursor = next.Value;
+        _month = CalendarClasses.Month(_cursor);
+        _focusCursor = true;
+    }
+
+    private void MoveTo(DateTime target)
+    {
+        var next = CalendarClasses.Toward(_cursor, target, MinimumDate, MaximumDate);
+        if (next is null || next.Value.Date == _cursor.Date)
+        {
+            return;
+        }
+
+        _cursor = next.Value;
+        _month = CalendarClasses.Month(_cursor);
+        _focusCursor = true;
+    }
+
+    private void ShowMonth(int delta, bool focus)
+    {
+        if (!CalendarClasses.CanShift(_month, delta, MinimumDate, MaximumDate))
+        {
+            return;
+        }
+
+        _month = CalendarClasses.Shift(_month, delta);
+        _cursor = CalendarClasses.Anchor(_month, _cursor.Day, MinimumDate, MaximumDate);
+        _focusCursor = focus;
+    }
+
+    private Task Choose(DateTime day)
+    {
+        if (!CanChoose(day))
+        {
+            return Task.CompletedTask;
+        }
+
+        _cursor = day.Date;
+        if (IsSelected(day))
+        {
+            return Task.CompletedTask;
+        }
+
+        return OnDateSelected.InvokeAsync(day.Date);
+    }
+}

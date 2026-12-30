@@ -1,5 +1,6 @@
 @inherits ReactorStack.Primitives.View
 @using Microsoft.JSInterop
+@using ReactorStack.Layout.AbsoluteLayout
 @implements IAsyncDisposable
 @inject IJSRuntime Js
 
@@ -8,20 +9,24 @@
     class="@Classes"
     style="@FrameStyle"
     @onkeydown="OnKey">
-    <div @ref="_anchor" class="@DropdownClasses.Anchor">
-        @Trigger?.Invoke(_context)
-    </div>
-    @if (_open)
-    {
-        <div class="@DropdownClasses.Backdrop" @onclick="Close"></div>
-        <div
-            @ref="_panel"
-            id="@_panelId"
-            class="@PanelClass"
-            style="@PanelStyle">
-            @ChildContent?.Invoke(_context)
-        </div>
-    }
+    <CascadingValue TValue="AbsoluteLayoutScope" Value="null" IsFixed="true">
+        <CascadingValue Value="DropdownScope.Active" IsFixed="true">
+            <div @ref="_anchor" class="@DropdownClasses.Anchor">
+                @Trigger?.Invoke(_context)
+            </div>
+            @if (_open)
+            {
+                <div class="@DropdownClasses.Backdrop" @onclick="Dismiss"></div>
+                <div
+                    @ref="_panel"
+                    id="@_panelId"
+                    class="@PanelClass"
+                    style="@PanelStyle">
+                    @ChildContent?.Invoke(_context)
+                </div>
+            }
+        </CascadingValue>
+    </CascadingValue>
 </div>
 
 @code {
@@ -40,7 +45,7 @@
 
     private string Classes => DropdownClasses.Build(Horizontal, Vertical, Class, _open);
 
-    private string PanelClass => DropdownClasses.Panel(_above, _placed, Horizontal.Alignment);
+    private string PanelClass => DropdownClasses.Panel(_above, _placed, Horizontal.Alignment, FitContent);
 
     private string? PanelStyle => DropdownClasses.LimitStyle(_limit);
 
@@ -59,6 +64,12 @@
     /// </summary>
     [Parameter]
     public RenderFragment<DropdownContext>? ChildContent { get; set; }
+
+    /// <summary>
+    /// When true, the panel is only as wide as its content. The default keeps it at least as wide as the trigger.
+    /// </summary>
+    [Parameter]
+    public bool FitContent { get; set; }
 
     /// <inheritdoc />
     protected override void OnParametersSet()
@@ -104,6 +115,7 @@
         }
 
         Shut();
+        StateHasChanged();
     }
 
     /// <inheritdoc />
@@ -178,11 +190,13 @@
         _place++;
     }
 
+    private void Dismiss() => Shut();
+
     private void OnKey(KeyboardEventArgs key)
     {
         if (key.Key == "Escape")
         {
-            Close();
+            Shut();
         }
     }
 }

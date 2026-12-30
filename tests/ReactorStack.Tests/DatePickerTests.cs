@@ -1,4 +1,3 @@
-using ReactorStack.Primitives;
 using ReactorStack.Controls.DatePicker;
 
 namespace ReactorStack.Tests;
@@ -10,26 +9,30 @@ public sealed class DatePickerTests
     private static readonly DateTime Last = new(2026, 6, 30);
 
     [Fact]
-    public void Default_is_a_native_date_in_the_theme_field()
+    public void Trigger_is_a_theme_field()
     {
-        var classes = DatePickerClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, null);
+        var classes = DatePickerClasses.Trigger();
 
-        Assert.Equal(
-            "justify-self-stretch self-stretch block min-w-0 w-full max-w-full rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-[var(--spacing-md)] py-[var(--spacing-sm)] text-sm text-[hsl(var(--foreground))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--primary))] disabled:cursor-not-allowed disabled:opacity-50",
-            classes);
+        Assert.Contains(" border-[hsl(var(--border))] ", $" {classes} ");
+        Assert.Contains(" bg-[hsl(var(--background))] ", $" {classes} ");
+        Assert.Contains(" text-sm ", $" {classes} ");
+        Assert.Contains(" focus-visible:outline-[hsl(var(--primary))] ", $" {classes} ");
+        Assert.Contains(" disabled:opacity-50 ", $" {classes} ");
+        Assert.DoesNotContain(" justify-self-stretch ", $" {classes} ");
+        Assert.Equal(DatePickerClasses.Prompt, DatePickerClasses.Caption(null, null, null));
+        Assert.True(DatePickerClasses.Prompting(null, null, null));
+        Assert.Contains("text-[hsl(var(--muted-foreground))]", DatePickerClasses.Ink(true));
+        Assert.Contains("text-[hsl(var(--foreground))]", DatePickerClasses.Ink(false));
         Assert.Equal(string.Empty, DatePickerClasses.Shown(null, null, null));
         Assert.Null(DatePickerClasses.Bound(null, null, null));
     }
 
     [Fact]
-    public void Alignment_and_class_are_appended()
+    public void Caption_is_the_written_day()
     {
-        var classes = DatePickerClasses.Build(LayoutOptions.Center, LayoutOptions.End, " uppercase ");
-
-        Assert.StartsWith("justify-self-center self-end ", classes);
-        Assert.Contains(" w-fit ", $" {classes} ");
-        Assert.DoesNotContain(" w-full ", $" {classes} ");
-        Assert.EndsWith("uppercase", classes);
+        Assert.Equal("June 15, 2026", DatePickerClasses.Caption(June, null, null));
+        Assert.False(DatePickerClasses.Prompting(June, null, null));
+        Assert.Equal("June 1, 2026", DatePickerClasses.Caption(new DateTime(2026, 5, 1), First, Last));
     }
 
     [Fact]

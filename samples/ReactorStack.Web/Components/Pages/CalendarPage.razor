@@ -1,0 +1,77 @@
+@page "/calendar"
+@using System.Globalization
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+
+<PageTitle>Calendar</PageTitle>
+
+<main>
+    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="1" Text="Calendar" />
+            <Label Text="A month grid. Date is the selected day. Null means none. MinimumDate and MaximumDate are the optional bounds. OnDateSelected reports the next day. Days outside the bounds are disabled. The selected day uses the primary color. IsEnabled false marks it inert." />
+            <Label id="date" Text="@("Date " + Shown(_date))" />
+            <Label id="changes" Text="@("Changes " + _changes)" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Date" />
+            <Calendar id="empty" Date="@_date" OnDateSelected="Choose" HStart />
+            <Calendar id="picked" Date="@_picked" HStart />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Range" />
+            <Label id="trip" Text="@("Trip " + Shown(_trip))" />
+            <Calendar id="bounded" MinimumDate="@_first" MaximumDate="@_last" Date="@_trip" OnDateSelected="Trip" HStart />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Enabled" />
+            <Label id="blocked" Text="@("Blocked " + _blocked)" />
+            <Calendar id="off" Date="@_off" IsEnabled="false" OnDateSelected="Blocked" HStart />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Alignment" />
+            <Calendar Date="@_picked" HStart />
+            <Calendar Date="@_picked" HEnd />
+            <Calendar Date="@_picked" Center />
+            <Calendar Date="@_picked" HFill />
+        </VStack>
+    </VStack>
+</main>
+
+@code {
+    private static readonly DateTime _picked = new(2026, 12, 29);
+    private static readonly DateTime _first = new(2026, 6, 1);
+    private static readonly DateTime _last = new(2026, 6, 30);
+    private static readonly DateTime _june = new(2026, 6, 15);
+    private static readonly DateTime _off = new(2026, 1, 15);
+    private DateTime? _date;
+    private DateTime? _trip = _june;
+    private int _changes;
+    private int _blocked;
+
+    private Task Choose(DateTime? date)
+    {
+        _date = date;
+        _changes++;
+        return Task.CompletedTask;
+    }
+
+    private Task Trip(DateTime? date)
+    {
+        _trip = date;
+        return Task.CompletedTask;
+    }
+
+    private Task Blocked(DateTime? date)
+    {
+        _ = date;
+        _blocked++;
+        return Task.CompletedTask;
+    }
+
+    private static string Shown(DateTime? date) =>
+        date is null ? "none" : date.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+}

@@ -30,7 +30,7 @@ internal static class DropdownClasses
         return string.Join(' ', parts.OfType<string>());
     }
 
-    public static string Panel(bool above, bool shown, LayoutAlignment align)
+    public static string Panel(bool above, bool shown, LayoutAlignment align, bool fit = false)
     {
         string?[] parts =
         [
@@ -41,7 +41,7 @@ internal static class DropdownClasses
             above ? "mb-1" : "mt-1",
             "flex",
             "w-max",
-            "min-w-full",
+            fit ? null : "min-w-full",
             "max-w-[calc(100vw-2rem)]",
             "flex-col",
             "gap-[var(--spacing-xs)]",
