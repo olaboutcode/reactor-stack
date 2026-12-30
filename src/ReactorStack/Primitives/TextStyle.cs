@@ -13,6 +13,8 @@ internal static class TextStyle
 
     public static bool HasColor(string? color) => !string.IsNullOrWhiteSpace(color);
 
+    public static string? Color(string? value, string name, string message) => Css(value, name, message);
+
     public static string? Paint(
         string? frame,
         string? color,

@@ -7,7 +7,7 @@
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="1" Text="Picker" />
-            <Label Text="A picker. ItemsSource lists the choices. SelectedIndex is the choice. -1 means none. OnSelectedIndexChanged reports the next index. The closed control shows the selected item, or Title when nothing is selected. TextColor colors the selected value. The empty prompt stays muted. FontFamily, FontSize, FontAttributes, and CharacterSpacing style the field. There is no TextTransform. ItemTemplate draws each item. Leave it unset and the item text is shown. The list is painted by the component. The field is wide enough for its items. The list is at least as wide as the field. Each option fills the list. It opens above the field when more room is there. IsEnabled false disables it." />
+            <Label Text="A picker. ItemsSource lists the choices. SelectedIndex is the choice. -1 means none. OnSelectedIndexChanged reports the next index. The closed control shows the selected item, or Title when nothing is selected. TextColor colors the selected value. The empty prompt stays muted. TitleColor colors that prompt. FontFamily, FontSize, FontAttributes, and CharacterSpacing style the field. There is no TextTransform. HorizontalTextAlignment and VerticalTextAlignment are Start, Center, or End. Unset keeps the text at the start and centered. ItemTemplate draws each item. Leave it unset and the item text is shown. The list is painted by the component. The field is wide enough for its items. The list is at least as wide as the field. Each option fills the list. It opens above the field when more room is there. IsEnabled false disables it." />
             <Label id="index" Text="@("Index " + _index)" />
             <Label id="changes" Text="@("Changes " + _changes)" />
         </VStack>
@@ -61,6 +61,15 @@
             <Picker id="bold" Title="Bold" ItemsSource="@_colors" SelectedIndex="0" FontAttributes="FontAttributes.Bold" />
             <Picker id="italic" Title="Italic" ItemsSource="@_colors" SelectedIndex="0" FontAttributes="FontAttributes.Italic" />
             <Picker id="spaced" Title="Spaced" ItemsSource="@_colors" SelectedIndex="0" CharacterSpacing="3" />
+            <Picker id="title-color" Title="Choose" ItemsSource="@_colors" TitleColor="#b45309" />
+            <Picker id="title-value" Title="Choose" ItemsSource="@_colors" SelectedIndex="0" TitleColor="#b45309" TextColor="#0f766e" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Text alignment" />
+            <Picker id="align-start" Title="Start" ItemsSource="@_colors" HorizontalTextAlignment="TextAlignment.Start" VerticalTextAlignment="TextAlignment.Start" Height="5rem" />
+            <Picker id="align-center" Title="Center" ItemsSource="@_colors" HorizontalTextAlignment="TextAlignment.Center" VerticalTextAlignment="TextAlignment.Center" Height="5rem" />
+            <Picker id="align-end" Title="End" ItemsSource="@_colors" SelectedIndex="0" HorizontalTextAlignment="TextAlignment.End" VerticalTextAlignment="TextAlignment.End" Height="5rem" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">

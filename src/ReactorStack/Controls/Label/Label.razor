@@ -73,16 +73,18 @@
     private string? TypeStyle()
     {
         return Frame.Join(
-            TextStyle.Paint(
-                FrameStyle,
-                TextColor,
-                FontFamily,
-                FontSize,
-                FontAttributes,
-                CharacterSpacing,
-                TextTransform,
-                null),
-            LabelClasses.Style(TextDecorations, LineHeight));
+            Frame.Join(
+                TextStyle.Paint(
+                    FrameStyle,
+                    TextColor,
+                    FontFamily,
+                    FontSize,
+                    FontAttributes,
+                    CharacterSpacing,
+                    TextTransform,
+                    null),
+                LabelClasses.Style(TextDecorations, LineHeight)),
+            TextAlign.Block(HorizontalTextAlignment, VerticalTextAlignment));
     }
 
     /// <summary>
@@ -150,4 +152,16 @@
     /// </summary>
     [Parameter]
     public LayoutSpacing Padding { get; set; } = LayoutSpacing.None;
+
+    /// <summary>
+    /// Horizontal alignment of the text. Leave unset and the text stays at the start.
+    /// </summary>
+    [Parameter]
+    public TextAlignment? HorizontalTextAlignment { get; set; }
+
+    /// <summary>
+    /// Vertical alignment of the text. Leave unset and the text stays at the start.
+    /// </summary>
+    [Parameter]
+    public TextAlignment? VerticalTextAlignment { get; set; }
 }

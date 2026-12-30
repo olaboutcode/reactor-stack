@@ -1,4 +1,5 @@
 using System.Globalization;
+using ReactorStack.Primitives;
 
 namespace ReactorStack.Controls.Picker;
 
@@ -67,6 +68,20 @@ internal static class PickerClasses
             active ? "bg-[hsl(var(--muted))]" : null,
         ];
         return string.Join(' ', parts.OfType<string>());
+    }
+
+    /// <summary>
+    /// Class for the closed field's text grid. A set horizontal alignment lets that grid fill the button.
+    /// </summary>
+    public static string Grid(bool spread) => spread ? "grid min-w-0 flex-1 grid-cols-1" : "grid min-w-0";
+
+    /// <summary>
+    /// Color of the empty prompt. A selected value ignores it. Whitespace leaves the prompt muted.
+    /// </summary>
+    public static string? PromptColor(string? color, bool prompt)
+    {
+        var ink = TextStyle.Color(color, nameof(color), "Title color is not a CSS color.");
+        return prompt && ink is not null ? $"color: {ink};" : null;
     }
 
     public static string Ink(bool prompt, bool colored = false)

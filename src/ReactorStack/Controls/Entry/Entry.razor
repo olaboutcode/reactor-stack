@@ -27,6 +27,18 @@
     [Parameter]
     public EventCallback OnCompleted { get; set; }
 
+    /// <summary>
+    /// Horizontal alignment of the text. Leave unset and the text stays at the start.
+    /// </summary>
+    [Parameter]
+    public TextAlignment? HorizontalTextAlignment { get; set; }
+
+    /// <summary>
+    /// Vertical alignment of the text. Leave unset and the text stays centered.
+    /// </summary>
+    [Parameter]
+    public TextAlignment? VerticalTextAlignment { get; set; }
+
     private Task HandleInput(ChangeEventArgs change)
     {
         var next = EntryClasses.Clamp(change.Value as string ?? string.Empty, MaxLength);
@@ -38,14 +50,16 @@
 
     private string? TypeStyle()
     {
-        return TextStyle.Paint(
-            FrameStyle,
-            TextColor,
-            FontFamily,
-            FontSize,
-            FontAttributes,
-            CharacterSpacing,
-            TextTransform,
-            PlaceholderColor);
+        return Frame.Join(
+            TextStyle.Paint(
+                FrameStyle,
+                TextColor,
+                FontFamily,
+                FontSize,
+                FontAttributes,
+                CharacterSpacing,
+                TextTransform,
+                PlaceholderColor),
+            TextAlign.Field(HorizontalTextAlignment, VerticalTextAlignment, Height));
     }
 }

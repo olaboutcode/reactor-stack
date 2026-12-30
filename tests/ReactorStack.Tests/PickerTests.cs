@@ -80,4 +80,24 @@ public sealed class PickerTests
         Assert.Equal(2, PickerClasses.Move(2, 3, 1));
         Assert.Equal(0, PickerClasses.Move(0, 3, -1));
     }
+
+    [Fact]
+    public void Horizontal_text_alignment_lets_the_text_grid_fill_the_button()
+    {
+        Assert.Equal("grid min-w-0", PickerClasses.Grid(false));
+        Assert.Equal("grid min-w-0 flex-1 grid-cols-1", PickerClasses.Grid(true));
+    }
+
+    [Fact]
+    public void Title_color_paints_only_the_prompt()
+    {
+        Assert.Equal("color: #b45309;", PickerClasses.PromptColor(" #b45309 ", true));
+        Assert.Null(PickerClasses.PromptColor("#b45309", false));
+        Assert.Null(PickerClasses.PromptColor("  ", true));
+        Assert.Null(PickerClasses.PromptColor(null, true));
+
+        var error = Assert.Throws<ArgumentOutOfRangeException>(() => PickerClasses.PromptColor("red!important", true));
+
+        Assert.Equal("color", error.ParamName);
+    }
 }

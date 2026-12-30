@@ -28,17 +28,31 @@
     [Parameter]
     public EventCallback OnCompleted { get; set; }
 
+    /// <summary>
+    /// Horizontal alignment of the text. Leave unset and the text stays at the start.
+    /// </summary>
+    [Parameter]
+    public TextAlignment? HorizontalTextAlignment { get; set; }
+
+    /// <summary>
+    /// Vertical alignment of the text. Leave unset and the text stays at the start.
+    /// </summary>
+    [Parameter]
+    public TextAlignment? VerticalTextAlignment { get; set; }
+
     private string? BoxStyle()
     {
-        return TextStyle.Paint(
-            Frame.Join(EditorClasses.Style(AutoSize, Height), FrameStyle),
-            TextColor,
-            FontFamily,
-            FontSize,
-            FontAttributes,
-            CharacterSpacing,
-            TextTransform,
-            PlaceholderColor);
+        return Frame.Join(
+            TextStyle.Paint(
+                Frame.Join(EditorClasses.Style(AutoSize, Height), FrameStyle),
+                TextColor,
+                FontFamily,
+                FontSize,
+                FontAttributes,
+                CharacterSpacing,
+                TextTransform,
+                PlaceholderColor),
+            TextAlign.Block(HorizontalTextAlignment, VerticalTextAlignment));
     }
 
     private Task HandleInput(ChangeEventArgs change)
