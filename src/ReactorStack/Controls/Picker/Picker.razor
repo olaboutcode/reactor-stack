@@ -44,7 +44,8 @@
             aria-expanded="@(menu.IsOpen ? "true" : "false")"
             aria-controls="@(menu.IsOpen ? _listId : null)"
             aria-activedescendant="@ActiveOption(menu)"
-            class="@PickerClasses.Trigger()"
+            class="@PickerClasses.Trigger(FontSize is not null)"
+            style="@TypeStyle()"
             @onclick="click => OnClick(menu, click)"
             @onkeydown="key => OnKey(menu, key)">
             <span class="grid min-w-0">
@@ -58,7 +59,7 @@
                     {
                         <span class="@PickerClasses.Sizer" aria-hidden="true">@Caption</span>
                     }
-                    <span class="@PickerClasses.Ink(Prompt)">@Caption</span>
+                    <span class="@PickerClasses.Ink(Prompt, TextStyle.HasColor(TextColor))">@Caption</span>
                 }
                 else
                 {
@@ -70,7 +71,7 @@
                     {
                         <span class="@PickerClasses.Sizer" aria-hidden="true">@Caption</span>
                     }
-                    <span class="@PickerClasses.Ink(Prompt)">
+                    <span class="@PickerClasses.Ink(Prompt, TextStyle.HasColor(TextColor))">
                         @if (Prompt)
                         {
                             @Caption
@@ -171,6 +172,38 @@
     /// </summary>
     [Parameter]
     public string? Title { get; set; }
+
+    /// <summary>
+    /// Color of the selected value. A CSS color. The empty prompt stays muted.
+    /// </summary>
+    [Parameter]
+    public string? TextColor { get; set; }
+
+    /// <summary>
+    /// CSS font-family list. Leave unset and the field keeps its family.
+    /// </summary>
+    [Parameter]
+    public string? FontFamily { get; set; }
+
+    /// <summary>
+    /// Size of the field text, in pixels. Leave unset and the field keeps its size class.
+    /// </summary>
+    [Parameter]
+    public double? FontSize { get; set; }
+
+    /// <summary>
+    /// Weight and style of the field text. Leave unset and the field keeps its weight.
+    /// </summary>
+    [Parameter]
+    public FontAttributes? FontAttributes { get; set; }
+
+    /// <summary>
+    /// Extra space between characters, in pixels.
+    /// </summary>
+    [Parameter]
+    public double? CharacterSpacing { get; set; }
+
+    private string? TypeStyle() => TextStyle.Paint(null, TextColor, FontFamily, FontSize, FontAttributes, CharacterSpacing, null, null);
 
     private string OptionId(int index) => $"{_listId}-{index.ToString(System.Globalization.CultureInfo.InvariantCulture)}";
 

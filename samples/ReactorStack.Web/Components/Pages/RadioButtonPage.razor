@@ -7,7 +7,7 @@
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="1" Text="RadioButton" />
-            <Label Text="A native radio button. GroupName forms the group. Value is the option. IsChecked is the state. OnCheckedChanged reports the next value. Content is the optional label. The theme paints the button. IsEnabled false disables it." />
+            <Label Text="A native radio button. GroupName forms the group. Value is the option. IsChecked is the state. OnCheckedChanged reports the next value. Content is the optional label. TextColor colors Content. FontFamily, FontSize, FontAttributes, CharacterSpacing, and TextTransform style it. The theme paints the button. IsEnabled false disables it." />
             <Label id="color" Text="@("Color " + _color)" />
             <Label id="size" Text="@("Size " + _size)" />
             <Label id="changes" Text="@("Changes " + _changes)" />
@@ -42,6 +42,17 @@
                 <RadioButton Content="Center" Center />
                 <RadioButton Content="Fill" HFill VEnd />
             </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Type" />
+            <RadioButton id="ink" GroupName="type" Content="Ink" TextColor="#b45309" />
+            <RadioButton id="family" GroupName="type" Content="Family" FontFamily="Georgia, serif" />
+            <RadioButton id="type-size" GroupName="type" Content="Size" FontSize="22" />
+            <RadioButton id="bold" GroupName="type" Content="Bold" FontAttributes="FontAttributes.Bold" />
+            <RadioButton id="italic" GroupName="type" Content="Italic" FontAttributes="FontAttributes.Italic" />
+            <RadioButton id="spaced" GroupName="type" Content="Spaced" CharacterSpacing="3" />
+            <RadioButton id="upper" GroupName="type" Content="Upper" TextTransform="TextTransform.Uppercase" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">

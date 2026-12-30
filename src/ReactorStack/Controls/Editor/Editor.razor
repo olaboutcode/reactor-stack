@@ -9,8 +9,8 @@
     rows="@EditorClasses.Rows(AutoSize, Text)"
     readonly="@IsReadOnly"
     disabled="@(!IsEnabled)"
-    class="@EditorClasses.Build(Horizontal, Vertical, AutoSize, Class)"
-    style="@BoxStyle"
+    class="@EditorClasses.Build(Horizontal, Vertical, AutoSize, Class, FontSize is not null, TextStyle.HasColor(TextColor), TextStyle.HasColor(PlaceholderColor))"
+    style="@BoxStyle()"
     @oninput="HandleInput"
     @onkeydown="HandleKey">
 </textarea>
@@ -28,7 +28,18 @@
     [Parameter]
     public EventCallback OnCompleted { get; set; }
 
-    private string? BoxStyle => Frame.Join(EditorClasses.Style(AutoSize, Height), FrameStyle);
+    private string? BoxStyle()
+    {
+        return TextStyle.Paint(
+            Frame.Join(EditorClasses.Style(AutoSize, Height), FrameStyle),
+            TextColor,
+            FontFamily,
+            FontSize,
+            FontAttributes,
+            CharacterSpacing,
+            TextTransform,
+            PlaceholderColor);
+    }
 
     private Task HandleInput(ChangeEventArgs change)
     {

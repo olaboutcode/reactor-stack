@@ -45,14 +45,15 @@
             aria-haspopup="dialog"
             aria-expanded="@(menu.IsOpen ? "true" : "false")"
             aria-controls="@(menu.IsOpen ? menu.PanelId : null)"
-            class="@DatePickerClasses.Trigger()"
+            class="@DatePickerClasses.Trigger(FontSize is not null)"
+            style="@TypeStyle()"
             @onclick="click => OnClick(menu, click)"
             @onkeydown="key => OnKey(menu, key)">
             <svg viewBox="0 0 24 24" class="@DatePickerClasses.Icon" aria-hidden="true">
                 <rect x="3" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
                 <path d="M16 2v4M8 2v4M3 10h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
             </svg>
-            <span class="@DatePickerClasses.Ink(Prompt)">@Caption</span>
+            <span class="@DatePickerClasses.Ink(Prompt, TextStyle.HasColor(TextColor))">@Caption</span>
         </button>
     </Trigger>
     <ChildContent Context="menu">
@@ -93,6 +94,38 @@
     /// </summary>
     [Parameter]
     public EventCallback<DateTime?> OnDateSelected { get; set; }
+
+    /// <summary>
+    /// Color of the selected day. A CSS color. The empty prompt stays muted.
+    /// </summary>
+    [Parameter]
+    public string? TextColor { get; set; }
+
+    /// <summary>
+    /// CSS font-family list. Leave unset and the field keeps its family.
+    /// </summary>
+    [Parameter]
+    public string? FontFamily { get; set; }
+
+    /// <summary>
+    /// Size of the field text, in pixels. Leave unset and the field keeps its size class.
+    /// </summary>
+    [Parameter]
+    public double? FontSize { get; set; }
+
+    /// <summary>
+    /// Weight and style of the field text. Leave unset and the field keeps its weight.
+    /// </summary>
+    [Parameter]
+    public FontAttributes? FontAttributes { get; set; }
+
+    /// <summary>
+    /// Extra space between characters, in pixels.
+    /// </summary>
+    [Parameter]
+    public double? CharacterSpacing { get; set; }
+
+    private string? TypeStyle() => TextStyle.Paint(null, TextColor, FontFamily, FontSize, FontAttributes, CharacterSpacing, null, null);
 
     private void OnClick(DropdownContext menu, MouseEventArgs click)
     {

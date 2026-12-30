@@ -8,7 +8,7 @@
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="1" Text="Editor" />
-            <Label Text="A multi-line field. Text, Placeholder, MaxLength, IsReadOnly, and OnTextChanged come from InputView. AutoSize Disabled keeps the height. TextChanges grows with the text. OnCompleted runs on Ctrl+Enter or Command+Enter. IsEnabled false disables the field." />
+            <Label Text="A multi-line field. Text, Placeholder, MaxLength, IsReadOnly, OnTextChanged, TextColor, FontFamily, FontSize, FontAttributes, CharacterSpacing, TextTransform, and PlaceholderColor come from InputView. AutoSize Disabled keeps the height. TextChanges grows with the text. OnCompleted runs on Ctrl+Enter or Command+Enter. IsEnabled false disables the field." />
             <Label id="text" Text="@("Text " + _text)" />
             <Label id="change" Text="@((_old ?? "none") + " to " + (_next ?? "none"))" />
             <Label id="completed" Text="@("Completed " + _completed)" />
@@ -52,6 +52,18 @@
                 <Editor Placeholder="Center" Center />
                 <Editor Placeholder="Fill" HFill VEnd />
             </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Type" />
+            <Editor id="ink" Text="Ink" Placeholder="Muted" TextColor="#b45309" />
+            <Editor id="hint" Placeholder="Hint" PlaceholderColor="#0f766e" />
+            <Editor id="family" Text="Family" FontFamily="Georgia, serif" />
+            <Editor id="type-size" Text="Size" FontSize="22" />
+            <Editor id="bold" Text="Bold" FontAttributes="FontAttributes.Bold" />
+            <Editor id="italic" Text="Italic" FontAttributes="FontAttributes.Italic" />
+            <Editor id="spaced" Text="Spaced" CharacterSpacing="3" />
+            <Editor id="upper" Text="Upper" TextTransform="TextTransform.Uppercase" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">

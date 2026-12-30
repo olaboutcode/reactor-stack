@@ -7,7 +7,7 @@
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="1" Text="Button" />
-            <Label Text="Text labels the button. Child content labels it when Text is unset. The theme paints the button. OnClicked runs on click. IsEnabled false disables it." />
+            <Label Text="Text labels the button. Child content labels it when Text is unset. The theme paints the button. TextColor replaces the primary foreground and the fill stays primary. FontFamily, FontSize, FontAttributes, CharacterSpacing, and TextTransform style the label. OnClicked runs on click. IsEnabled false disables it." />
             <Label id="clicks" Text="@("Clicks " + _clicks)" />
         </VStack>
 
@@ -42,6 +42,18 @@
                 <Button Text="Center" Center />
                 <Button Text="Fill" HFill VEnd />
             </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Type" />
+            <Button id="ink" Text="Ink" TextColor="#b45309" />
+            <Button id="family" Text="Family" FontFamily="Georgia, serif" />
+            <Button id="type-size" Text="Size" FontSize="22" />
+            <Button id="bold" Text="Bold" FontAttributes="FontAttributes.Bold" />
+            <Button id="italic" Text="Italic" FontAttributes="FontAttributes.Italic" />
+            <Button id="plain" Text="Plain" FontAttributes="FontAttributes.None" />
+            <Button id="spaced" Text="Spaced" CharacterSpacing="3" />
+            <Button id="upper" Text="Upper" TextTransform="TextTransform.Uppercase" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">

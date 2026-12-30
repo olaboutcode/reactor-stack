@@ -10,7 +10,13 @@ internal static class RadioButtonClasses
     public const string Input =
         "h-4 w-4 shrink-0 accent-[hsl(var(--primary))] disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--primary))]";
 
-    public static string Build(LayoutOptions horizontal, LayoutOptions vertical, bool isEnabled, string? extra)
+    public static string Build(
+        LayoutOptions horizontal,
+        LayoutOptions vertical,
+        bool isEnabled,
+        string? extra,
+        bool sized = false,
+        bool colored = false)
     {
         string?[] parts =
         [
@@ -21,8 +27,8 @@ internal static class RadioButtonClasses
             "gap-[var(--spacing-sm)]",
             "min-w-0",
             horizontal.Alignment == LayoutAlignment.Fill ? "w-full" : "w-fit",
-            "text-sm",
-            "text-[hsl(var(--foreground))]",
+            sized ? null : "text-sm",
+            colored ? null : "text-[hsl(var(--foreground))]",
             isEnabled ? "cursor-pointer" : "cursor-not-allowed opacity-50",
             string.IsNullOrWhiteSpace(extra) ? null : extra.Trim(),
         ];

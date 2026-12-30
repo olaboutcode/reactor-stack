@@ -7,7 +7,13 @@ namespace ReactorStack.Controls.Entry;
 /// </summary>
 internal static class EntryClasses
 {
-    public static string Build(LayoutOptions horizontal, LayoutOptions vertical, string? extra)
+    public static string Build(
+        LayoutOptions horizontal,
+        LayoutOptions vertical,
+        string? extra,
+        bool sized = false,
+        bool colored = false,
+        bool hinted = false)
     {
         string?[] parts =
         [
@@ -21,9 +27,9 @@ internal static class EntryClasses
             "bg-[hsl(var(--background))]",
             "px-[var(--spacing-md)]",
             "py-[var(--spacing-sm)]",
-            "text-sm",
-            "text-[hsl(var(--foreground))]",
-            "placeholder:text-[hsl(var(--muted-foreground))]",
+            sized ? null : "text-sm",
+            colored ? null : "text-[hsl(var(--foreground))]",
+            hinted ? TextStyle.PlaceholderClass : TextStyle.MutedPlaceholderClass,
             "focus-visible:outline-2",
             "focus-visible:outline-offset-2",
             "focus-visible:outline-[hsl(var(--primary))]",

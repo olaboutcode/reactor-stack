@@ -18,7 +18,7 @@ internal static class PickerClasses
 
     public const string List = "flex w-full flex-col gap-[var(--spacing-xs)]";
 
-    public static string Trigger()
+    public static string Trigger(bool sized = false)
     {
         string?[] parts =
         [
@@ -37,14 +37,14 @@ internal static class PickerClasses
             "px-[var(--spacing-md)]",
             "py-[var(--spacing-sm)]",
             "text-left",
-            "text-sm",
+            sized ? null : "text-sm",
             "focus-visible:outline-2",
             "focus-visible:outline-offset-2",
             "focus-visible:outline-[hsl(var(--primary))]",
             "disabled:cursor-not-allowed",
             "disabled:opacity-50",
         ];
-        return string.Join(' ', parts);
+        return string.Join(' ', parts.OfType<string>());
     }
 
     public static string Row(bool active)
@@ -69,7 +69,14 @@ internal static class PickerClasses
         return string.Join(' ', parts.OfType<string>());
     }
 
-    public static string Ink(bool prompt) => prompt ? "col-start-1 row-start-1 truncate text-[hsl(var(--muted-foreground))]" : "col-start-1 row-start-1 truncate text-[hsl(var(--foreground))]";
+    public static string Ink(bool prompt, bool colored = false)
+    {
+        return prompt
+            ? "col-start-1 row-start-1 truncate text-[hsl(var(--muted-foreground))]"
+            : colored
+                ? "col-start-1 row-start-1 truncate"
+                : "col-start-1 row-start-1 truncate text-[hsl(var(--foreground))]";
+    }
 
     public static string Chevron(bool open) =>
         open

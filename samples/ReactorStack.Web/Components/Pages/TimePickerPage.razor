@@ -8,7 +8,7 @@
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="1" Text="TimePicker" />
-            <Label Text="A time picker. Time is the time of day. Null means none. OnTimeSelected reports the next time. The control is a native time input. The browser formats the time. IsEnabled false disables it." />
+            <Label Text="A time picker. Time is the time of day. Null means none. OnTimeSelected reports the next time. The control is a native time input. The browser formats the time. TextColor, FontFamily, FontSize, FontAttributes, and CharacterSpacing style the time. There is no TextTransform. IsEnabled false disables it." />
             <Label id="time" Text="@("Time " + Shown(_time))" />
             <Label id="changes" Text="@("Changes " + _changes)" />
         </VStack>
@@ -34,6 +34,16 @@
                 <TimePicker Time="@_set" Center />
                 <TimePicker Time="@_set" HFill VEnd />
             </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Type" />
+            <TimePicker id="ink" Time="@_set" TextColor="#b45309" />
+            <TimePicker id="family" Time="@_set" FontFamily="Georgia, serif" />
+            <TimePicker id="type-size" Time="@_set" FontSize="22" />
+            <TimePicker id="bold" Time="@_set" FontAttributes="FontAttributes.Bold" />
+            <TimePicker id="italic" Time="@_set" FontAttributes="FontAttributes.Italic" />
+            <TimePicker id="spaced" Time="@_set" CharacterSpacing="3" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">

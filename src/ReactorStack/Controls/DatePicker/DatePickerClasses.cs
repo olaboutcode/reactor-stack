@@ -12,7 +12,7 @@ internal static class DatePickerClasses
 
     public const string Icon = "h-4 w-4 shrink-0 text-[hsl(var(--muted-foreground))]";
 
-    public static string Trigger()
+    public static string Trigger(bool sized = false)
     {
         string?[] parts =
         [
@@ -29,20 +29,24 @@ internal static class DatePickerClasses
             "px-[var(--spacing-md)]",
             "py-[var(--spacing-sm)]",
             "text-left",
-            "text-sm",
+            sized ? null : "text-sm",
             "focus-visible:outline-2",
             "focus-visible:outline-offset-2",
             "focus-visible:outline-[hsl(var(--primary))]",
             "disabled:cursor-not-allowed",
             "disabled:opacity-50",
         ];
-        return string.Join(' ', parts);
+        return string.Join(' ', parts.OfType<string>());
     }
 
-    public static string Ink(bool prompt) =>
-        prompt
+    public static string Ink(bool prompt, bool colored = false)
+    {
+        return prompt
             ? "min-w-0 truncate text-[hsl(var(--muted-foreground))]"
-            : "min-w-0 truncate text-[hsl(var(--foreground))]";
+            : colored
+                ? "min-w-0 truncate"
+                : "min-w-0 truncate text-[hsl(var(--foreground))]";
+    }
 
     public static string Caption(DateTime? date, DateTime? minimum, DateTime? maximum)
     {

@@ -17,7 +17,12 @@ internal static class TimePickerClasses
         "hh\\:mm\\:ss\\.fff",
     ];
 
-    public static string Build(LayoutOptions horizontal, LayoutOptions vertical, string? extra)
+    public static string Build(
+        LayoutOptions horizontal,
+        LayoutOptions vertical,
+        string? extra,
+        bool sized = false,
+        bool colored = false)
     {
         string?[] parts =
         [
@@ -33,8 +38,8 @@ internal static class TimePickerClasses
             "bg-[hsl(var(--background))]",
             "px-[var(--spacing-md)]",
             "py-[var(--spacing-sm)]",
-            "text-sm",
-            "text-[hsl(var(--foreground))]",
+            sized ? null : "text-sm",
+            colored ? null : "text-[hsl(var(--foreground))]",
             "focus-visible:outline-2",
             "focus-visible:outline-offset-2",
             "focus-visible:outline-[hsl(var(--primary))]",

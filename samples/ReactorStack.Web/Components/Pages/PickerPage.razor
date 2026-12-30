@@ -7,7 +7,7 @@
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="1" Text="Picker" />
-            <Label Text="A picker. ItemsSource lists the choices. SelectedIndex is the choice. -1 means none. OnSelectedIndexChanged reports the next index. The closed control shows the selected item, or Title when nothing is selected. ItemTemplate draws each item. Leave it unset and the item text is shown. The list is painted by the component. The field is wide enough for its items. The list is at least as wide as the field. Each option fills the list. It opens above the field when more room is there. IsEnabled false disables it." />
+            <Label Text="A picker. ItemsSource lists the choices. SelectedIndex is the choice. -1 means none. OnSelectedIndexChanged reports the next index. The closed control shows the selected item, or Title when nothing is selected. TextColor colors the selected value. The empty prompt stays muted. FontFamily, FontSize, FontAttributes, and CharacterSpacing style the field. There is no TextTransform. ItemTemplate draws each item. Leave it unset and the item text is shown. The list is painted by the component. The field is wide enough for its items. The list is at least as wide as the field. Each option fills the list. It opens above the field when more room is there. IsEnabled false disables it." />
             <Label id="index" Text="@("Index " + _index)" />
             <Label id="changes" Text="@("Changes " + _changes)" />
         </VStack>
@@ -50,6 +50,17 @@
                 <Picker Title="Center" ItemsSource="@_colors" Center />
                 <Picker Title="Fill" ItemsSource="@_colors" HFill VEnd />
             </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Type" />
+            <Picker id="prompt-ink" Title="Prompt" ItemsSource="@_colors" TextColor="#b45309" />
+            <Picker id="value-ink" Title="Value" ItemsSource="@_colors" SelectedIndex="0" TextColor="#b45309" />
+            <Picker id="family" Title="Family" ItemsSource="@_colors" SelectedIndex="0" FontFamily="Georgia, serif" />
+            <Picker id="type-size" Title="Size" ItemsSource="@_colors" SelectedIndex="1" FontSize="22" />
+            <Picker id="bold" Title="Bold" ItemsSource="@_colors" SelectedIndex="0" FontAttributes="FontAttributes.Bold" />
+            <Picker id="italic" Title="Italic" ItemsSource="@_colors" SelectedIndex="0" FontAttributes="FontAttributes.Italic" />
+            <Picker id="spaced" Title="Spaced" ItemsSource="@_colors" SelectedIndex="0" CharacterSpacing="3" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">

@@ -8,7 +8,7 @@
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="1" Text="SearchBar" />
-            <Label Text="A search field. Text, Placeholder, MaxLength, IsReadOnly, and OnTextChanged come from InputView. OnSearchButtonPressed runs when Enter is pressed. IsEnabled false disables the field." />
+            <Label Text="A search field. Text, Placeholder, MaxLength, IsReadOnly, OnTextChanged, TextColor, FontFamily, FontSize, FontAttributes, CharacterSpacing, TextTransform, and PlaceholderColor come from InputView. OnSearchButtonPressed runs when Enter is pressed. IsEnabled false disables the field." />
             <Label id="text" Text="@("Text " + _text)" />
             <Label id="change" Text="@((_old ?? "none") + " to " + (_next ?? "none"))" />
             <Label id="searches" Text="@("Searches " + _searches)" />
@@ -46,6 +46,18 @@
                 <SearchBar Placeholder="Center" Center />
                 <SearchBar Placeholder="Fill" HFill VEnd />
             </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Type" />
+            <SearchBar id="ink" Text="Ink" Placeholder="Muted" TextColor="#b45309" />
+            <SearchBar id="hint" Placeholder="Hint" PlaceholderColor="#0f766e" />
+            <SearchBar id="family" Text="Family" FontFamily="Georgia, serif" />
+            <SearchBar id="type-size" Text="Size" FontSize="22" />
+            <SearchBar id="bold" Text="Bold" FontAttributes="FontAttributes.Bold" />
+            <SearchBar id="italic" Text="Italic" FontAttributes="FontAttributes.Italic" />
+            <SearchBar id="spaced" Text="Spaced" CharacterSpacing="3" />
+            <SearchBar id="upper" Text="Upper" TextTransform="TextTransform.Uppercase" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">

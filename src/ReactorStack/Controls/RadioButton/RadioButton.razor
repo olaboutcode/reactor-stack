@@ -3,7 +3,7 @@
 <label
     dir="@Dir"
     class="@Classes"
-    style="@FrameStyle">
+    style="@TypeStyle()">
     <input
         @attributes="AdditionalAttributes"
         type="radio"
@@ -20,7 +20,13 @@
 </label>
 
 @code {
-    private string Classes => RadioButtonClasses.Build(Horizontal, Vertical, IsEnabled, Class);
+    private string Classes => RadioButtonClasses.Build(
+        Horizontal,
+        Vertical,
+        IsEnabled,
+        Class,
+        FontSize is not null,
+        TextStyle.HasColor(TextColor));
 
     /// <summary>
     /// Group that this button belongs to. Buttons that share a name select as one group.
@@ -51,6 +57,55 @@
     /// </summary>
     [Parameter]
     public string? Content { get; set; }
+
+    /// <summary>
+    /// Color of <see cref="Content"/>. A CSS color. Leave unset and the content keeps the theme foreground.
+    /// </summary>
+    [Parameter]
+    public string? TextColor { get; set; }
+
+    /// <summary>
+    /// CSS font-family list. Leave unset and the button keeps its family.
+    /// </summary>
+    [Parameter]
+    public string? FontFamily { get; set; }
+
+    /// <summary>
+    /// Size of the content, in pixels. Leave unset and the button keeps its size class.
+    /// </summary>
+    [Parameter]
+    public double? FontSize { get; set; }
+
+    /// <summary>
+    /// Weight and style of the content. Leave unset and the button keeps its weight.
+    /// </summary>
+    [Parameter]
+    public FontAttributes? FontAttributes { get; set; }
+
+    /// <summary>
+    /// Extra space between characters, in pixels.
+    /// </summary>
+    [Parameter]
+    public double? CharacterSpacing { get; set; }
+
+    /// <summary>
+    /// Letter case. Leave unset and the content stays as written.
+    /// </summary>
+    [Parameter]
+    public TextTransform? TextTransform { get; set; }
+
+    private string? TypeStyle()
+    {
+        return TextStyle.Paint(
+            FrameStyle,
+            TextColor,
+            FontFamily,
+            FontSize,
+            FontAttributes,
+            CharacterSpacing,
+            TextTransform,
+            null);
+    }
 
     private Task HandleChange(ChangeEventArgs change)
     {

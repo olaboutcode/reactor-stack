@@ -8,7 +8,7 @@
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="1" Text="Label" />
-            <Label Text="Text is the content. The default element is a paragraph. Heading from 1 through 6 renders h1 through h6. The color reads the theme foreground. IsEnabled false blocks interaction." />
+            <Label Text="Text is the content. The default element is a paragraph. Heading from 1 through 6 renders h1 through h6. The color reads the theme foreground. TextColor, FontFamily, FontSize, FontAttributes, CharacterSpacing, and TextTransform style the text. Unset keeps that type. A heading keeps its weight when FontSize is set. IsEnabled false blocks interaction." />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
@@ -40,6 +40,22 @@
                 <Label Text="Center" Center />
                 <Label Text="Fill" HFill VEnd />
             </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Type" />
+            <Label id="ink" Text="Ink" TextColor="#b45309" />
+            <Label id="family" Text="Family" FontFamily="Georgia, serif" />
+            <Label id="type-size" Text="Size" FontSize="28" />
+            <Label id="heading-size" Heading="1" Text="Heading size" FontSize="20" />
+            <Label id="bold" Text="Bold" FontAttributes="FontAttributes.Bold" />
+            <Label id="italic" Text="Italic" FontAttributes="FontAttributes.Italic" />
+            <Label id="both" Text="Both" FontAttributes="FontAttributes.Bold | FontAttributes.Italic" />
+            <Label id="plain" Text="Plain" FontAttributes="FontAttributes.None" />
+            <Label id="spaced" Text="Spaced" CharacterSpacing="4" />
+            <Label id="upper" Text="Upper" TextTransform="TextTransform.Uppercase" />
+            <Label id="lower" Text="Lower" TextTransform="TextTransform.Lowercase" />
+            <Label id="flat" Text="Flat" TextTransform="TextTransform.None" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">

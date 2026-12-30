@@ -9,8 +9,8 @@
     maxlength="@EntryClasses.Limit(MaxLength)"
     readonly="@IsReadOnly"
     disabled="@(!IsEnabled)"
-    class="@EntryClasses.Build(Horizontal, Vertical, Class)"
-    style="@FrameStyle"
+    class="@EntryClasses.Build(Horizontal, Vertical, Class, FontSize is not null, TextStyle.HasColor(TextColor), TextStyle.HasColor(PlaceholderColor))"
+    style="@TypeStyle()"
     @oninput="HandleInput"
     @onkeydown="HandleKey" />
 
@@ -35,4 +35,17 @@
 
     private Task HandleKey(KeyboardEventArgs key) =>
         key.Key == "Enter" ? OnCompleted.InvokeAsync() : Task.CompletedTask;
+
+    private string? TypeStyle()
+    {
+        return TextStyle.Paint(
+            FrameStyle,
+            TextColor,
+            FontFamily,
+            FontSize,
+            FontAttributes,
+            CharacterSpacing,
+            TextTransform,
+            PlaceholderColor);
+    }
 }

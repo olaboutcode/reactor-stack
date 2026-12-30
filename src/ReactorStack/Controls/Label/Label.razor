@@ -8,7 +8,7 @@
             dir="@Dir"
             inert="@(!IsEnabled)"
             class="@Classes"
-            style="@FrameStyle">@Text</h1>
+            style="@TypeStyle()">@Text</h1>
         break;
     case "h2":
         <h2
@@ -16,7 +16,7 @@
             dir="@Dir"
             inert="@(!IsEnabled)"
             class="@Classes"
-            style="@FrameStyle">@Text</h2>
+            style="@TypeStyle()">@Text</h2>
         break;
     case "h3":
         <h3
@@ -24,7 +24,7 @@
             dir="@Dir"
             inert="@(!IsEnabled)"
             class="@Classes"
-            style="@FrameStyle">@Text</h3>
+            style="@TypeStyle()">@Text</h3>
         break;
     case "h4":
         <h4
@@ -32,7 +32,7 @@
             dir="@Dir"
             inert="@(!IsEnabled)"
             class="@Classes"
-            style="@FrameStyle">@Text</h4>
+            style="@TypeStyle()">@Text</h4>
         break;
     case "h5":
         <h5
@@ -40,7 +40,7 @@
             dir="@Dir"
             inert="@(!IsEnabled)"
             class="@Classes"
-            style="@FrameStyle">@Text</h5>
+            style="@TypeStyle()">@Text</h5>
         break;
     case "h6":
         <h6
@@ -48,7 +48,7 @@
             dir="@Dir"
             inert="@(!IsEnabled)"
             class="@Classes"
-            style="@FrameStyle">@Text</h6>
+            style="@TypeStyle()">@Text</h6>
         break;
     default:
         <p
@@ -56,12 +56,31 @@
             dir="@Dir"
             inert="@(!IsEnabled)"
             class="@Classes"
-            style="@FrameStyle">@Text</p>
+            style="@TypeStyle()">@Text</p>
         break;
 }
 
 @code {
-    private string Classes => LabelClasses.Build(Horizontal, Vertical, Heading, Class);
+    private string Classes => LabelClasses.Build(
+        Horizontal,
+        Vertical,
+        Heading,
+        Class,
+        FontSize is not null,
+        TextStyle.HasColor(TextColor));
+
+    private string? TypeStyle()
+    {
+        return TextStyle.Paint(
+            FrameStyle,
+            TextColor,
+            FontFamily,
+            FontSize,
+            FontAttributes,
+            CharacterSpacing,
+            TextTransform,
+            null);
+    }
 
     /// <summary>
     /// Text drawn by the label.
@@ -74,4 +93,40 @@
     /// </summary>
     [Parameter]
     public int? Heading { get; set; }
+
+    /// <summary>
+    /// Color of the text. A CSS color. Leave unset and the text keeps the theme foreground.
+    /// </summary>
+    [Parameter]
+    public string? TextColor { get; set; }
+
+    /// <summary>
+    /// CSS font-family list. Leave unset and the label keeps its family.
+    /// </summary>
+    [Parameter]
+    public string? FontFamily { get; set; }
+
+    /// <summary>
+    /// Size of the text, in pixels. Leave unset and the label keeps its size class. A heading keeps its weight.
+    /// </summary>
+    [Parameter]
+    public double? FontSize { get; set; }
+
+    /// <summary>
+    /// Weight and style of the text. Leave unset and the label keeps its weight.
+    /// </summary>
+    [Parameter]
+    public FontAttributes? FontAttributes { get; set; }
+
+    /// <summary>
+    /// Extra space between characters, in pixels.
+    /// </summary>
+    [Parameter]
+    public double? CharacterSpacing { get; set; }
+
+    /// <summary>
+    /// Letter case. Leave unset and the text stays as written.
+    /// </summary>
+    [Parameter]
+    public TextTransform? TextTransform { get; set; }
 }

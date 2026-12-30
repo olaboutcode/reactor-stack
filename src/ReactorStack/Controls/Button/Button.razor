@@ -5,8 +5,8 @@
     dir="@Dir"
     type="button"
     disabled="@(!IsEnabled)"
-    class="@ButtonClasses.Build(Horizontal, Vertical, Class)"
-    style="@FrameStyle"
+    class="@ButtonClasses.Build(Horizontal, Vertical, Class, FontSize is not null, TextStyle.HasColor(TextColor))"
+    style="@TypeStyle()"
     @onclick="OnClicked">
     @if (string.IsNullOrWhiteSpace(Text))
     {
@@ -36,4 +36,53 @@
     /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
+    /// Color of the label. A CSS color. Leave unset and the label stays on the primary foreground. The fill stays primary.
+    /// </summary>
+    [Parameter]
+    public string? TextColor { get; set; }
+
+    /// <summary>
+    /// CSS font-family list. Leave unset and the button keeps its family.
+    /// </summary>
+    [Parameter]
+    public string? FontFamily { get; set; }
+
+    /// <summary>
+    /// Size of the label, in pixels. Leave unset and the button keeps its size class.
+    /// </summary>
+    [Parameter]
+    public double? FontSize { get; set; }
+
+    /// <summary>
+    /// Weight and style of the label. Leave unset and the button keeps its weight.
+    /// </summary>
+    [Parameter]
+    public FontAttributes? FontAttributes { get; set; }
+
+    /// <summary>
+    /// Extra space between characters, in pixels.
+    /// </summary>
+    [Parameter]
+    public double? CharacterSpacing { get; set; }
+
+    /// <summary>
+    /// Letter case. Leave unset and the label stays as written.
+    /// </summary>
+    [Parameter]
+    public TextTransform? TextTransform { get; set; }
+
+    private string? TypeStyle()
+    {
+        return TextStyle.Paint(
+            FrameStyle,
+            TextColor,
+            FontFamily,
+            FontSize,
+            FontAttributes,
+            CharacterSpacing,
+            TextTransform,
+            null);
+    }
 }

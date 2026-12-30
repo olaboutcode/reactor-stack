@@ -7,7 +7,12 @@ namespace ReactorStack.Controls.Button;
 /// </summary>
 internal static class ButtonClasses
 {
-    public static string Build(LayoutOptions horizontal, LayoutOptions vertical, string? extra)
+    public static string Build(
+        LayoutOptions horizontal,
+        LayoutOptions vertical,
+        string? extra,
+        bool sized = false,
+        bool colored = false)
     {
         string?[] parts =
         [
@@ -20,9 +25,9 @@ internal static class ButtonClasses
             "bg-[hsl(var(--primary))]",
             "px-[var(--spacing-md)]",
             "py-[var(--spacing-sm)]",
-            "text-sm",
+            sized ? null : "text-sm",
             "font-medium",
-            "text-[hsl(var(--primary-foreground))]",
+            colored ? null : "text-[hsl(var(--primary-foreground))]",
             "hover:opacity-90",
             "disabled:cursor-not-allowed",
             "disabled:opacity-50",

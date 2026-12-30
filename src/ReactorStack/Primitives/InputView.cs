@@ -36,4 +36,46 @@ public abstract class InputView : View
     /// </summary>
     [Parameter]
     public EventCallback<TextChangedEventArgs> OnTextChanged { get; set; }
+
+    /// <summary>
+    /// Color of the text. A CSS color. Leave unset and the text keeps the theme foreground.
+    /// </summary>
+    [Parameter]
+    public string? TextColor { get; set; }
+
+    /// <summary>
+    /// CSS font-family list. Leave unset and the control keeps its family.
+    /// </summary>
+    [Parameter]
+    public string? FontFamily { get; set; }
+
+    /// <summary>
+    /// Size of the text, in pixels. Leave unset and the control keeps its size class.
+    /// </summary>
+    [Parameter]
+    public double? FontSize { get; set; }
+
+    /// <summary>
+    /// Weight and style of the text. Leave unset and the control keeps its weight.
+    /// </summary>
+    [Parameter]
+    public FontAttributes? FontAttributes { get; set; }
+
+    /// <summary>
+    /// Extra space between characters, in pixels.
+    /// </summary>
+    [Parameter]
+    public double? CharacterSpacing { get; set; }
+
+    /// <summary>
+    /// Letter case. Leave unset and the text stays as written.
+    /// </summary>
+    [Parameter]
+    public TextTransform? TextTransform { get; set; }
+
+    /// <summary>
+    /// Color of the placeholder. A CSS color. Leave unset and the placeholder stays muted.
+    /// </summary>
+    [Parameter]
+    public string? PlaceholderColor { get; set; }
 }

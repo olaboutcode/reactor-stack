@@ -7,7 +7,13 @@ namespace ReactorStack.Controls.Label;
 /// </summary>
 internal static class LabelClasses
 {
-    public static string Build(LayoutOptions horizontal, LayoutOptions vertical, int? heading, string? extra)
+    public static string Build(
+        LayoutOptions horizontal,
+        LayoutOptions vertical,
+        int? heading,
+        string? extra,
+        bool sized = false,
+        bool colored = false)
     {
         _ = Tag(heading);
         string?[] parts =
@@ -20,8 +26,8 @@ internal static class LabelClasses
             "m-0",
             "whitespace-pre-wrap",
             "break-words",
-            Type(heading),
-            "text-[hsl(var(--foreground))]",
+            Type(heading, sized),
+            colored ? null : "text-[hsl(var(--foreground))]",
             string.IsNullOrWhiteSpace(extra) ? null : extra.Trim(),
         ];
         return string.Join(' ', parts.OfType<string>());
@@ -34,15 +40,15 @@ internal static class LabelClasses
         _ => throw new ArgumentOutOfRangeException(nameof(heading), heading, "Heading level is 1 through 6."),
     };
 
-    private static string Type(int? heading) => heading switch
+    private static string? Type(int? heading, bool sized) => heading switch
     {
-        null => "text-base",
-        1 => "text-3xl font-semibold tracking-tight",
-        2 => "text-2xl font-semibold tracking-tight",
-        3 => "text-xl font-semibold",
-        4 => "text-lg font-medium",
-        5 => "text-base font-medium",
-        6 => "text-sm font-medium",
+        null => sized ? null : "text-base",
+        1 => sized ? "font-semibold tracking-tight" : "text-3xl font-semibold tracking-tight",
+        2 => sized ? "font-semibold tracking-tight" : "text-2xl font-semibold tracking-tight",
+        3 => sized ? "font-semibold" : "text-xl font-semibold",
+        4 => sized ? "font-medium" : "text-lg font-medium",
+        5 => sized ? "font-medium" : "text-base font-medium",
+        6 => sized ? "font-medium" : "text-sm font-medium",
         _ => throw new ArgumentOutOfRangeException(nameof(heading), heading, "Heading level is 1 through 6."),
     };
 

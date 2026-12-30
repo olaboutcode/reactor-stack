@@ -8,7 +8,7 @@
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="1" Text="DatePicker" />
-            <Label Text="A date picker. Date is the selected day. Null means none. MinimumDate and MaximumDate are the optional bounds. OnDateSelected reports the next day. The closed control shows the selected day, or a prompt when Date is null. The dropped view is a calendar. Choosing an allowed day closes it. IsEnabled false disables it." />
+            <Label Text="A date picker. Date is the selected day. Null means none. MinimumDate and MaximumDate are the optional bounds. OnDateSelected reports the next day. The closed control shows the selected day, or a prompt when Date is null. TextColor colors the selected day. The empty prompt stays muted. FontFamily, FontSize, FontAttributes, and CharacterSpacing style the field. There is no TextTransform. The dropped view is a calendar. Choosing an allowed day closes it. IsEnabled false disables it." />
             <Label id="date" Text="@("Date " + Shown(_date))" />
             <Label id="changes" Text="@("Changes " + _changes)" />
         </VStack>
@@ -40,6 +40,17 @@
                 <DatePicker Date="@_picked" Center />
                 <DatePicker Date="@_picked" HFill VEnd />
             </Grid>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Type" />
+            <DatePicker id="prompt-ink" TextColor="#b45309" />
+            <DatePicker id="value-ink" Date="@_picked" TextColor="#b45309" />
+            <DatePicker id="family" Date="@_picked" FontFamily="Georgia, serif" />
+            <DatePicker id="type-size" Date="@_picked" FontSize="22" />
+            <DatePicker id="bold" Date="@_picked" FontAttributes="FontAttributes.Bold" />
+            <DatePicker id="italic" Date="@_picked" FontAttributes="FontAttributes.Italic" />
+            <DatePicker id="spaced" Date="@_picked" CharacterSpacing="3" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">

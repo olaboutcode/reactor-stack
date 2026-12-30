@@ -7,8 +7,8 @@
     step="@TimePickerClasses.Step(Time)"
     value="@TimePickerClasses.Shown(Time)"
     disabled="@(!IsEnabled)"
-    class="@TimePickerClasses.Build(Horizontal, Vertical, Class)"
-    style="@FrameStyle"
+    class="@TimePickerClasses.Build(Horizontal, Vertical, Class, FontSize is not null, TextStyle.HasColor(TextColor))"
+    style="@TypeStyle()"
     @onchange="HandleChange" />
 
 @code {
@@ -23,6 +23,38 @@
     /// </summary>
     [Parameter]
     public EventCallback<TimeSpan?> OnTimeSelected { get; set; }
+
+    /// <summary>
+    /// Color of the time. A CSS color. Leave unset and the time keeps the theme foreground.
+    /// </summary>
+    [Parameter]
+    public string? TextColor { get; set; }
+
+    /// <summary>
+    /// CSS font-family list. Leave unset and the field keeps its family.
+    /// </summary>
+    [Parameter]
+    public string? FontFamily { get; set; }
+
+    /// <summary>
+    /// Size of the time, in pixels. Leave unset and the field keeps its size class.
+    /// </summary>
+    [Parameter]
+    public double? FontSize { get; set; }
+
+    /// <summary>
+    /// Weight and style of the time. Leave unset and the field keeps its weight.
+    /// </summary>
+    [Parameter]
+    public FontAttributes? FontAttributes { get; set; }
+
+    /// <summary>
+    /// Extra space between characters, in pixels.
+    /// </summary>
+    [Parameter]
+    public double? CharacterSpacing { get; set; }
+
+    private string? TypeStyle() => TextStyle.Paint(FrameStyle, TextColor, FontFamily, FontSize, FontAttributes, CharacterSpacing, null, null);
 
     private Task HandleChange(ChangeEventArgs change)
     {
