@@ -172,7 +172,7 @@ Alignment is `HStart`, `HCenter`, `HEnd`, `HFill`, `VStart`, `VCenter`, `VEnd`, 
 
 `Dropdown` is a trigger and a dropped view. The trigger can be any content. The dropped view can be any content. It is at least as wide as the trigger, paints above the controls after it, and opens above the trigger when more room is there. Escape and a click outside close it. `IsEnabled` false does not open it. `Picker` is a `Dropdown` with a button and a list.
 
-`Picker` opens a list. The closed control shows the selected item, or `Title` when `SelectedIndex` is -1. The field is wide enough for its items. The list is at least as wide as the field. Each option fills the list. It opens above the field when more room is there. `ItemsSource` lists the choices. `SelectedIndex` is the choice, and -1 means none. `OnSelectedIndexChanged` reports the next index, and the parent updates `SelectedIndex`. Escape and a click outside close the list. An index below -1, or past the last item, is rejected. `IsEnabled` false disables it.
+`Picker` opens a list. The closed control shows the selected item, or `Title` when `SelectedIndex` is -1. The field is wide enough for its items. The list is at least as wide as the field. Each option fills the list. `ItemTemplate` draws each item. Leave it unset and the item text is shown. It opens above the field when more room is there. `ItemsSource` lists the choices. `SelectedIndex` is the choice, and -1 means none. `OnSelectedIndexChanged` reports the next index, and the parent updates `SelectedIndex`. Escape and a click outside close the list. An index below -1, or past the last item, is rejected. `IsEnabled` false disables it.
 
 ```razor
 <Dropdown HStart>
@@ -187,6 +187,15 @@ Alignment is `HStart`, `HCenter`, `HEnd`, `HFill`, `VStart`, `VCenter`, `VEnd`, 
 
 ```razor
 <Picker Title="Color" ItemsSource="@colors" SelectedIndex="@index" OnSelectedIndexChanged="Choose" />
+
+<Picker Title="Photo" ItemsSource="@photos" SelectedIndex="@photo" OnSelectedIndexChanged="ChoosePhoto" HStart>
+    <ItemTemplate Context="photo">
+        <span class="inline-flex items-center gap-[var(--spacing-sm)]">
+            <Image Source="@photo" Alt="@PhotoName(photo)" Width="2rem" Height="2rem" />
+            <span>@PhotoName(photo)</span>
+        </span>
+    </ItemTemplate>
+</Picker>
 ```
 
 `DatePicker` is a native date input. `Date` is the selected day. Null means none. `MinimumDate` and `MaximumDate` are the optional bounds. `OnDateSelected` reports the next day, and the parent updates `Date`. A day outside the bounds is shown at the nearest end. `MinimumDate` after `MaximumDate` is rejected. The browser formats the day. `IsEnabled` false disables it.

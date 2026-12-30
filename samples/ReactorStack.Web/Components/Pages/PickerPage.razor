@@ -7,7 +7,7 @@
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="1" Text="Picker" />
-            <Label Text="A picker. ItemsSource lists the choices. SelectedIndex is the choice. -1 means none. OnSelectedIndexChanged reports the next index. The closed control shows the selected item, or Title when nothing is selected. The list is painted by the component. The field is wide enough for its items. The list is at least as wide as the field. Each option fills the list. It opens above the field when more room is there. IsEnabled false disables it." />
+            <Label Text="A picker. ItemsSource lists the choices. SelectedIndex is the choice. -1 means none. OnSelectedIndexChanged reports the next index. The closed control shows the selected item, or Title when nothing is selected. ItemTemplate draws each item. Leave it unset and the item text is shown. The list is painted by the component. The field is wide enough for its items. The list is at least as wide as the field. Each option fills the list. It opens above the field when more room is there. IsEnabled false disables it." />
             <Label id="index" Text="@("Index " + _index)" />
             <Label id="changes" Text="@("Changes " + _changes)" />
         </VStack>
@@ -16,6 +16,19 @@
             <Label Heading="2" Text="Items" />
             <Picker id="color" Title="Color" ItemsSource="@_colors" SelectedIndex="@_index" OnSelectedIndexChanged="Choose" />
             <Picker id="plain" ItemsSource="@_colors" HStart />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Images" />
+            <Label id="photo" Text="@("Photo " + PhotoName(_photo))" />
+            <Picker id="photos" Title="Photo" ItemsSource="@_photos" SelectedIndex="@_photo" OnSelectedIndexChanged="ChoosePhoto" HStart>
+                <ItemTemplate Context="photo">
+                    <span class="inline-flex items-center gap-[var(--spacing-sm)]">
+                        <Image Source="@photo" Alt="@PhotoName(photo)" Width="2rem" Height="2rem" />
+                        <span>@PhotoName(photo)</span>
+                    </span>
+                </ItemTemplate>
+            </Picker>
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
@@ -49,7 +62,9 @@
 @code {
     private static readonly string[] _colors = ["Red", "Green", "Blue"];
     private static readonly string[] _sizes = ["Small", "Large"];
+    private static readonly string[] _photos = ["picker-dawn.svg", "picker-leaf.svg", "picker-tide.svg"];
     private int _index = -1;
+    private int _photo;
     private int _changes;
     private int _blocked;
 
@@ -59,6 +74,22 @@
         _changes++;
         return Task.CompletedTask;
     }
+
+    private Task ChoosePhoto(int index)
+    {
+        _photo = index;
+        return Task.CompletedTask;
+    }
+
+    private static string PhotoName(string source) => source switch
+    {
+        "picker-dawn.svg" => "Dawn",
+        "picker-leaf.svg" => "Leaf",
+        "picker-tide.svg" => "Tide",
+        _ => source,
+    };
+
+    private static string PhotoName(int index) => index >= 0 && index < _photos.Length ? PhotoName(_photos[index]) : "None";
 
     private Task Blocked(int index)
     {

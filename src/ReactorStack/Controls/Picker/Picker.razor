@@ -34,15 +34,39 @@
             @onclick="click => OnClick(menu, click)"
             @onkeydown="key => OnKey(menu, key)">
             <span class="grid min-w-0">
-                @foreach (var item in Items)
+                @if (ItemTemplate is null)
                 {
-                    <span class="@PickerClasses.Sizer" aria-hidden="true">@item</span>
+                    @foreach (var item in Items)
+                    {
+                        <span class="@PickerClasses.Sizer" aria-hidden="true">@item</span>
+                    }
+                    @if (Caption.Length > 0)
+                    {
+                        <span class="@PickerClasses.Sizer" aria-hidden="true">@Caption</span>
+                    }
+                    <span class="@PickerClasses.Ink(Prompt)">@Caption</span>
                 }
-                @if (Caption.Length > 0)
+                else
                 {
-                    <span class="@PickerClasses.Sizer" aria-hidden="true">@Caption</span>
+                    @foreach (var item in Items)
+                    {
+                        <span class="@PickerClasses.Sizer" aria-hidden="true">@ItemTemplate(item)</span>
+                    }
+                    @if (Prompt && Caption.Length > 0)
+                    {
+                        <span class="@PickerClasses.Sizer" aria-hidden="true">@Caption</span>
+                    }
+                    <span class="@PickerClasses.Ink(Prompt)">
+                        @if (Prompt)
+                        {
+                            @Caption
+                        }
+                        else
+                        {
+                            @ItemTemplate(Items[ShownIndex])
+                        }
+                    </span>
                 }
-                <span class="@PickerClasses.Ink(Prompt)">@Caption</span>
             </span>
             <svg viewBox="0 0 24 24" class="@PickerClasses.Chevron(menu.IsOpen)" aria-hidden="true">
                 <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -69,7 +93,14 @@
                             </svg>
                         }
                     </span>
-                    <span class="min-w-0 truncate">@Items[option]</span>
+                    @if (ItemTemplate is null)
+                    {
+                        <span class="min-w-0 truncate">@Items[option]</span>
+                    }
+                    else
+                    {
+                        @ItemTemplate(Items[option])
+                    }
                 </button>
             }
         </div>
@@ -86,6 +117,15 @@
 
     private string Caption => PickerClasses.Text(SelectedIndex, Items, Title);
 
+    private int ShownIndex
+    {
+        get
+        {
+            _ = Caption;
+            return SelectedIndex;
+        }
+    }
+
     private int Highlight => Items.Count == 0 ? -1 : Math.Clamp(_highlight, 0, Items.Count - 1);
 
     /// <summary>
@@ -93,6 +133,12 @@
     /// </summary>
     [Parameter]
     public IReadOnlyList<string>? ItemsSource { get; set; }
+
+    /// <summary>
+    /// View for one item. The context is the item text. Leave unset and the item text is shown.
+    /// </summary>
+    [Parameter]
+    public RenderFragment<string>? ItemTemplate { get; set; }
 
     /// <summary>
     /// Index of the selected item. The default is -1, which selects nothing.
