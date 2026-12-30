@@ -5,7 +5,7 @@
     dir="@Dir"
     type="button"
     disabled="@(!IsEnabled)"
-    class="@ButtonClasses.Build(Horizontal, Vertical, Class, FontSize is not null, TextStyle.HasColor(TextColor))"
+    class="@ButtonClasses.Build(Horizontal, Vertical, Class, FontSize is not null, TextStyle.HasColor(TextColor), Padding)"
     style="@TypeStyle()"
     @onclick="OnClicked">
     @if (string.IsNullOrWhiteSpace(Text))
@@ -73,16 +73,42 @@
     [Parameter]
     public TextTransform? TextTransform { get; set; }
 
+    /// <summary>
+    /// Corner radius, in pixels. Leave unset and the button keeps --radius.
+    /// </summary>
+    [Parameter]
+    public double? CornerRadius { get; set; }
+
+    /// <summary>
+    /// Border width, in pixels. Leave unset and the button has no border.
+    /// </summary>
+    [Parameter]
+    public double? BorderWidth { get; set; }
+
+    /// <summary>
+    /// Border color. A CSS color. Leave unset, when the width is set, and the border reads the theme border.
+    /// </summary>
+    [Parameter]
+    public string? BorderColor { get; set; }
+
+    /// <summary>
+    /// Padding on every side. Leave unset and the button keeps the theme inset.
+    /// </summary>
+    [Parameter]
+    public LayoutSpacing? Padding { get; set; }
+
     private string? TypeStyle()
     {
-        return TextStyle.Paint(
-            FrameStyle,
-            TextColor,
-            FontFamily,
-            FontSize,
-            FontAttributes,
-            CharacterSpacing,
-            TextTransform,
-            null);
+        return Frame.Join(
+            TextStyle.Paint(
+                FrameStyle,
+                TextColor,
+                FontFamily,
+                FontSize,
+                FontAttributes,
+                CharacterSpacing,
+                TextTransform,
+                null),
+            Chrome.Style(CornerRadius, BorderWidth, BorderColor));
     }
 }

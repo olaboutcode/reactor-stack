@@ -8,7 +8,12 @@ namespace ReactorStack.Controls.ImageButton;
 /// </summary>
 internal static class ImageButtonClasses
 {
-    public static string Build(LayoutOptions horizontal, LayoutOptions vertical, string? alt, string? extra)
+    public static string Build(
+        LayoutOptions horizontal,
+        LayoutOptions vertical,
+        string? alt,
+        string? extra,
+        LayoutSpacing? padding = null)
     {
         _ = ImageClasses.Alt(alt);
         string?[] parts =
@@ -21,7 +26,7 @@ internal static class ImageButtonClasses
             "overflow-hidden",
             "border-0",
             "bg-transparent",
-            "p-0",
+            Chrome.Inset(padding) ?? "p-0",
             "min-w-0",
             "max-w-full",
             horizontal.Alignment == LayoutAlignment.Fill ? "w-full" : "w-fit",

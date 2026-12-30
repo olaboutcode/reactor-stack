@@ -7,7 +7,7 @@
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="1" Text="Button" />
-            <Label Text="Text labels the button. Child content labels it when Text is unset. The theme paints the button. TextColor replaces the primary foreground and the fill stays primary. FontFamily, FontSize, FontAttributes, CharacterSpacing, and TextTransform style the label. OnClicked runs on click. IsEnabled false disables it." />
+            <Label Text="Text labels the button. Child content labels it when Text is unset. The theme paints the button. TextColor replaces the primary foreground and the fill stays primary. FontFamily, FontSize, FontAttributes, CharacterSpacing, and TextTransform style the label. CornerRadius, BorderWidth, BorderColor, and Padding set the chrome. Unset keeps the theme radius and inset, and draws no border. OnClicked runs on click. IsEnabled false disables it." />
             <Label id="clicks" Text="@("Clicks " + _clicks)" />
         </VStack>
 
@@ -54,6 +54,18 @@
             <Button id="plain" Text="Plain" FontAttributes="FontAttributes.None" />
             <Button id="spaced" Text="Spaced" CharacterSpacing="3" />
             <Button id="upper" Text="Upper" TextTransform="TextTransform.Uppercase" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Chrome" />
+            <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
+                <Button id="round" Text="Round" CornerRadius="16" />
+                <Button id="square" Text="Square" CornerRadius="0" />
+                <Button id="edge" Text="Edge" BorderWidth="2" />
+                <Button id="ink-edge" Text="Ink" BorderWidth="2" BorderColor="#b45309" />
+                <Button id="roomy" Text="Roomy" Padding="LayoutSpacing.Lg" />
+                <Button id="flush" Text="Flush" Padding="LayoutSpacing.None" />
+            </div>
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">

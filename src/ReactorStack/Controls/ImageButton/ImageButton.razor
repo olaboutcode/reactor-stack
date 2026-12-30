@@ -8,7 +8,7 @@
     aria-label="@ImageClasses.Alt(Alt)"
     disabled="@(!IsEnabled)"
     class="@Classes"
-    style="@FrameStyle"
+    style="@ChromeStyle()"
     @onclick="OnClicked">
     <img
         src="@ImageClasses.Url(Source)"
@@ -17,7 +17,9 @@
 </button>
 
 @code {
-    private string Classes => ImageButtonClasses.Build(Horizontal, Vertical, Alt, Class);
+    private string Classes => ImageButtonClasses.Build(Horizontal, Vertical, Alt, Class, Padding);
+
+    private string? ChromeStyle() => Frame.Join(FrameStyle, Chrome.Style(CornerRadius, BorderWidth, BorderColor));
 
     /// <summary>
     /// Address of the picture. A URL.
@@ -43,4 +45,28 @@
     /// </summary>
     [Parameter]
     public EventCallback<MouseEventArgs> OnClicked { get; set; }
+
+    /// <summary>
+    /// Corner radius, in pixels. Leave unset and the corners stay square.
+    /// </summary>
+    [Parameter]
+    public double? CornerRadius { get; set; }
+
+    /// <summary>
+    /// Border width, in pixels. Leave unset and the button has no border.
+    /// </summary>
+    [Parameter]
+    public double? BorderWidth { get; set; }
+
+    /// <summary>
+    /// Border color. A CSS color. Leave unset, when the width is set, and the border reads the theme border.
+    /// </summary>
+    [Parameter]
+    public string? BorderColor { get; set; }
+
+    /// <summary>
+    /// Padding on every side. Leave unset and the button has no inset.
+    /// </summary>
+    [Parameter]
+    public LayoutSpacing? Padding { get; set; }
 }

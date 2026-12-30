@@ -12,8 +12,10 @@ internal static class ButtonClasses
         LayoutOptions vertical,
         string? extra,
         bool sized = false,
-        bool colored = false)
+        bool colored = false,
+        LayoutSpacing? padding = null)
     {
+        var inset = Chrome.Inset(padding);
         string?[] parts =
         [
             Place("justify-self", horizontal),
@@ -23,8 +25,9 @@ internal static class ButtonClasses
             "justify-center",
             "rounded-[var(--radius)]",
             "bg-[hsl(var(--primary))]",
-            "px-[var(--spacing-md)]",
-            "py-[var(--spacing-sm)]",
+            inset is null ? "px-[var(--spacing-md)]" : null,
+            inset is null ? "py-[var(--spacing-sm)]" : null,
+            inset,
             sized ? null : "text-sm",
             "font-medium",
             colored ? null : "text-[hsl(var(--primary-foreground))]",

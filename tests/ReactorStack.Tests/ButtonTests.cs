@@ -23,4 +23,26 @@ public sealed class ButtonTests
         Assert.StartsWith("justify-self-center self-end ", classes);
         Assert.EndsWith("w-full", classes);
     }
+
+    [Fact]
+    public void Padding_replaces_the_theme_inset()
+    {
+        var roomy = ButtonClasses.Build(
+            LayoutOptions.Fill,
+            LayoutOptions.Fill,
+            null,
+            padding: LayoutSpacing.Lg);
+        var flush = ButtonClasses.Build(
+            LayoutOptions.Fill,
+            LayoutOptions.Fill,
+            null,
+            padding: LayoutSpacing.None);
+
+        Assert.Contains(" p-[var(--spacing-lg)] ", $" {roomy} ");
+        Assert.DoesNotContain("px-[var(--spacing-md)]", roomy);
+        Assert.DoesNotContain("py-[var(--spacing-sm)]", roomy);
+        Assert.Contains(" p-0 ", $" {flush} ");
+        Assert.DoesNotContain("px-[var(--spacing-md)]", flush);
+        Assert.DoesNotContain("py-[var(--spacing-sm)]", flush);
+    }
 }

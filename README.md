@@ -90,7 +90,7 @@ Alignment is `HStart`, `HCenter`, `HEnd`, `HFill`, `VStart`, `VCenter`, `VEnd`, 
 </Border>
 ```
 
-`Button` is a button. `Text` is the label. Child content is the label when `Text` is unset. `OnClicked` runs on click. The theme paints the button. `TextColor` replaces the primary foreground and the fill stays primary. `FontFamily`, `FontSize`, `FontAttributes`, `CharacterSpacing`, and `TextTransform` style the label. `IsEnabled` false disables it.
+`Button` is a button. `Text` is the label. Child content is the label when `Text` is unset. `OnClicked` runs on click. The theme paints the button. `TextColor` replaces the primary foreground and the fill stays primary. `FontFamily`, `FontSize`, `FontAttributes`, `CharacterSpacing`, and `TextTransform` style the label. `CornerRadius` is a number of pixels. Unset keeps `--radius`. `BorderWidth` is a number of pixels. Unset draws no border. When `BorderWidth` is set and `BorderColor` is unset, the border reads the theme border. `BorderColor` is a CSS color. `Padding` is a theme spacing step on every side. Unset keeps the theme inset. A negative radius or width, a value that is not finite, or a border color that is not a CSS color is rejected. `IsEnabled` false disables it.
 
 ```razor
 <Button Text="Save" OnClicked="Save" />
@@ -128,7 +128,7 @@ Alignment is `HStart`, `HCenter`, `HEnd`, `HFill`, `VStart`, `VCenter`, `VEnd`, 
 <Image Source="mark.svg" Alt="Mark" Aspect="Aspect.AspectFill" Width="12rem" Height="8rem" />
 ```
 
-`ImageButton` is a button that shows `Source`, a URL. `Alt` is required and is the accessible name. `Aspect` matches `Image`. `OnClicked` runs on click. A missing `Alt` is rejected. `IsEnabled` false disables the button.
+`ImageButton` is a button that shows `Source`, a URL. `Alt` is required and is the accessible name. `Aspect` matches `Image`. `OnClicked` runs on click. A missing `Alt` is rejected. `CornerRadius` is a number of pixels. Unset keeps square corners. `BorderWidth` is a number of pixels. Unset draws no border. When `BorderWidth` is set and `BorderColor` is unset, the border reads the theme border. `BorderColor` is a CSS color. `Padding` is a theme spacing step on every side. Unset keeps no inset. A negative radius or width, a value that is not finite, or a border color that is not a CSS color is rejected. `IsEnabled` false disables the button.
 
 ```razor
 <ImageButton Source="mark.svg" Alt="Mark" OnClicked="Open" />

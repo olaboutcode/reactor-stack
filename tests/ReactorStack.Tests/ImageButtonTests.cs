@@ -54,5 +54,26 @@ public sealed class ImageButtonTests
         Assert.Equal("alt", error.ParamName);
     }
 
+    [Fact]
+    public void Padding_replaces_the_empty_inset()
+    {
+        var roomy = ImageButtonClasses.Build(
+            LayoutOptions.Fill,
+            LayoutOptions.Fill,
+            "Mark",
+            null,
+            LayoutSpacing.Md);
+        var flush = ImageButtonClasses.Build(
+            LayoutOptions.Fill,
+            LayoutOptions.Fill,
+            "Mark",
+            null,
+            LayoutSpacing.None);
+
+        Assert.Contains(" p-[var(--spacing-md)] ", $" {roomy} ");
+        Assert.DoesNotContain(" p-0 ", $" {roomy} ");
+        Assert.Contains(" p-0 ", $" {flush} ");
+    }
+
     private static string Fit(string classes) => classes.Split(' ')[^1];
 }
