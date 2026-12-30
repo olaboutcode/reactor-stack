@@ -1,0 +1,647 @@
+@typeparam TItem
+@typeparam TGroup
+@using System.Collections
+@using Microsoft.JSInterop
+@using ReactorStack.Layout.ScrollView
+@inherits ReactorStack.Primitives.View
+@implements IAsyncDisposable
+
+<div @attributes="AdditionalAttributes" dir="@Dir" inert="@(!IsEnabled)" class="@FrameClass" style="@FrameStyle">
+    <div @ref="_port"
+         tabindex="0"
+         role="@_role"
+         data-axis="@_axis"
+         aria-multiselectable="@(_multi ? "true" : null)"
+         class="@_portClass"
+         @onkeydown="OnKey">
+        <div class="@_stackClass" style="@_stackStyle">
+            @if (Header is not null)
+            {
+                <div role="presentation">@Header</div>
+            }
+            @if (_sheet.IsEmpty)
+            {
+                <div class="@CollectionViewClasses.Empty">@EmptyView</div>
+            }
+            else
+            {
+                @foreach (var section in _sheet.Sections)
+                {
+                    <section class="@_sectionClass">
+                        @if (section.HasGroup && GroupHeaderTemplate is not null)
+                        {
+                            <div class="@CollectionViewClasses.GroupText" role="presentation">@GroupHeaderTemplate(section.Group!)</div>
+                        }
+                        <div class="@_itemsClass" style="@_itemsStyle">
+                            @for (var index = 0; index < section.Items.Count; index++)
+                            {
+                                var itemIndex = index;
+                                var sectionIndex = section.Index;
+                                var item = section.Items[itemIndex];
+                                <div @key="@($"{sectionIndex}:{itemIndex}")"
+                                     data-item
+                                     role="@_itemRole"
+                                     aria-selected="@AriaSelected(item)"
+                                     draggable="@CanDrag(sectionIndex)"
+                                     class="@CollectionViewClasses.Item(IsSelected(item), _selects, SnapPointsType, SnapPointsAlignment)"
+                                     @onclick="() => ClickAsync(item, sectionIndex, itemIndex)"
+                                     @ondragstart="() => StartDrag(sectionIndex, itemIndex)"
+                                     @ondragover:preventDefault="true"
+                                     @ondrop="() => DropAsync(sectionIndex, itemIndex)"
+                                     @ondrop:preventDefault="true"
+                                     @ondragend="EndDrag">
+                                    @if (ItemTemplate is not null)
+                                    {
+                                        @ItemTemplate(item)
+                                    }
+                                    else
+                                    {
+                                        @CollectionSource.Text(item)
+                                    }
+                                </div>
+                            }
+                        </div>
+                        @if (section.HasGroup && GroupFooterTemplate is not null)
+                        {
+                            <div class="@CollectionViewClasses.GroupText" role="presentation">@GroupFooterTemplate(section.Group!)</div>
+                        }
+                    </section>
+                }
+            }
+            @if (Footer is not null)
+            {
+                <div role="presentation">@Footer</div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private DotNetObjectReference<CollectionView<TItem, TGroup>>? _self;
+    private ElementReference _port;
+    private IJSObjectReference? _module;
+    private CollectionSheet<TItem, TGroup> _sheet = CollectionSheet<TItem, TGroup>.Empty;
+    private string _role = "list";
+    private string _itemRole = "listitem";
+    private string _axis = "y";
+    private string _portClass = "";
+    private string _stackClass = "";
+    private string _sectionClass = "";
+    private string _itemsClass = "";
+    private string? _stackStyle;
+    private string? _itemsStyle;
+    private bool _selects;
+    private bool _multi;
+    private bool _ready;
+    private bool _adjust;
+    private bool _shift;
+    private bool _armed = true;
+    private bool _suppressClick;
+    private int _count;
+    private int _armedCount = -1;
+    private int _focus = -1;
+    private int _dragSection = -1;
+    private int _dragIndex = -1;
+    private double _lastTop;
+    private double _lastLeft;
+    private double _lastHeight;
+    private double _lastWidth;
+    private double _snapTop;
+    private double _snapLeft;
+    private double _snapHeight;
+    private double _snapWidth;
+
+    /// <summary>
+    /// The items. When <see cref="IsGrouped"/> is false, each value is a <typeparamref name="TItem"/>.
+    /// When it is true, each value is a <typeparamref name="TGroup"/> and that group enumerates its items.
+    /// Set <typeparamref name="TGroup"/> to <see cref="object"/> when the list is not grouped.
+    /// </summary>
+    [Parameter]
+    public IEnumerable? ItemsSource { get; set; }
+
+    /// <summary>
+    /// Draws one item. Unset shows the item text.
+    /// </summary>
+    [Parameter]
+    public RenderFragment<TItem>? ItemTemplate { get; set; }
+
+    /// <summary>
+    /// Content shown when the source has no items.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? EmptyView { get; set; }
+
+    /// <summary>
+    /// Content before the items.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? Header { get; set; }
+
+    /// <summary>
+    /// Content after the items.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? Footer { get; set; }
+
+    /// <summary>
+    /// How the items are arranged. The default is <see cref="ItemsLayout.VerticalList"/>.
+    /// </summary>
+    [Parameter]
+    public ItemsLayout ItemsLayout { get; set; } = ItemsLayout.VerticalList;
+
+    /// <summary>
+    /// Column count of a vertical grid, or row count of a horizontal grid. A list ignores it. The default is 1.
+    /// </summary>
+    [Parameter]
+    public int Span { get; set; } = 1;
+
+    /// <summary>
+    /// Gap between items on a list, in pixels. The default is 0.
+    /// </summary>
+    [Parameter]
+    public double ItemSpacing { get; set; }
+
+    /// <summary>
+    /// Gap between columns on a grid, in pixels. The default is 0.
+    /// </summary>
+    [Parameter]
+    public double HorizontalItemSpacing { get; set; }
+
+    /// <summary>
+    /// Gap between rows on a grid, in pixels. The default is 0.
+    /// </summary>
+    [Parameter]
+    public double VerticalItemSpacing { get; set; }
+
+    /// <summary>
+    /// How the scroll settles. The default is <see cref="SnapPointsType.None"/>.
+    /// </summary>
+    [Parameter]
+    public SnapPointsType SnapPointsType { get; set; } = SnapPointsType.None;
+
+    /// <summary>
+    /// Which edge an item snaps to. The default is <see cref="SnapPointsAlignment.Start"/>.
+    /// </summary>
+    [Parameter]
+    public SnapPointsAlignment SnapPointsAlignment { get; set; } = SnapPointsAlignment.Start;
+
+    /// <summary>
+    /// When the horizontal bar is visible. The default is <see cref="ScrollBarVisibility.Default"/>.
+    /// </summary>
+    [Parameter]
+    public ScrollBarVisibility HorizontalScrollBarVisibility { get; set; } = ScrollBarVisibility.Default;
+
+    /// <summary>
+    /// When the vertical bar is visible. The default is <see cref="ScrollBarVisibility.Default"/>.
+    /// </summary>
+    [Parameter]
+    public ScrollBarVisibility VerticalScrollBarVisibility { get; set; } = ScrollBarVisibility.Default;
+
+    /// <summary>
+    /// How many items may remain past the viewport before <see cref="OnRemainingItemsThresholdReached"/> runs.
+    /// The default is -1, which never runs.
+    /// </summary>
+    [Parameter]
+    public int RemainingItemsThreshold { get; set; } = -1;
+
+    /// <summary>
+    /// Raised when the items left past the viewport are at or under <see cref="RemainingItemsThreshold"/>.
+    /// </summary>
+    [Parameter]
+    public EventCallback OnRemainingItemsThresholdReached { get; set; }
+
+    /// <summary>
+    /// Where the viewport stays when the items change. The default keeps the scroll offset.
+    /// </summary>
+    [Parameter]
+    public ItemsUpdatingScrollMode ItemsUpdatingScrollMode { get; set; } = ItemsUpdatingScrollMode.KeepScrollOffset;
+
+    /// <summary>
+    /// How many items can be selected. The default is <see cref="SelectionMode.None"/>.
+    /// </summary>
+    [Parameter]
+    public SelectionMode SelectionMode { get; set; } = SelectionMode.None;
+
+    /// <summary>
+    /// The selected item when <see cref="SelectionMode"/> is <see cref="SelectionMode.Single"/>.
+    /// </summary>
+    [Parameter]
+    public TItem? SelectedItem { get; set; }
+
+    /// <summary>
+    /// The selected items when <see cref="SelectionMode"/> is <see cref="SelectionMode.Multiple"/>.
+    /// </summary>
+    [Parameter]
+    public IEnumerable<TItem>? SelectedItems { get; set; }
+
+    /// <summary>
+    /// Raised with the previous and current items.
+    /// </summary>
+    [Parameter]
+    public EventCallback<SelectionChangedEventArgs<TItem>> OnSelectionChanged { get; set; }
+
+    /// <summary>
+    /// Raised with the one selected item.
+    /// </summary>
+    [Parameter]
+    public EventCallback<TItem> OnSelected { get; set; }
+
+    /// <summary>
+    /// Raised with the selected items.
+    /// </summary>
+    [Parameter]
+    public EventCallback<IReadOnlyList<TItem>> OnSelectedMany { get; set; }
+
+    /// <summary>
+    /// When true, <see cref="ItemsSource"/> lists groups. Each group enumerates its items. The default is false.
+    /// </summary>
+    [Parameter]
+    public bool IsGrouped { get; set; }
+
+    /// <summary>
+    /// Draws a group before its items.
+    /// </summary>
+    [Parameter]
+    public RenderFragment<TGroup>? GroupHeaderTemplate { get; set; }
+
+    /// <summary>
+    /// Draws a group after its items.
+    /// </summary>
+    [Parameter]
+    public RenderFragment<TGroup>? GroupFooterTemplate { get; set; }
+
+    /// <summary>
+    /// When true, a drag moves an item if the source is a list. The default is false.
+    /// </summary>
+    [Parameter]
+    public bool CanReorderItems { get; set; }
+
+    /// <summary>
+    /// When true, a drag may move an item into another group. The default is false.
+    /// </summary>
+    [Parameter]
+    public bool CanMixGroups { get; set; }
+
+    /// <summary>
+    /// Raised after a drag moves an item.
+    /// </summary>
+    [Parameter]
+    public EventCallback OnReorderCompleted { get; set; }
+
+    [Inject]
+    private IJSRuntime Js { get; set; } = default!;
+
+    private string FrameClass => CollectionViewClasses.Frame(Horizontal, Vertical, Class);
+
+    /// <inheritdoc />
+    protected override void OnParametersSet()
+    {
+        CollectionViewClasses.Check(
+            ItemsLayout,
+            Span,
+            ItemSpacing,
+            HorizontalItemSpacing,
+            VerticalItemSpacing,
+            SnapPointsType,
+            SnapPointsAlignment,
+            HorizontalScrollBarVisibility,
+            VerticalScrollBarVisibility,
+            RemainingItemsThreshold,
+            ItemsUpdatingScrollMode,
+            SelectionMode);
+        var next = CollectionSource.Read<TItem, TGroup>(ItemsSource, IsGrouped);
+        NoteCount(next);
+        _sheet = next;
+        _count = next.ItemCount;
+        if (_focus >= _count)
+        {
+            _focus = _count == 0 ? -1 : _count - 1;
+        }
+
+        _role = CollectionViewClasses.Role(SelectionMode);
+        _itemRole = CollectionViewClasses.ItemRole(SelectionMode);
+        _axis = CollectionViewClasses.Axis(ItemsLayout);
+        _selects = SelectionMode != SelectionMode.None;
+        _multi = SelectionMode == SelectionMode.Multiple;
+        _portClass = CollectionViewClasses.Port(ItemsLayout, HorizontalScrollBarVisibility, VerticalScrollBarVisibility, SnapPointsType);
+        _stackClass = CollectionViewClasses.Stack(ItemsLayout);
+        _sectionClass = CollectionViewClasses.Section(ItemsLayout);
+        _itemsClass = CollectionViewClasses.Items(ItemsLayout);
+        _stackStyle = CollectionViewClasses.StackStyle(ItemsLayout, ItemSpacing, HorizontalItemSpacing, VerticalItemSpacing);
+        _itemsStyle = CollectionViewClasses.ItemsStyle(ItemsLayout, Span, ItemSpacing, HorizontalItemSpacing, VerticalItemSpacing);
+    }
+
+    /// <inheritdoc />
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await AttachAsync();
+        }
+
+        if (_adjust && _module is not null)
+        {
+            _adjust = false;
+            await ApplyAsync();
+        }
+    }
+
+    /// <summary>
+    /// Stores the viewport and reports the remaining-items threshold.
+    /// </summary>
+    [JSInvokable]
+    public async Task OnViewport(double top, double left, double height, double width, int remaining)
+    {
+        Remember(top, left, height, width);
+        _ready = true;
+        await ConsiderAsync(remaining);
+    }
+
+    /// <inheritdoc />
+    public async ValueTask DisposeAsync()
+    {
+        if (_module is not null)
+        {
+            try
+            {
+                await _module.InvokeVoidAsync("detach", _port);
+                await _module.DisposeAsync();
+            }
+            catch (Exception ex) when (ex is JSDisconnectedException or ObjectDisposedException or TaskCanceledException)
+            {
+            }
+        }
+
+        _self?.Dispose();
+    }
+
+    private void NoteCount(CollectionSheet<TItem, TGroup> next)
+    {
+        if (!_ready || next.ItemCount == _sheet.ItemCount)
+        {
+            return;
+        }
+
+        _adjust = true;
+        _shift = FirstChanged(next);
+        _snapTop = _lastTop;
+        _snapLeft = _lastLeft;
+        _snapHeight = _lastHeight;
+        _snapWidth = _lastWidth;
+    }
+
+    private bool FirstChanged(CollectionSheet<TItem, TGroup> next)
+    {
+        if (_sheet.IsEmpty || next.IsEmpty)
+        {
+            return false;
+        }
+
+        return !CollectionSelection.Same(_sheet.ItemAt(0), next.ItemAt(0));
+    }
+
+    private async Task AttachAsync()
+    {
+        try
+        {
+            _self = DotNetObjectReference.Create(this);
+            _module = await Js.InvokeAsync<IJSObjectReference>("import", "./_content/Reactor.Stack/collectionview.js");
+            await _module.InvokeVoidAsync("attach", _port, _self);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or ObjectDisposedException or TaskCanceledException)
+        {
+            _self?.Dispose();
+            _self = null;
+            if (_module is not null)
+            {
+                await _module.DisposeAsync();
+                _module = null;
+            }
+        }
+    }
+
+    private async Task ApplyAsync()
+    {
+        if (_module is null)
+        {
+            return;
+        }
+
+        try
+        {
+            var box = await _module.InvokeAsync<double[]>("metrics", _port);
+            var vertical = string.Equals(_axis, "y", StringComparison.Ordinal);
+            var offsets = CollectionViewClasses.ScrollOffset(
+                ItemsUpdatingScrollMode,
+                vertical,
+                _shift,
+                _snapTop,
+                _snapLeft,
+                vertical ? _snapHeight : _snapWidth,
+                vertical ? box[2] : box[3],
+                vertical ? box[4] : box[5]);
+            await _module.InvokeVoidAsync("scrollTo", _port, offsets.Top, offsets.Left);
+            Remember(offsets.Top, offsets.Left, box[2], box[3]);
+            await ConsiderAsync(await _module.InvokeAsync<int>("remaining", _port));
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or ObjectDisposedException or TaskCanceledException)
+        {
+        }
+    }
+
+    private void Remember(double top, double left, double height, double width)
+    {
+        _lastTop = top;
+        _lastLeft = left;
+        _lastHeight = height;
+        _lastWidth = width;
+    }
+
+    private async Task ConsiderAsync(int remaining)
+    {
+        if (RemainingItemsThreshold < 0)
+        {
+            return;
+        }
+
+        if (_count != _armedCount)
+        {
+            _armed = true;
+            _armedCount = _count;
+        }
+
+        if (remaining > RemainingItemsThreshold)
+        {
+            _armed = true;
+            return;
+        }
+
+        if (!CollectionSelection.Raise(remaining, RemainingItemsThreshold, _armed))
+        {
+            return;
+        }
+
+        _armed = false;
+        await OnRemainingItemsThresholdReached.InvokeAsync();
+    }
+
+    private async Task OnKey(KeyboardEventArgs key)
+    {
+        if (!IsEnabled || _sheet.ItemCount == 0)
+        {
+            return;
+        }
+
+        if (key.Key is "Enter" or " ")
+        {
+            if (_focus < 0)
+            {
+                _focus = 0;
+            }
+
+            await ChooseAsync(_sheet.ItemAt(_focus));
+            return;
+        }
+
+        var next = CollectionSelection.Move(_focus, _sheet.ItemCount, key.Key);
+        if (next == _focus)
+        {
+            return;
+        }
+
+        _focus = next;
+        if (SelectionMode == SelectionMode.Single)
+        {
+            await ChooseAsync(_sheet.ItemAt(_focus));
+        }
+    }
+
+    private async Task ClickAsync(TItem item, int sectionIndex, int itemIndex)
+    {
+        if (_suppressClick)
+        {
+            _suppressClick = false;
+            return;
+        }
+
+        _focus = Flat(sectionIndex, itemIndex);
+        await ChooseAsync(item);
+    }
+
+    private async Task ChooseAsync(TItem item)
+    {
+        if (!IsEnabled || SelectionMode == SelectionMode.None)
+        {
+            return;
+        }
+
+        if (SelectionMode == SelectionMode.Single)
+        {
+            await ChooseSingleAsync(item);
+            return;
+        }
+
+        await ChooseManyAsync(item);
+    }
+
+    private async Task ChooseSingleAsync(TItem item)
+    {
+        if (SelectedItem is not null && CollectionSelection.Same(SelectedItem, item))
+        {
+            return;
+        }
+
+        var previous = CollectionSelection.Previous(SelectedItem);
+        await OnSelected.InvokeAsync(item);
+        await OnSelectionChanged.InvokeAsync(new SelectionChangedEventArgs<TItem>(previous, CollectionSelection.Chosen(item)));
+    }
+
+    private async Task ChooseManyAsync(TItem item)
+    {
+        var next = CollectionSelection.Toggle(SelectedItems, item);
+        await OnSelectedMany.InvokeAsync(next);
+        await OnSelectionChanged.InvokeAsync(new SelectionChangedEventArgs<TItem>(CollectionSelection.Copy(SelectedItems), next));
+    }
+
+    private void StartDrag(int section, int index)
+    {
+        if (!CanDrag(section))
+        {
+            return;
+        }
+
+        _dragSection = section;
+        _dragIndex = index;
+    }
+
+    private async Task DropAsync(int sectionIndex, int index)
+    {
+        var fromSection = _dragSection;
+        var fromIndex = _dragIndex;
+        EndDrag();
+        var from = Find(fromSection);
+        var to = Find(sectionIndex);
+        if (from?.Mutable is null || to?.Mutable is null || (!CanMixGroups && from.Index != to.Index))
+        {
+            return;
+        }
+
+        var moved = from.Index == to.Index
+            ? CollectionOrder.Move(from.Mutable, fromIndex, index)
+            : CollectionOrder.MoveAcross(from.Mutable, fromIndex, to.Mutable, index);
+        if (!moved)
+        {
+            return;
+        }
+
+        _suppressClick = true;
+        await OnReorderCompleted.InvokeAsync();
+    }
+
+    private void EndDrag()
+    {
+        _dragSection = -1;
+        _dragIndex = -1;
+    }
+
+    private bool CanDrag(int section) => IsEnabled && CanReorderItems && Find(section)?.Mutable is not null;
+
+    private CollectionSection<TItem, TGroup>? Find(int section)
+    {
+        if (!IsEnabled || !CanReorderItems || section < 0)
+        {
+            return null;
+        }
+
+        foreach (var part in _sheet.Sections)
+        {
+            if (part.Index == section)
+            {
+                return part;
+            }
+        }
+
+        return null;
+    }
+
+    private int Flat(int sectionIndex, int itemIndex)
+    {
+        var cursor = 0;
+        foreach (var section in _sheet.Sections)
+        {
+            if (section.Index == sectionIndex)
+            {
+                return cursor + itemIndex;
+            }
+
+            cursor += section.Items.Count;
+        }
+
+        return itemIndex;
+    }
+
+    private bool IsSelected(TItem item) =>
+        CollectionSelection.IsSelected(SelectionMode, SelectedItem, SelectedItems, item);
+
+    private string? AriaSelected(TItem item) => _selects ? IsSelected(item) ? "true" : "false" : null;
+}
