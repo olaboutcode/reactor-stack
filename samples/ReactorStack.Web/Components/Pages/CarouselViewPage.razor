@@ -1,0 +1,174 @@
+@page "/carouselview"
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+
+<PageTitle>Carousel</PageTitle>
+
+<main>
+    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="1" Text="Carousel" />
+            <Label Text="ItemsSource lists the pages. One page fills the viewport. Position and CurrentItem name the same page. Loop wraps a drag past either end. PeekAreaInsets reveals the neighbors." />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Horizontal" />
+            <Label id="place" Text="@Place(_position, _current)" />
+            <div class="flex flex-wrap gap-[var(--spacing-sm)]">
+                <Button Text="Previous" OnClicked="Previous" />
+                <Button Text="Next" OnClicked="Next" />
+            </div>
+            <CarouselView TItem="string" ItemsSource="_names" Position="_position" CurrentItem="_current" OnPositionChanged="Moved" OnCurrentItemChanged="MovedItem" Class="h-32 rounded-[var(--radius)] border border-[hsl(var(--border))]" id="plain" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Template" />
+            <CarouselView TItem="string" ItemsSource="_names" Class="h-24 rounded-[var(--radius)] border border-[hsl(var(--border))]" id="template">
+                <ItemTemplate Context="name">
+                    <span class="font-medium">@name</span>
+                </ItemTemplate>
+            </CarouselView>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Vertical" />
+            <CarouselView TItem="string" ItemsSource="_names" ItemsLayout="ItemsLayout.VerticalList" Class="h-48 rounded-[var(--radius)] border border-[hsl(var(--border))]" id="column" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Loop" />
+            <Label id="loop-place" Text="@Place(_loopPosition, _loopCurrent)" />
+            <CarouselView TItem="string" ItemsSource="_names" Position="_loopPosition" CurrentItem="_loopCurrent" Loop="true" OnPositionChanged="LoopMoved" Class="h-24 rounded-[var(--radius)] border border-[hsl(var(--border))]" id="loop" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Swipe off" />
+            <Label Text="A drag stays put. Position still moves the page." />
+            <Label id="still-place" Text="@Place(_stillPosition, _stillCurrent)" />
+            <Button Text="Still next" OnClicked="StillNext" />
+            <CarouselView TItem="string" ItemsSource="_names" Position="_stillPosition" CurrentItem="_stillCurrent" IsSwipeEnabled="false" Class="h-24 rounded-[var(--radius)] border border-[hsl(var(--border))]" id="still" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Jump" />
+            <Label Text="IsScrollAnimated false jumps to the page." />
+            <CarouselView TItem="string" ItemsSource="_names" IsScrollAnimated="false" Class="h-24 rounded-[var(--radius)] border border-[hsl(var(--border))]" id="jump" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="No bounce" />
+            <CarouselView TItem="string" ItemsSource="_names" IsBounceEnabled="false" Class="h-24 rounded-[var(--radius)] border border-[hsl(var(--border))]" id="hard" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Peek" />
+            <Label Text="Four lengths are the left, top, right, and bottom. One length insets the cross axis." />
+            <CarouselView TItem="string" ItemsSource="_names" PeekAreaInsets="24 0 24 0" Class="h-28 rounded-[var(--radius)] border border-[hsl(var(--border))]" id="peek" />
+            <CarouselView TItem="string" ItemsSource="_names" PeekAreaInsets="12" Class="h-28 rounded-[var(--radius)] border border-[hsl(var(--border))]" id="cross" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Snap" />
+            <CarouselView TItem="string" ItemsSource="_names" SnapPointsType="SnapPointsType.None" Class="h-24 rounded-[var(--radius)] border border-[hsl(var(--border))]" id="free" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Scroll bars" />
+            <div class="flex flex-wrap gap-[var(--spacing-lg)]">
+                <CarouselView TItem="string" ItemsSource="_names" HorizontalScrollBarVisibility="ScrollBarVisibility.Always" Class="h-24 w-40 rounded-[var(--radius)] border border-[hsl(var(--border))]" id="bar-always" />
+                <CarouselView TItem="string" ItemsSource="_names" HorizontalScrollBarVisibility="ScrollBarVisibility.Never" Class="h-24 w-40 rounded-[var(--radius)] border border-[hsl(var(--border))]" id="bar-never" />
+            </div>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Empty" />
+            <CarouselView TItem="string" ItemsSource="_none" Class="rounded-[var(--radius)] border border-[hsl(var(--border))]" id="empty">
+                <EmptyView>
+                    <span id="empty-text">Nothing here</span>
+                </EmptyView>
+            </CarouselView>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Remaining items" />
+            <Label id="loads" Text="@($"{_loads} loads")" />
+            <CarouselView TItem="string" ItemsSource="_feed" RemainingItemsThreshold="1" OnRemainingItemsThresholdReached="LoadMore" Class="h-24 rounded-[var(--radius)] border border-[hsl(var(--border))]" id="feed" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Items updating" />
+            <div class="flex flex-wrap gap-[var(--spacing-sm)]">
+                <Button Text="Offset" OnClicked="@(_ => { _mode = ItemsUpdatingScrollMode.KeepScrollOffset; })" />
+                <Button Text="Visible" OnClicked="@(_ => { _mode = ItemsUpdatingScrollMode.KeepItemsInView; })" />
+                <Button Text="End" OnClicked="@(_ => { _mode = ItemsUpdatingScrollMode.KeepLastItemInView; })" />
+                <Button Text="Prepend" OnClicked="Prepend" />
+            </div>
+            <Label id="mode" Text="@_mode.ToString()" />
+            <CarouselView TItem="string" ItemsSource="_log" ItemsUpdatingScrollMode="_mode" Class="h-24 rounded-[var(--radius)] border border-[hsl(var(--border))]" id="anchor" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Disabled" />
+            <CarouselView TItem="string" ItemsSource="_names" IsEnabled="false" Class="h-24 rounded-[var(--radius)] border border-[hsl(var(--border))]" id="inert" />
+        </VStack>
+    </VStack>
+</main>
+
+@code {
+    private readonly List<string> _names = ["Red", "Green", "Blue", "Gold"];
+    private readonly List<string> _none = [];
+    private readonly List<string> _feed = ["One", "Two", "Three"];
+    private readonly List<string> _log = ["One", "Two", "Three", "Four"];
+    private string? _current = "Red";
+    private string? _loopCurrent = "Red";
+    private string? _stillCurrent = "Red";
+    private int _position;
+    private int _loopPosition;
+    private int _stillPosition;
+    private int _loads;
+    private int _stamp;
+    private ItemsUpdatingScrollMode _mode = ItemsUpdatingScrollMode.KeepScrollOffset;
+
+    private void Previous() => Show(Math.Max(0, _position - 1));
+
+    private void Next() => Show(Math.Min(_names.Count - 1, _position + 1));
+
+    private void Moved(PositionChangedEventArgs change) => Show(change.CurrentPosition);
+
+    private void MovedItem(CurrentItemChangedEventArgs<string> change) => _current = change.CurrentItem;
+
+    private void LoopMoved(PositionChangedEventArgs change)
+    {
+        _loopPosition = change.CurrentPosition;
+        _loopCurrent = _names[_loopPosition];
+    }
+
+    private void StillNext()
+    {
+        _stillPosition = Math.Min(_names.Count - 1, _stillPosition + 1);
+        _stillCurrent = _names[_stillPosition];
+    }
+
+    private void LoadMore()
+    {
+        _loads++;
+        var start = _feed.Count;
+        for (var n = 1; n <= 2; n++)
+        {
+            _feed.Add($"Page {start + n}");
+        }
+    }
+
+    private void Prepend()
+    {
+        _stamp++;
+        _log.Insert(0, $"New {_stamp}");
+    }
+
+    private void Show(int index)
+    {
+        _position = index;
+        _current = _names[index];
+    }
+
+    private static string Place(int position, string? current) => $"{position} {current}";
+}
