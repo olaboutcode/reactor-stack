@@ -1,0 +1,27 @@
+<div @attributes="AdditionalAttributes" data-slot="card-header" class="@SlotClass">
+    @ChildContent
+</div>
+
+@code {
+    private const string Slot = "grid auto-rows-min grid-rows-[auto_auto] items-start gap-[var(--spacing-sm)] px-[var(--spacing-lg)] has-[[data-slot=card-action]]:grid-cols-[1fr_auto]";
+
+    /// <summary>
+    /// The title, the description, and the action.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
+    /// Extra Tailwind classes appended after the header classes.
+    /// </summary>
+    [Parameter]
+    public string? Class { get; set; }
+
+    /// <summary>
+    /// Extra attributes written on the header.
+    /// </summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string SlotClass => string.IsNullOrWhiteSpace(Class) ? Slot : Slot + " " + Class.Trim();
+}

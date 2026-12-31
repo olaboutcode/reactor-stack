@@ -1,0 +1,27 @@
+<div @attributes="AdditionalAttributes" data-slot="card-action" class="@SlotClass">
+    @ChildContent
+</div>
+
+@code {
+    private const string Slot = "col-start-2 row-span-2 row-start-1 self-start justify-self-end";
+
+    /// <summary>
+    /// A control at the end of the header.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
+    /// Extra Tailwind classes appended after the action classes.
+    /// </summary>
+    [Parameter]
+    public string? Class { get; set; }
+
+    /// <summary>
+    /// Extra attributes written on the action.
+    /// </summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string SlotClass => string.IsNullOrWhiteSpace(Class) ? Slot : Slot + " " + Class.Trim();
+}

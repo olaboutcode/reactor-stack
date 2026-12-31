@@ -34,7 +34,7 @@ dotnet run --project samples/ReactorStack.Base
 
 The base sample is a Blazor Web App. Stacks are at `/stack`, and each other component has its own route. The [docs home](docs/README.md) lists them.
 
-Composed components are shown in `samples/ReactorStack.High`. The button is at `/components`.
+Composed components are shown in `samples/ReactorStack.High`. The button is at `/button`. The card is at `/card`.
 
 ```bash
 dotnet run --project samples/ReactorStack.High

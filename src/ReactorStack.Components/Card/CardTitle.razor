@@ -1,0 +1,27 @@
+<h3 @attributes="AdditionalAttributes" data-slot="card-title" class="@SlotClass">
+    @ChildContent
+</h3>
+
+@code {
+    private const string Slot = "font-semibold leading-none";
+
+    /// <summary>
+    /// The heading.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
+    /// Extra Tailwind classes appended after the title classes.
+    /// </summary>
+    [Parameter]
+    public string? Class { get; set; }
+
+    /// <summary>
+    /// Extra attributes written on the title.
+    /// </summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string SlotClass => string.IsNullOrWhiteSpace(Class) ? Slot : Slot + " " + Class.Trim();
+}

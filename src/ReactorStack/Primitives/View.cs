@@ -211,9 +211,7 @@ public abstract class View : ComponentBase
     /// Extra attributes written on the root element.
     /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
-#pragma warning disable MA0016 // Blazor captures unmatched attributes in Dictionary<string, object>.
-    public Dictionary<string, object>? AdditionalAttributes { get; set; }
-#pragma warning restore MA0016
+    public IDictionary<string, object>? AdditionalAttributes { get; set; }
 
     /// <summary>
     /// Horizontal alignment resolved from the flags.

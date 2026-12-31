@@ -1,0 +1,43 @@
+@page "/card"
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+
+<PageTitle>Card</PageTitle>
+
+<main>
+    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="1" Text="Card" />
+            <Label Text="CardHeader holds the title, the description, and the action. CardContent is the body. CardFooter sits below it. Outline is transparent, so it sits on a muted band." />
+        </VStack>
+
+        <Card id="card-default">
+            <CardHeader id="card-header">
+                <CardTitle id="card-title">Default</CardTitle>
+                <CardDescription id="card-description">The fill reads the theme background.</CardDescription>
+                <CardAction id="card-action-slot">
+                    <Button id="card-action" Text="Action" Size="ComponentSize.Sm" />
+                </CardAction>
+            </CardHeader>
+            <CardContent id="card-content">
+                <Label Text="The body sits in the content." />
+            </CardContent>
+            <CardFooter id="card-footer" Class="border-t border-[hsl(var(--border))]">
+                <Label Text="Footer" />
+            </CardFooter>
+        </Card>
+        <div id="card-band" class="rounded-[var(--radius)] bg-[hsl(var(--muted))] p-[var(--spacing-lg)]">
+            <Card id="card-outline" Variant="CardVariant.Outline">
+                <CardHeader id="card-outline-header">
+                    <CardTitle id="card-outline-title">Outline</CardTitle>
+                    <CardDescription id="card-outline-description">The fill is transparent.</CardDescription>
+                </CardHeader>
+                <CardContent id="card-outline-content">
+                    <Label Text="The title and the description stack across the header." />
+                </CardContent>
+                <CardFooter id="card-outline-footer">
+                    <Label Text="Footer" />
+                </CardFooter>
+            </Card>
+        </div>
+    </VStack>
+</main>

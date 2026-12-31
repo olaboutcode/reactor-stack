@@ -1,0 +1,27 @@
+<div @attributes="AdditionalAttributes" data-slot="card-content" class="@SlotClass">
+    @ChildContent
+</div>
+
+@code {
+    private const string Slot = "px-[var(--spacing-lg)]";
+
+    /// <summary>
+    /// The body.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
+    /// Extra Tailwind classes appended after the content classes.
+    /// </summary>
+    [Parameter]
+    public string? Class { get; set; }
+
+    /// <summary>
+    /// Extra attributes written on the content.
+    /// </summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string SlotClass => string.IsNullOrWhiteSpace(Class) ? Slot : Slot + " " + Class.Trim();
+}

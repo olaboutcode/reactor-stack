@@ -1,0 +1,106 @@
+@implements IAsyncDisposable
+@inject IAnime Anime
+
+<Border
+    Class="@CardClass"
+    BackgroundColor="@Fill"
+    @attributes="AdditionalAttributes"
+    data-slot="card">
+    @ChildContent
+</Border>
+
+@code {
+    private const string LayoutClass = "flex flex-col gap-[var(--spacing-lg)] py-[var(--spacing-lg)] text-[hsl(var(--foreground))]";
+
+    private readonly string _target = "rs-" + Guid.NewGuid().ToString("N");
+    private Animation? _enter;
+    private bool _settled;
+
+    /// <summary>
+    /// Paint. The default is <see cref="CardVariant.Default"/>.
+    /// </summary>
+    [Parameter]
+    public CardVariant Variant { get; set; } = CardVariant.Default;
+
+    /// <summary>
+    /// The header, the content, and the footer.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
+    /// Extra Tailwind classes appended after the card classes.
+    /// </summary>
+    [Parameter]
+    public string? Class { get; set; }
+
+    /// <summary>
+    /// Extra attributes written on the border.
+    /// </summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string Fill => Variant switch
+    {
+        CardVariant.Default => "hsl(var(--background))",
+        CardVariant.Outline => "transparent",
+        _ => throw new ArgumentOutOfRangeException(nameof(Variant), Variant, "Variant is not a card variant."),
+    };
+
+    private string CardClass
+    {
+        get
+        {
+            var classes = new List<string> { _target, LayoutClass };
+            if (!_settled)
+            {
+                classes.Add("opacity-0");
+                classes.Add("translate-y-[var(--spacing-sm)]");
+            }
+
+            if (!string.IsNullOrWhiteSpace(Class))
+            {
+                classes.Add(Class.Trim());
+            }
+
+            return string.Join(' ', classes);
+        }
+    }
+
+    /// <inheritdoc />
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        try
+        {
+            _enter = await Anime.Animate(props => props
+                .Targets("." + _target)
+                .Opacity(0, 1)
+                .TranslateY("0.5rem", "0")
+                .Duration(200)
+                .Ease(Easing.OutQuad)).ConfigureAwait(false);
+            await _enter.Finished().ConfigureAwait(false);
+        }
+        finally
+        {
+            if (!_settled)
+            {
+                _settled = true;
+                await InvokeAsync(StateHasChanged).ConfigureAwait(false);
+            }
+        }
+    }
+
+    /// <inheritdoc />
+    public async ValueTask DisposeAsync()
+    {
+        if (_enter is not null)
+        {
+            await _enter.DisposeAsync().ConfigureAwait(false);
+        }
+    }
+}
