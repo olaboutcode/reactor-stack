@@ -9,7 +9,13 @@
     maxlength="@EntryClasses.Limit(MaxLength)"
     readonly="@IsReadOnly"
     disabled="@(!IsEnabled)"
-    class="@EntryClasses.Build(Horizontal, Vertical, Class, FontSize is not null, TextStyle.HasColor(TextColor), TextStyle.HasColor(PlaceholderColor))"
+    class="@EntryClasses.Build(
+        Horizontal,
+        Vertical,
+        Class,
+        FontSize is not null,
+        TextStyle.HasColor(TextColor),
+        TextStyle.HasColor(PlaceholderColor))"
     style="@TypeStyle()"
     @oninput="HandleInput"
     @onkeydown="HandleKey" />
@@ -42,7 +48,7 @@
     private Task HandleInput(ChangeEventArgs change)
     {
         var next = EntryClasses.Clamp(change.Value as string ?? string.Empty, MaxLength);
-        return Text == next ? Task.CompletedTask : OnTextChanged.InvokeAsync(new TextChangedEventArgs(Text, next));
+        return ReportText(next);
     }
 
     private Task HandleKey(KeyboardEventArgs key) =>

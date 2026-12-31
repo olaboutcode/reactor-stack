@@ -8,7 +8,7 @@
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="1" Text="Entry" />
-            <Label Text="A single-line field. Text, Placeholder, MaxLength, IsReadOnly, OnTextChanged, TextColor, FontFamily, FontSize, FontAttributes, CharacterSpacing, TextTransform, and PlaceholderColor come from InputView. HorizontalTextAlignment and VerticalTextAlignment are Start, Center, or End. Unset keeps the text at the start and centered. InputView does not have them. IsPassword hides the text. OnCompleted runs when Enter is pressed. IsEnabled false disables the field." />
+            <Label Text="A single-line field. Text, Placeholder, MaxLength, IsReadOnly, TextChanged, OnTextChanged, TextColor, FontFamily, FontSize, FontAttributes, CharacterSpacing, TextTransform, and PlaceholderColor come from InputView. @@bind-Text writes the text. OnTextChanged reports the previous text and the next text. HorizontalTextAlignment and VerticalTextAlignment are Start, Center, or End. Unset keeps the text at the start and centered. InputView does not have them. IsPassword hides the text. OnCompleted runs when Enter is pressed. IsEnabled false disables the field." />
             <Label id="text" Text="@("Text " + _text)" />
             <Label id="change" Text="@((_old ?? "none") + " to " + (_next ?? "none"))" />
             <Label id="completed" Text="@("Completed " + _completed)" />
@@ -16,7 +16,7 @@
 
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="2" Text="Text" />
-            <Entry id="name" Text="@_text" Placeholder="Name" OnTextChanged="TextChanged" OnCompleted="Complete" />
+            <Entry id="name" @bind-Text="_text" Placeholder="Name" OnTextChanged="TextChanged" OnCompleted="Complete" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
@@ -97,7 +97,6 @@
     {
         _old = change.OldTextValue;
         _next = change.NewTextValue;
-        _text = change.NewTextValue;
     }
 
     private void PasswordChanged(TextChangedEventArgs change) => _password = change.NewTextValue;

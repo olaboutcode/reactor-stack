@@ -32,7 +32,13 @@ public abstract class InputView : View
     public bool IsReadOnly { get; set; }
 
     /// <summary>
-    /// Raised when the text changes.
+    /// Raised with the next text. <c>@bind-Text</c> uses this callback.
+    /// </summary>
+    [Parameter]
+    public EventCallback<string?> TextChanged { get; set; }
+
+    /// <summary>
+    /// Raised when the text changes. The arguments carry the previous text and the next text.
     /// </summary>
     [Parameter]
     public EventCallback<TextChangedEventArgs> OnTextChanged { get; set; }
@@ -78,4 +84,18 @@ public abstract class InputView : View
     /// </summary>
     [Parameter]
     public string? PlaceholderColor { get; set; }
+
+    /// <summary>
+    /// Raises <see cref="TextChanged"/> and <see cref="OnTextChanged"/> when <paramref name="next"/> differs from <see cref="Text"/>.
+    /// </summary>
+    protected async Task ReportText(string? next)
+    {
+        if (string.Equals(Text, next, StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        await TextChanged.InvokeAsync(next);
+        await OnTextChanged.InvokeAsync(new TextChangedEventArgs(Text, next));
+    }
 }

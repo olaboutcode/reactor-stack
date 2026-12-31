@@ -9,7 +9,14 @@
     rows="@EditorClasses.Rows(AutoSize, Text)"
     readonly="@IsReadOnly"
     disabled="@(!IsEnabled)"
-    class="@EditorClasses.Build(Horizontal, Vertical, AutoSize, Class, FontSize is not null, TextStyle.HasColor(TextColor), TextStyle.HasColor(PlaceholderColor))"
+    class="@EditorClasses.Build(
+        Horizontal,
+        Vertical,
+        AutoSize,
+        Class,
+        FontSize is not null,
+        TextStyle.HasColor(TextColor),
+        TextStyle.HasColor(PlaceholderColor))"
     style="@BoxStyle()"
     @oninput="HandleInput"
     @onkeydown="HandleKey">
@@ -58,7 +65,7 @@
     private Task HandleInput(ChangeEventArgs change)
     {
         var next = EditorClasses.Clamp(change.Value as string ?? string.Empty, MaxLength);
-        return Text == next ? Task.CompletedTask : OnTextChanged.InvokeAsync(new TextChangedEventArgs(Text, next));
+        return ReportText(next);
     }
 
     private Task HandleKey(KeyboardEventArgs key) =>

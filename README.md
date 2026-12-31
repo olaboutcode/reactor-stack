@@ -116,22 +116,22 @@ Alignment is `HStart`, `HCenter`, `HEnd`, `HFill`, `VStart`, `VCenter`, `VEnd`, 
 <Button Text="Save" OnClicked="Save" />
 ```
 
-`Entry` is a single-line field. `Text`, `Placeholder`, `MaxLength`, `IsReadOnly`, `OnTextChanged`, `TextColor`, `FontFamily`, `FontSize`, `FontAttributes`, `CharacterSpacing`, `TextTransform`, and `PlaceholderColor` come from `InputView`. `HorizontalTextAlignment` and `VerticalTextAlignment` are `Start`, `Center`, or `End`. Unset keeps the text at the start horizontally and centered vertically. `InputView` does not have them. `IsPassword` hides the text. `OnCompleted` runs when Enter is pressed. `IsEnabled` false disables the field. A negative `MaxLength` is rejected. Leave `MaxLength` unset and the field has no limit.
+`Entry` is a single-line field. `Text`, `Placeholder`, `MaxLength`, `IsReadOnly`, `TextChanged`, `OnTextChanged`, `TextColor`, `FontFamily`, `FontSize`, `FontAttributes`, `CharacterSpacing`, `TextTransform`, and `PlaceholderColor` come from `InputView`. `@bind-Text` writes the text through `TextChanged`. `OnTextChanged` reports the previous text and the next text. The field does not assign `Text`. `HorizontalTextAlignment` and `VerticalTextAlignment` are `Start`, `Center`, or `End`. Unset keeps the text at the start horizontally and centered vertically. `InputView` does not have them. `IsPassword` hides the text. `OnCompleted` runs when Enter is pressed. `IsEnabled` false disables the field. A negative `MaxLength` is rejected. Leave `MaxLength` unset and the field has no limit.
 
 ```razor
-<Entry Text="@name" Placeholder="Name" OnTextChanged="Rename" OnCompleted="Save" />
+<Entry @bind-Text="name" Placeholder="Name" OnCompleted="Save" />
 ```
 
-`SearchBar` is a search field. `Text`, `Placeholder`, `MaxLength`, `IsReadOnly`, `OnTextChanged`, `TextColor`, `FontFamily`, `FontSize`, `FontAttributes`, `CharacterSpacing`, `TextTransform`, and `PlaceholderColor` come from `InputView`. `HorizontalTextAlignment` and `VerticalTextAlignment` are `Start`, `Center`, or `End`. Unset keeps the text at the start horizontally and centered vertically. `InputView` does not have them. `OnSearchButtonPressed` runs when Enter is pressed. `IsEnabled` false disables the field. A negative `MaxLength` is rejected. Leave `MaxLength` unset and the field has no limit.
+`SearchBar` is a search field. `Text`, `Placeholder`, `MaxLength`, `IsReadOnly`, `TextChanged`, `OnTextChanged`, `TextColor`, `FontFamily`, `FontSize`, `FontAttributes`, `CharacterSpacing`, `TextTransform`, and `PlaceholderColor` come from `InputView`. `@bind-Text` writes the text through `TextChanged`. `OnTextChanged` reports the previous text and the next text. The field does not assign `Text`. `HorizontalTextAlignment` and `VerticalTextAlignment` are `Start`, `Center`, or `End`. Unset keeps the text at the start horizontally and centered vertically. `InputView` does not have them. `OnSearchButtonPressed` runs when Enter is pressed. `IsEnabled` false disables the field. A negative `MaxLength` is rejected. Leave `MaxLength` unset and the field has no limit.
 
 ```razor
-<SearchBar Text="@query" Placeholder="Search" OnTextChanged="Retype" OnSearchButtonPressed="Search" />
+<SearchBar @bind-Text="query" Placeholder="Search" OnSearchButtonPressed="Search" />
 ```
 
-`Editor` is a multi-line field. `Text`, `Placeholder`, `MaxLength`, `IsReadOnly`, `OnTextChanged`, `TextColor`, `FontFamily`, `FontSize`, `FontAttributes`, `CharacterSpacing`, `TextTransform`, and `PlaceholderColor` come from `InputView`. `HorizontalTextAlignment` and `VerticalTextAlignment` are `Start`, `Center`, or `End`. Unset keeps the text at the start. `InputView` does not have them. `AutoSize` is `Disabled` or `TextChanges`. `Disabled` keeps the height and scrolls. `TextChanges` grows and shrinks with the text. `OnCompleted` runs on Ctrl+Enter or Command+Enter. Enter adds a line. `IsEnabled` false disables the field.
+`Editor` is a multi-line field. `Text`, `Placeholder`, `MaxLength`, `IsReadOnly`, `TextChanged`, `OnTextChanged`, `TextColor`, `FontFamily`, `FontSize`, `FontAttributes`, `CharacterSpacing`, `TextTransform`, and `PlaceholderColor` come from `InputView`. `@bind-Text` writes the text through `TextChanged`. `OnTextChanged` reports the previous text and the next text. The field does not assign `Text`. `HorizontalTextAlignment` and `VerticalTextAlignment` are `Start`, `Center`, or `End`. Unset keeps the text at the start. `InputView` does not have them. `AutoSize` is `Disabled` or `TextChanges`. `Disabled` keeps the height and scrolls. `TextChanges` grows and shrinks with the text. `OnCompleted` runs on Ctrl+Enter or Command+Enter. Enter adds a line. `IsEnabled` false disables the field.
 
 ```razor
-<Editor Text="@note" Placeholder="Note" AutoSize="EditorAutoSize.TextChanges" OnTextChanged="Retype" OnCompleted="Save" />
+<Editor @bind-Text="note" Placeholder="Note" AutoSize="EditorAutoSize.TextChanges" OnCompleted="Save" />
 ```
 
 `Label` shows `Text`. The default element is a paragraph. `Heading` from 1 to 6 renders `h1` through `h6`. Leave `Heading` unset and the label stays a paragraph. The color reads `--foreground`. `TextColor` replaces it. `FontFamily`, `FontSize`, `FontAttributes`, `CharacterSpacing`, and `TextTransform` style the text. A heading keeps its weight when `FontSize` is set. `TextDecorations` is `None`, `Underline`, `Strikethrough`, or both. `LineHeight` is a multiplier of the font size. A value that is not greater than 0, or a value that is not finite, is rejected. `Padding` is a theme spacing step on every side. `HorizontalTextAlignment` and `VerticalTextAlignment` are `Start`, `Center`, or `End`. Unset keeps the text at the start. A level outside 1 through 6 is rejected.

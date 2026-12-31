@@ -8,7 +8,7 @@
     <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="1" Text="Editor" />
-            <Label Text="A multi-line field. Text, Placeholder, MaxLength, IsReadOnly, OnTextChanged, TextColor, FontFamily, FontSize, FontAttributes, CharacterSpacing, TextTransform, and PlaceholderColor come from InputView. HorizontalTextAlignment and VerticalTextAlignment are Start, Center, or End. Unset keeps the text at the start. InputView does not have them. AutoSize Disabled keeps the height. TextChanges grows with the text. OnCompleted runs on Ctrl+Enter or Command+Enter. IsEnabled false disables the field." />
+            <Label Text="A multi-line field. Text, Placeholder, MaxLength, IsReadOnly, TextChanged, OnTextChanged, TextColor, FontFamily, FontSize, FontAttributes, CharacterSpacing, TextTransform, and PlaceholderColor come from InputView. @@bind-Text writes the text. OnTextChanged reports the previous text and the next text. HorizontalTextAlignment and VerticalTextAlignment are Start, Center, or End. Unset keeps the text at the start. InputView does not have them. AutoSize Disabled keeps the height. TextChanges grows with the text. OnCompleted runs on Ctrl+Enter or Command+Enter. IsEnabled false disables the field." />
             <Label id="text" Text="@("Text " + _text)" />
             <Label id="change" Text="@((_old ?? "none") + " to " + (_next ?? "none"))" />
             <Label id="completed" Text="@("Completed " + _completed)" />
@@ -16,7 +16,7 @@
 
         <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="2" Text="Text" />
-            <Editor id="note" Text="@_text" Placeholder="Note" AutoSize="EditorAutoSize.TextChanges" OnTextChanged="TextChanged" OnCompleted="Complete" />
+            <Editor id="note" @bind-Text="_text" Placeholder="Note" AutoSize="EditorAutoSize.TextChanges" OnTextChanged="TextChanged" OnCompleted="Complete" />
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
@@ -97,7 +97,6 @@
     {
         _old = change.OldTextValue;
         _next = change.NewTextValue;
-        _text = change.NewTextValue;
     }
 
     private void LimitedChanged(TextChangedEventArgs change) => _limited = change.NewTextValue;

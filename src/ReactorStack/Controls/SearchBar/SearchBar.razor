@@ -9,7 +9,13 @@
     maxlength="@SearchBarClasses.Limit(MaxLength)"
     readonly="@IsReadOnly"
     disabled="@(!IsEnabled)"
-    class="@SearchBarClasses.Build(Horizontal, Vertical, Class, FontSize is not null, TextStyle.HasColor(TextColor), TextStyle.HasColor(PlaceholderColor))"
+    class="@SearchBarClasses.Build(
+        Horizontal,
+        Vertical,
+        Class,
+        FontSize is not null,
+        TextStyle.HasColor(TextColor),
+        TextStyle.HasColor(PlaceholderColor))"
     style="@TypeStyle()"
     @oninput="HandleInput"
     @onkeydown="HandleKey" />
@@ -36,7 +42,7 @@
     private Task HandleInput(ChangeEventArgs change)
     {
         var next = SearchBarClasses.Clamp(change.Value as string ?? string.Empty, MaxLength);
-        return Text == next ? Task.CompletedTask : OnTextChanged.InvokeAsync(new TextChangedEventArgs(Text, next));
+        return ReportText(next);
     }
 
     private Task HandleKey(KeyboardEventArgs key) =>
