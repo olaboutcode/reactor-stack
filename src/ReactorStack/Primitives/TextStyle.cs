@@ -13,7 +13,7 @@ internal static class TextStyle
 
     public static bool HasColor(string? color) => !string.IsNullOrWhiteSpace(color);
 
-    public static string? Color(string? value, string name, string message) => Css(value, name, message);
+    public static string? Color(string? value, string name, string message) => CssValue.Color(value, name, message);
 
     public static string? Paint(
         string? frame,
@@ -25,8 +25,8 @@ internal static class TextStyle
         TextTransform? transform,
         string? placeholder)
     {
-        var ink = Css(color, nameof(color), "Text color is not a CSS color.");
-        var hint = Css(placeholder, nameof(placeholder), "Placeholder color is not a CSS color.");
+        var ink = CssValue.Color(color, nameof(color), "Text color is not a CSS color.");
+        var hint = CssValue.Color(placeholder, nameof(placeholder), "Placeholder color is not a CSS color.");
         string?[] parts =
         [
             ink is null ? null : $"color: {ink};",
@@ -109,28 +109,6 @@ internal static class TextStyle
                 transform,
                 "Text transform is none, lowercase, or uppercase."),
         };
-    }
-
-    private static string? Css(string? value, string name, string message)
-    {
-        if (string.IsNullOrWhiteSpace(value))
-        {
-            return null;
-        }
-
-        var color = value.Trim();
-        foreach (var character in color)
-        {
-            if (character is (>= 'a' and <= 'z') or (>= 'A' and <= 'Z') or (>= '0' and <= '9')
-                or ' ' or '#' or '(' or ')' or ',' or '.' or '%' or '/' or '-' or '_')
-            {
-                continue;
-            }
-
-            throw new ArgumentOutOfRangeException(name, value, message);
-        }
-
-        return color;
     }
 
     private static string Number(double value)

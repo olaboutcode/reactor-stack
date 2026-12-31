@@ -74,7 +74,7 @@ internal static class GridClasses
 
         return double.TryParse(token, NumberStyles.Float, CultureInfo.InvariantCulture, out var pixels)
             ? Pixels(token, pixels)
-            : IsCssLength(token)
+            : CssValue.IsLength(token)
                 ? token
                 : throw new ArgumentOutOfRangeException(nameof(token), token, "Definition is not a grid length.");
     }
@@ -94,45 +94,5 @@ internal static class GridClasses
         var text = value.ToString("0.########", CultureInfo.InvariantCulture);
         var dot = text.IndexOf('.', StringComparison.Ordinal);
         return dot < 0 ? text : text.TrimEnd('0').TrimEnd('.');
-    }
-
-    private static bool IsCssLength(string value)
-    {
-        if (value.StartsWith("var(--", StringComparison.Ordinal) && value.EndsWith(')') && value.Length > "var(--)".Length)
-        {
-            var name = value["var(--".Length..^1];
-            return name.Length > 0 && name.All(static character => char.IsAsciiLetterOrDigit(character) || character is '-' or '_');
-        }
-
-        var index = 0;
-        var sawDigit = false;
-        var sawDot = false;
-        while (index < value.Length && (char.IsAsciiDigit(value[index]) || value[index] == '.'))
-        {
-            if (value[index] == '.')
-            {
-                if (sawDot)
-                {
-                    return false;
-                }
-
-                sawDot = true;
-            }
-            else
-            {
-                sawDigit = true;
-            }
-
-            index++;
-        }
-
-        if (!sawDigit || index == value.Length || value[index - 1] == '.')
-        {
-            return false;
-        }
-
-        var unit = value[index..];
-        return unit is "px" or "rem" or "em" or "%" or "ch" or "ex" or "vw" or "vh" or "vmin" or "vmax"
-            or "svh" or "dvh" or "lvh" or "svw" or "dvw" or "lvw" or "cqw" or "cqh";
     }
 }

@@ -36,6 +36,55 @@ public sealed class ViewTests
         Assert.Equal("width: 4rem; height: 2rem;", Frame.Size("4rem", "2rem"));
     }
 
+    [Theory]
+    [InlineData("var(--spacing-md)", "width: var(--spacing-md);")]
+    [InlineData(" 10vh ", "width: 10vh;")]
+    [InlineData("2.5rem", "width: 2.5rem;")]
+    public void Requested_width_keeps_a_css_length(string width, string style) =>
+        Assert.Equal(style, Frame.Size(width, null));
+
+    [Fact]
+    public void Requested_height_keeps_a_css_length() =>
+        Assert.Equal("height: 10cqh;", Frame.Size(null, "10cqh"));
+
+    [Theory]
+    [InlineData("0")]
+    [InlineData("40")]
+    [InlineData("nope")]
+    [InlineData("4rem;color:red")]
+    [InlineData("-4px")]
+    public void Width_must_be_a_css_length(string width)
+    {
+        var error = Assert.Throws<ArgumentOutOfRangeException>(() => Frame.Size(width, null));
+        Assert.Equal("width", error.ParamName);
+        Assert.Contains("Width is not a CSS length.", error.Message);
+    }
+
+    [Theory]
+    [InlineData("0")]
+    [InlineData("40")]
+    [InlineData("nope")]
+    [InlineData("4rem;color:red")]
+    [InlineData("-4px")]
+    public void Height_must_be_a_css_length(string height)
+    {
+        var error = Assert.Throws<ArgumentOutOfRangeException>(() => Frame.Size(null, height));
+        Assert.Equal("height", error.ParamName);
+        Assert.Contains("Height is not a CSS length.", error.Message);
+    }
+
+    [Fact]
+    public void Invalid_size_reports_the_original_value()
+    {
+        var width = Assert.Throws<ArgumentOutOfRangeException>(() => Frame.Size("  40 ", "4rem"));
+        Assert.Equal("width", width.ParamName);
+        Assert.Equal("  40 ", width.ActualValue);
+
+        var height = Assert.Throws<ArgumentOutOfRangeException>(() => Frame.Size("4rem", "  0 "));
+        Assert.Equal("height", height.ParamName);
+        Assert.Equal("  0 ", height.ActualValue);
+    }
+
     [Fact]
     public void Default_surface_writes_nothing() =>
         Assert.Null(Frame.Surface(null, null, null, true, null, LayoutSpacing.None, false, 0, 0, 0, 1, null, null, false));

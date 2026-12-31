@@ -100,13 +100,13 @@ public abstract class View : ComponentBase
     public AbsoluteLayoutFlags AbsoluteLayoutFlags { get; set; } = AbsoluteLayoutFlags.None;
 
     /// <summary>
-    /// Width request, as a CSS length.
+    /// Width request, as a CSS length. A value that is not a length is rejected.
     /// </summary>
     [Parameter]
     public string? Width { get; set; }
 
     /// <summary>
-    /// Height request, as a CSS length.
+    /// Height request, as a CSS length. A value that is not a length is rejected.
     /// </summary>
     [Parameter]
     public string? Height { get; set; }

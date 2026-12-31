@@ -35,23 +35,7 @@ internal static class ActivityIndicatorClasses
 
     private static string? Ink(string? color)
     {
-        if (string.IsNullOrWhiteSpace(color))
-        {
-            return null;
-        }
-
-        var value = color.Trim();
-        foreach (var character in value)
-        {
-            if (character is (>= 'a' and <= 'z') or (>= 'A' and <= 'Z') or (>= '0' and <= '9')
-                or ' ' or '#' or '(' or ')' or ',' or '.' or '%' or '/' or '-' or '_')
-            {
-                continue;
-            }
-
-            throw new ArgumentOutOfRangeException(nameof(color), color, "Color is not a CSS color.");
-        }
-
-        return $"color: {value};";
+        var value = CssValue.Color(color, nameof(color), "Color is not a CSS color.");
+        return value is null ? null : $"color: {value};";
     }
 }

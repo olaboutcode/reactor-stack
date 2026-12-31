@@ -14,14 +14,28 @@ internal static class Frame
         return Join(columnStyle, rowStyle);
     }
 
-    public static string? Size(string? width, string? height) =>
-        Join(Length("width", width), Length("height", height));
+    public static string? Size(string? width, string? height)
+    {
+        return Join(
+            Length("width", width, "Width is not a CSS length."),
+            Length("height", height, "Height is not a CSS length."));
+    }
 
     public static string? Join(string? first, string? second) =>
         first is null ? second : second is null ? first : $"{first} {second}";
 
-    private static string? Length(string property, string? value) =>
-        string.IsNullOrWhiteSpace(value) ? null : $"{property}: {value.Trim()};";
+    private static string? Length(string property, string? value, string message)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return null;
+        }
+
+        var length = value.Trim();
+        return CssValue.IsLength(length)
+            ? $"{property}: {length};"
+            : throw new ArgumentOutOfRangeException(property, value, message);
+    }
 
     private static string? Axis(string property, int? index, int span, string indexName, string spanName)
     {
@@ -71,8 +85,8 @@ internal static class Frame
         double? scaleY,
         bool clip)
     {
-        var paint = Css(background, nameof(background), "Background is not a CSS color or gradient.");
-        var color = Css(backgroundColor, nameof(backgroundColor), "Background color is not a CSS color.");
+        var paint = CssValue.Color(background, nameof(background), "Background is not a CSS color or gradient.");
+        var color = CssValue.Color(backgroundColor, nameof(backgroundColor), "Background color is not a CSS color.");
         string?[] parts =
         [
             visible ? null : "display: none;",
@@ -150,28 +164,6 @@ internal static class Frame
         {
             throw new ArgumentOutOfRangeException(name, value, message);
         }
-    }
-
-    private static string? Css(string? value, string name, string message)
-    {
-        if (string.IsNullOrWhiteSpace(value))
-        {
-            return null;
-        }
-
-        var color = value.Trim();
-        foreach (var character in color)
-        {
-            if (character is (>= 'a' and <= 'z') or (>= 'A' and <= 'Z') or (>= '0' and <= '9')
-                or ' ' or '#' or '(' or ')' or ',' or '.' or '%' or '/' or '-' or '_')
-            {
-                continue;
-            }
-
-            throw new ArgumentOutOfRangeException(name, value, message);
-        }
-
-        return color;
     }
 
     private static string Number(double value)
