@@ -1,5 +1,7 @@
 # Plan
 
+This file is the internal scope note. The public reference is [the docs home](README.md).
+
 ReactorStack maps [MauiReactor](https://github.com/adospace/reactorui-maui) components that make sense on the web to Blazor. A component is a Razor tag. Parameter names are MauiReactor's short methods, so `<VStack Spacing="10" Center>` carries the same names as `VStack(...).Spacing(10).Center()`. Children are nested content. Theme stays in C#. Tailwind reads the CSS variables. A type's namespace matches its folder under `src/ReactorStack`. A component and the types that exist for it share a directory named after the component.
 
 Before writing or changing any component, read that component in `src/MauiReactor` on the `main` branch of reactorui-maui. This applies to every component that already ships and to every component added later. Expose the short method names as Razor parameters: `Spacing`, `HStart`, `HCenter`, `HEnd`, `HFill`, `VStart`, `VCenter`, `VEnd`, `VFill`, and `Center`. `Grid` uses `Rows` and `Columns`. A child uses `GridRow`, `GridColumn`, `GridRowSpan`, `GridColumnSpan`, `AbsoluteLayoutBounds`, and `AbsoluteLayoutFlags`. `VScrollView` and `HScrollView` are the oriented scroll views. Implement the short members that make sense on the web. Leave out a member that does not make sense on the web. Leave a component out when the component itself does not make sense on the web.

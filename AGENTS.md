@@ -4,7 +4,7 @@ ReactorStack is a Blazor component library. A component is a Razor tag, with nes
 
 The library builds base primitives first: stacks, text, buttons, and the other small controls. Complex components come later. They are composed from those primitives and take the shadcn look. A component stays a readable Razor file.
 
-`README.md` is the public landing page. `docs/PLAN.md` is the scope note. Open issues are the component backlog.
+`README.md` is the public landing page. `docs/README.md` is the docs home. `docs/PLAN.md` is the scope note. Open issues are the component backlog.
 
 ## Layout
 
@@ -69,6 +69,7 @@ xUnit method names may use underscores. Library names do not. `CA1707` is suppre
 Update a doc when the change affects it.
 
 - Landing page: `README.md`.
+- Public reference: `docs/README.md` and the pages it links to, including `docs/components/`.
 - Scope: `docs/PLAN.md`.
 - Agent workflow or build rules: `AGENTS.md`.
 
