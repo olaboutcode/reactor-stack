@@ -25,14 +25,13 @@ internal static class GridClasses
             "grid",
             Columns(columns),
             Rows(rows),
-            Align("justify-self", horizontal),
-            Align("self", vertical),
-            Gap("y", rowSpacing),
-            Gap("x", columnSpacing),
-            Pad(padding),
-            string.IsNullOrWhiteSpace(extra) ? null : extra.Trim(),
+            ClassList.Align("justify-self", horizontal),
+            ClassList.Align("self", vertical),
+            ClassList.Gap("y", rowSpacing),
+            ClassList.Gap("x", columnSpacing),
+            ClassList.Pad(padding),
         ];
-        return string.Join(' ', parts.OfType<string>());
+        return ClassList.Join(extra, parts);
     }
 
     private static string Columns(string? definitions) =>
@@ -136,35 +135,4 @@ internal static class GridClasses
         return unit is "px" or "rem" or "em" or "%" or "ch" or "ex" or "vw" or "vh" or "vmin" or "vmax"
             or "svh" or "dvh" or "lvh" or "svw" or "dvw" or "lvw" or "cqw" or "cqh";
     }
-
-    private static string Align(string kind, LayoutOptions options) => options.Alignment switch
-    {
-        LayoutAlignment.Start => $"{kind}-start",
-        LayoutAlignment.Center => $"{kind}-center",
-        LayoutAlignment.End => $"{kind}-end",
-        LayoutAlignment.Fill => $"{kind}-stretch",
-        _ => throw new ArgumentOutOfRangeException(nameof(options), options.Alignment, "Alignment is not a layout alignment."),
-    };
-
-    private static string? Gap(string axis, GridSpacing spacing) => spacing switch
-    {
-        GridSpacing.None => null,
-        GridSpacing.Xs => $"gap-{axis}-[var(--spacing-xs)]",
-        GridSpacing.Sm => $"gap-{axis}-[var(--spacing-sm)]",
-        GridSpacing.Md => $"gap-{axis}-[var(--spacing-md)]",
-        GridSpacing.Lg => $"gap-{axis}-[var(--spacing-lg)]",
-        GridSpacing.Xl => $"gap-{axis}-[var(--spacing-xl)]",
-        _ => throw new ArgumentOutOfRangeException(nameof(spacing), spacing, "Spacing is not a theme step."),
-    };
-
-    private static string? Pad(LayoutSpacing spacing) => spacing switch
-    {
-        LayoutSpacing.None => null,
-        LayoutSpacing.Xs => "p-[var(--spacing-xs)]",
-        LayoutSpacing.Sm => "p-[var(--spacing-sm)]",
-        LayoutSpacing.Md => "p-[var(--spacing-md)]",
-        LayoutSpacing.Lg => "p-[var(--spacing-lg)]",
-        LayoutSpacing.Xl => "p-[var(--spacing-xl)]",
-        _ => throw new ArgumentOutOfRangeException(nameof(spacing), spacing, "Padding is not a theme step."),
-    };
 }

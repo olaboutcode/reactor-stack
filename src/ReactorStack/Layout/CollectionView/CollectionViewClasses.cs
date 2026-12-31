@@ -68,11 +68,10 @@ internal static class CollectionViewClasses
         [
             "min-h-0",
             "min-w-0",
-            Place("justify-self", horizontal),
-            Place("self", vertical),
-            string.IsNullOrWhiteSpace(extra) ? null : extra.Trim(),
+            ClassList.Align("justify-self", horizontal),
+            ClassList.Align("self", vertical),
         ];
-        return string.Join(' ', parts.OfType<string>());
+        return ClassList.Join(extra, parts);
     }
 
     /// <summary>
@@ -311,14 +310,5 @@ internal static class CollectionViewClasses
         SnapPointsAlignment.Center => "center",
         SnapPointsAlignment.End => "end",
         _ => throw new ArgumentOutOfRangeException(nameof(align), align, "Alignment is not a snap alignment."),
-    };
-
-    private static string Place(string kind, LayoutOptions options) => options.Alignment switch
-    {
-        LayoutAlignment.Start => $"{kind}-start",
-        LayoutAlignment.Center => $"{kind}-center",
-        LayoutAlignment.End => $"{kind}-end",
-        LayoutAlignment.Fill => $"{kind}-stretch",
-        _ => throw new ArgumentOutOfRangeException(nameof(options), options.Alignment, "Alignment is not a layout alignment."),
     };
 }

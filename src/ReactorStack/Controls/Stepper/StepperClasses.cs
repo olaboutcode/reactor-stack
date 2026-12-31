@@ -24,8 +24,8 @@ internal static class StepperClasses
     {
         string?[] parts =
         [
-            Place("justify-self", horizontal),
-            Place("self", vertical),
+            ClassList.Align("justify-self", horizontal),
+            ClassList.Align("self", vertical),
             "inline-flex",
             "min-w-0",
             horizontal.Alignment == LayoutAlignment.Fill ? "w-full" : "w-fit",
@@ -33,9 +33,8 @@ internal static class StepperClasses
             "items-center",
             horizontal.Alignment == LayoutAlignment.Fill ? "justify-between" : null,
             "gap-[var(--spacing-sm)]",
-            string.IsNullOrWhiteSpace(extra) ? null : extra.Trim(),
         ];
-        return string.Join(' ', parts.OfType<string>());
+        return ClassList.Join(extra, parts);
     }
 
     public static string Shown(double value, double minimum, double maximum, double increment)
@@ -96,13 +95,4 @@ internal static class StepperClasses
         Math.Clamp(value, minimum, maximum);
 
     private static string Format(double value) => value.ToString(CultureInfo.InvariantCulture);
-
-    private static string Place(string kind, LayoutOptions options) => options.Alignment switch
-    {
-        LayoutAlignment.Start => $"{kind}-start",
-        LayoutAlignment.Center => $"{kind}-center",
-        LayoutAlignment.End => $"{kind}-end",
-        LayoutAlignment.Fill => $"{kind}-stretch",
-        _ => throw new ArgumentOutOfRangeException(nameof(options), options.Alignment, "Alignment is not a layout alignment."),
-    };
 }

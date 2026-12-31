@@ -20,8 +20,8 @@ internal static class RadioButtonClasses
     {
         string?[] parts =
         [
-            Place("justify-self", horizontal),
-            Place("self", vertical),
+            ClassList.Align("justify-self", horizontal),
+            ClassList.Align("self", vertical),
             "inline-flex",
             "items-center",
             "gap-[var(--spacing-sm)]",
@@ -30,9 +30,8 @@ internal static class RadioButtonClasses
             sized ? null : "text-sm",
             colored ? null : "text-[hsl(var(--foreground))]",
             isEnabled ? "cursor-pointer" : "cursor-not-allowed opacity-50",
-            string.IsNullOrWhiteSpace(extra) ? null : extra.Trim(),
         ];
-        return string.Join(' ', parts.OfType<string>());
+        return ClassList.Join(extra, parts);
     }
 
     public static string? Name(string? groupName) =>
@@ -42,13 +41,4 @@ internal static class RadioButtonClasses
         string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 
     public static bool Next(object? value) => value is bool flag ? flag : true;
-
-    private static string Place(string kind, LayoutOptions options) => options.Alignment switch
-    {
-        LayoutAlignment.Start => $"{kind}-start",
-        LayoutAlignment.Center => $"{kind}-center",
-        LayoutAlignment.End => $"{kind}-end",
-        LayoutAlignment.Fill => $"{kind}-stretch",
-        _ => throw new ArgumentOutOfRangeException(nameof(options), options.Alignment, "Alignment is not a layout alignment."),
-    };
 }

@@ -34,9 +34,8 @@ internal static class BoxClasses
             Corner(radius, cornerRadius),
             "text-sm",
             "font-medium",
-            string.IsNullOrWhiteSpace(extra) ? null : extra.Trim(),
         ];
-        return string.Join(' ', parts.OfType<string>());
+        return ClassList.Join(extra, parts);
     }
 
     public static string? Style(
@@ -60,17 +59,12 @@ internal static class BoxClasses
 
     private static string? SizeStyle(string property, string? size) => size is null ? null : $"{property}: {size};";
 
-    private static string Place(string kind, LayoutOptions options, string? size) =>
-        options.Alignment == LayoutAlignment.Fill && !string.IsNullOrWhiteSpace(size)
+    private static string Place(string kind, LayoutOptions options, string? size)
+    {
+        return options.Alignment == LayoutAlignment.Fill && !string.IsNullOrWhiteSpace(size)
             ? $"{kind}-center"
-            : options.Alignment switch
-            {
-                LayoutAlignment.Start => $"{kind}-start",
-                LayoutAlignment.Center => $"{kind}-center",
-                LayoutAlignment.End => $"{kind}-end",
-                LayoutAlignment.Fill => $"{kind}-stretch",
-                _ => throw new ArgumentOutOfRangeException(nameof(options), options.Alignment, "Alignment is not a layout alignment."),
-            };
+            : ClassList.Align(kind, options);
+    }
 
     private static string Color(BoxColor color) => color switch
     {

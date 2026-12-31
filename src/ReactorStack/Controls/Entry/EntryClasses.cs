@@ -17,8 +17,8 @@ internal static class EntryClasses
     {
         string?[] parts =
         [
-            Place("justify-self", horizontal),
-            Place("self", vertical),
+            ClassList.Align("justify-self", horizontal),
+            ClassList.Align("self", vertical),
             "min-w-0",
             horizontal.Alignment == LayoutAlignment.Fill ? "w-full" : null,
             "rounded-[var(--radius)]",
@@ -36,9 +36,8 @@ internal static class EntryClasses
             "disabled:cursor-not-allowed",
             "disabled:opacity-50",
             "read-only:bg-[hsl(var(--muted))]",
-            string.IsNullOrWhiteSpace(extra) ? null : extra.Trim(),
         ];
-        return string.Join(' ', parts.OfType<string>());
+        return ClassList.Join(extra, parts);
     }
 
     public static int? Limit(int maxLength) =>
@@ -51,13 +50,4 @@ internal static class EntryClasses
         var limit = Limit(maxLength);
         return limit is int max && text.Length > max ? text[..max] : text;
     }
-
-    private static string Place(string kind, LayoutOptions options) => options.Alignment switch
-    {
-        LayoutAlignment.Start => $"{kind}-start",
-        LayoutAlignment.Center => $"{kind}-center",
-        LayoutAlignment.End => $"{kind}-end",
-        LayoutAlignment.Fill => $"{kind}-stretch",
-        _ => throw new ArgumentOutOfRangeException(nameof(options), options.Alignment, "Alignment is not a layout alignment."),
-    };
 }

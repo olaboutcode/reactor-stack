@@ -34,15 +34,14 @@ internal static class SliderClasses
             ..Head("webkit-slider-thumb", thumbColor, image, inset: true),
             ..MozTrack(customTrack),
             ..Head("moz-range-thumb", thumbColor, image, inset: false),
-            string.IsNullOrWhiteSpace(extra) ? null : extra.Trim(),
         ];
-        return string.Join(' ', parts.OfType<string>());
+        return ClassList.Join(extra, parts);
     }
 
     private static string[] Face(LayoutOptions horizontal, LayoutOptions vertical) =>
     [
-        Place("justify-self", horizontal),
-        Place("self", vertical),
+        ClassList.Align("justify-self", horizontal),
+        ClassList.Align("self", vertical),
         "block",
         "min-w-0",
         horizontal.Alignment == LayoutAlignment.Fill ? "w-full" : "w-fit",
@@ -228,13 +227,4 @@ internal static class SliderClasses
     }
 
     private static string Format(double value) => value.ToString(CultureInfo.InvariantCulture);
-
-    private static string Place(string kind, LayoutOptions options) => options.Alignment switch
-    {
-        LayoutAlignment.Start => $"{kind}-start",
-        LayoutAlignment.Center => $"{kind}-center",
-        LayoutAlignment.End => $"{kind}-end",
-        LayoutAlignment.Fill => $"{kind}-stretch",
-        _ => throw new ArgumentOutOfRangeException(nameof(options), options.Alignment, "Alignment is not a layout alignment."),
-    };
 }

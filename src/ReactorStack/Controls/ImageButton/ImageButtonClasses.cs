@@ -18,8 +18,8 @@ internal static class ImageButtonClasses
         _ = ImageClasses.Alt(alt);
         string?[] parts =
         [
-            Place("justify-self", horizontal),
-            Place("self", vertical),
+            ClassList.Align("justify-self", horizontal),
+            ClassList.Align("self", vertical),
             "inline-flex",
             "items-center",
             "justify-center",
@@ -36,20 +36,10 @@ internal static class ImageButtonClasses
             "focus-visible:outline-2",
             "focus-visible:outline-offset-2",
             "focus-visible:outline-[hsl(var(--primary))]",
-            string.IsNullOrWhiteSpace(extra) ? null : extra.Trim(),
         ];
-        return string.Join(' ', parts.OfType<string>());
+        return ClassList.Join(extra, parts);
     }
 
     public static string Picture(Aspect aspect) =>
         $"block h-full w-full max-h-full max-w-full object-center {ImageClasses.Fit(aspect)}";
-
-    private static string Place(string kind, LayoutOptions options) => options.Alignment switch
-    {
-        LayoutAlignment.Start => $"{kind}-start",
-        LayoutAlignment.Center => $"{kind}-center",
-        LayoutAlignment.End => $"{kind}-end",
-        LayoutAlignment.Fill => $"{kind}-stretch",
-        _ => throw new ArgumentOutOfRangeException(nameof(options), options.Alignment, "Alignment is not a layout alignment."),
-    };
 }

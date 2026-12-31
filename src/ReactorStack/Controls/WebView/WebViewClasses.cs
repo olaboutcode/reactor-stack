@@ -11,28 +11,18 @@ internal static class WebViewClasses
     {
         string?[] parts =
         [
-            Place("justify-self", horizontal),
-            Place("self", vertical),
+            ClassList.Align("justify-self", horizontal),
+            ClassList.Align("self", vertical),
             "block",
             "min-w-0",
             "max-w-full",
             horizontal.Alignment == LayoutAlignment.Fill ? "w-full" : "w-fit",
             "border-0",
             "bg-[hsl(var(--muted))]",
-            string.IsNullOrWhiteSpace(extra) ? null : extra.Trim(),
         ];
-        return string.Join(' ', parts.OfType<string>());
+        return ClassList.Join(extra, parts);
     }
 
     public static string? Url(string? source) =>
         string.IsNullOrWhiteSpace(source) ? null : source.Trim();
-
-    private static string Place(string kind, LayoutOptions options) => options.Alignment switch
-    {
-        LayoutAlignment.Start => $"{kind}-start",
-        LayoutAlignment.Center => $"{kind}-center",
-        LayoutAlignment.End => $"{kind}-end",
-        LayoutAlignment.Fill => $"{kind}-stretch",
-        _ => throw new ArgumentOutOfRangeException(nameof(options), options.Alignment, "Alignment is not a layout alignment."),
-    };
 }

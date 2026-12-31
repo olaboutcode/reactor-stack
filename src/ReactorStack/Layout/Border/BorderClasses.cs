@@ -22,17 +22,16 @@ internal static class BorderClasses
         var paint = Paint(stroke);
         string?[] parts =
         [
-            Place("justify-self", horizontal),
-            Place("self", vertical),
+            ClassList.Align("justify-self", horizontal),
+            ClassList.Align("self", vertical),
             "box-border",
             "overflow-hidden",
             width == 1 ? "border" : null,
             paint is null ? "border-[hsl(var(--border))]" : null,
             Shape(shape),
-            Pad(padding),
-            string.IsNullOrWhiteSpace(extra) ? null : extra.Trim(),
+            ClassList.Pad(padding),
         ];
-        return string.Join(' ', parts.OfType<string>());
+        return ClassList.Join(extra, parts);
     }
 
     public static string? Style(string? stroke, double thickness)
@@ -152,24 +151,4 @@ internal static class BorderClasses
         return unit is "px" or "rem" or "em" or "%" or "ch" or "ex" or "vw" or "vh" or "vmin" or "vmax"
             or "svh" or "dvh" or "lvh" or "svw" or "dvw" or "lvw" or "cqw" or "cqh";
     }
-
-    private static string? Pad(LayoutSpacing spacing) => spacing switch
-    {
-        LayoutSpacing.None => null,
-        LayoutSpacing.Xs => "p-[var(--spacing-xs)]",
-        LayoutSpacing.Sm => "p-[var(--spacing-sm)]",
-        LayoutSpacing.Md => "p-[var(--spacing-md)]",
-        LayoutSpacing.Lg => "p-[var(--spacing-lg)]",
-        LayoutSpacing.Xl => "p-[var(--spacing-xl)]",
-        _ => throw new ArgumentOutOfRangeException(nameof(spacing), spacing, "Padding is not a theme step."),
-    };
-
-    private static string Place(string kind, LayoutOptions options) => options.Alignment switch
-    {
-        LayoutAlignment.Start => $"{kind}-start",
-        LayoutAlignment.Center => $"{kind}-center",
-        LayoutAlignment.End => $"{kind}-end",
-        LayoutAlignment.Fill => $"{kind}-stretch",
-        _ => throw new ArgumentOutOfRangeException(nameof(options), options.Alignment, "Alignment is not a layout alignment."),
-    };
 }

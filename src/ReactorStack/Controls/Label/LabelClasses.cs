@@ -20,8 +20,8 @@ internal static class LabelClasses
         _ = Tag(heading);
         string?[] parts =
         [
-            Place("justify-self", horizontal),
-            Place("self", vertical),
+            ClassList.Align("justify-self", horizontal),
+            ClassList.Align("self", vertical),
             "block",
             "min-w-0",
             horizontal.Alignment == LayoutAlignment.Fill ? "w-full" : "w-fit",
@@ -30,10 +30,9 @@ internal static class LabelClasses
             "break-words",
             Type(heading, sized),
             colored ? null : "text-[hsl(var(--foreground))]",
-            Inset(padding),
-            string.IsNullOrWhiteSpace(extra) ? null : extra.Trim(),
+            ClassList.Pad(padding),
         ];
-        return string.Join(' ', parts.OfType<string>());
+        return ClassList.Join(extra, parts);
     }
 
     /// <summary>
@@ -98,33 +97,10 @@ internal static class LabelClasses
             : throw new ArgumentOutOfRangeException(nameof(lineHeight), lineHeight, "Line height is a multiplier greater than 0.");
     }
 
-    private static string? Inset(LayoutSpacing padding)
-    {
-        return padding switch
-        {
-            LayoutSpacing.None => null,
-            LayoutSpacing.Xs => "p-[var(--spacing-xs)]",
-            LayoutSpacing.Sm => "p-[var(--spacing-sm)]",
-            LayoutSpacing.Md => "p-[var(--spacing-md)]",
-            LayoutSpacing.Lg => "p-[var(--spacing-lg)]",
-            LayoutSpacing.Xl => "p-[var(--spacing-xl)]",
-            _ => throw new ArgumentOutOfRangeException(nameof(padding), padding, "Padding is not a theme step."),
-        };
-    }
-
     private static string Number(double value)
     {
         var text = value.ToString("0.########", CultureInfo.InvariantCulture);
         var dot = text.IndexOf('.', StringComparison.Ordinal);
         return dot < 0 ? text : text.TrimEnd('0').TrimEnd('.');
     }
-
-    private static string Place(string kind, LayoutOptions options) => options.Alignment switch
-    {
-        LayoutAlignment.Start => $"{kind}-start",
-        LayoutAlignment.Center => $"{kind}-center",
-        LayoutAlignment.End => $"{kind}-end",
-        LayoutAlignment.Fill => $"{kind}-stretch",
-        _ => throw new ArgumentOutOfRangeException(nameof(options), options.Alignment, "Alignment is not a layout alignment."),
-    };
 }

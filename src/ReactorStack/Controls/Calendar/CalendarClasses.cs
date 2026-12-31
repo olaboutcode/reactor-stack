@@ -47,8 +47,8 @@ internal static class CalendarClasses
     {
         string?[] parts =
         [
-            Place("justify-self", horizontal),
-            Place("self", vertical),
+            ClassList.Align("justify-self", horizontal),
+            ClassList.Align("self", vertical),
             "min-w-0",
             "shrink-0",
             card && horizontal.Alignment == LayoutAlignment.Fill ? "w-full" : "w-fit",
@@ -58,9 +58,8 @@ internal static class CalendarClasses
             card ? "border-[hsl(var(--border))]" : null,
             card ? "bg-[hsl(var(--background))]" : null,
             "p-[var(--spacing-md)]",
-            string.IsNullOrWhiteSpace(extra) ? null : extra.Trim(),
         ];
-        return string.Join(' ', parts.OfType<string>());
+        return ClassList.Join(extra, parts);
     }
 
     public static string Cell(bool inMonth, bool selected, bool cursor, bool enabled, bool today)
@@ -272,13 +271,4 @@ internal static class CalendarClasses
             }
         }
     }
-
-    private static string Place(string kind, LayoutOptions options) => options.Alignment switch
-    {
-        LayoutAlignment.Start => $"{kind}-start",
-        LayoutAlignment.Center => $"{kind}-center",
-        LayoutAlignment.End => $"{kind}-end",
-        LayoutAlignment.Fill => $"{kind}-stretch",
-        _ => throw new ArgumentOutOfRangeException(nameof(options), options.Alignment, "Alignment is not a layout alignment."),
-    };
 }

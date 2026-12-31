@@ -20,14 +20,13 @@ internal static class DropdownClasses
             "relative",
             "isolate",
             open ? "z-50" : null,
-            Place("justify-self", horizontal),
-            Place("self", vertical),
+            ClassList.Align("justify-self", horizontal),
+            ClassList.Align("self", vertical),
             "min-w-0",
             horizontal.Alignment == LayoutAlignment.Fill ? "w-full" : "w-fit",
             "max-w-full",
-            string.IsNullOrWhiteSpace(extra) ? null : extra.Trim(),
         ];
-        return string.Join(' ', parts.OfType<string>());
+        return ClassList.Join(extra, parts);
     }
 
     public static string Panel(bool above, bool shown, LayoutAlignment align, bool fit = false)
@@ -70,13 +69,4 @@ internal static class DropdownClasses
     }
 
     public static string? LimitStyle(double limit) => limit > 0 ? $"max-height: {limit.ToString(CultureInfo.InvariantCulture)}px" : null;
-
-    private static string Place(string kind, LayoutOptions options) => options.Alignment switch
-    {
-        LayoutAlignment.Start => $"{kind}-start",
-        LayoutAlignment.Center => $"{kind}-center",
-        LayoutAlignment.End => $"{kind}-end",
-        LayoutAlignment.Fill => $"{kind}-stretch",
-        _ => throw new ArgumentOutOfRangeException(nameof(options), options.Alignment, "Alignment is not a layout alignment."),
-    };
 }
