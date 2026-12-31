@@ -1,0 +1,182 @@
+@using Microsoft.AspNetCore.Components.Web
+@using HStackSpacing = ReactorStack.Layout.HStack.StackSpacing
+@using ReactorStack.Controls.ActivityIndicator
+@implements IAsyncDisposable
+@inject IAnime Anime
+
+<ReactorStack.Controls.Button.Button
+    Class="@ButtonClass"
+    VCenter
+    IsEnabled="@(IsEnabled && !Loading)"
+    OnClicked="Clicked"
+    TextColor="@VariantInk"
+    Text="@VisibleText"
+    @attributes="AdditionalAttributes">
+    @if (Loading)
+    {
+        <HStack Spacing="HStackSpacing.Sm" Class="items-center">
+            <ActivityIndicator IsRunning="true" Color="currentColor" />
+            @if (!string.IsNullOrWhiteSpace(Text))
+            {
+                @Text
+            }
+            else
+            {
+                @ChildContent
+            }
+        </HStack>
+    }
+    else if (string.IsNullOrWhiteSpace(Text))
+    {
+        @ChildContent
+    }
+</ReactorStack.Controls.Button.Button>
+
+@code {
+    private readonly string _target = "rs-" + Guid.NewGuid().ToString("N");
+    private Timeline? _press;
+
+    /// <summary>
+    /// Paint. The default is <see cref="ButtonVariant.Default"/>.
+    /// </summary>
+    [Parameter]
+    public ButtonVariant Variant { get; set; } = ButtonVariant.Default;
+
+    /// <summary>
+    /// Padding and type size. The default is <see cref="ComponentSize.Md"/>.
+    /// </summary>
+    [Parameter]
+    public ComponentSize Size { get; set; } = ComponentSize.Md;
+
+    /// <summary>
+    /// Label. Child content is the label when this is unset.
+    /// </summary>
+    [Parameter]
+    public string? Text { get; set; }
+
+    /// <summary>
+    /// Label used when <see cref="Text"/> is unset.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
+    /// Raised when the button is clicked.
+    /// </summary>
+    [Parameter]
+    public EventCallback<MouseEventArgs> OnClick { get; set; }
+
+    /// <summary>
+    /// Shows a spinner with the label and disables the button.
+    /// </summary>
+    [Parameter]
+    public bool Loading { get; set; }
+
+    /// <summary>
+    /// False disables the button. Loading disables it as well.
+    /// </summary>
+    [Parameter]
+    public bool IsEnabled { get; set; } = true;
+
+    /// <summary>
+    /// Extra Tailwind classes appended after the variant classes.
+    /// </summary>
+    [Parameter]
+    public string? Class { get; set; }
+
+    /// <summary>
+    /// Extra attributes written on the base button.
+    /// </summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+#pragma warning disable MA0016 // Blazor captures unmatched attributes in Dictionary<string, object>.
+    public Dictionary<string, object>? AdditionalAttributes { get; set; }
+#pragma warning restore MA0016
+
+    private string? VisibleText => Loading || string.IsNullOrWhiteSpace(Text) ? null : Text;
+
+    private string ButtonClass
+    {
+        get
+        {
+            var classes = new List<string> { _target, VariantClass, SizeClass };
+            if (!string.IsNullOrWhiteSpace(Class))
+            {
+                classes.Add(Class.Trim());
+            }
+
+            return string.Join(' ', classes);
+        }
+    }
+
+    // The base button always emits a fill, a type size, and its own inset. Tailwind keeps
+    // one utility per property, so a utility that has to win over those is marked important.
+    // Vertical padding stays on the base inset. Equal padding on every side made the button too tall.
+    private string VariantClass => Variant switch
+    {
+        ButtonVariant.Default => "!bg-[hsl(var(--primary))] !text-[hsl(var(--primary-foreground))] hover:opacity-90",
+        ButtonVariant.Outline => "border border-[hsl(var(--border))] !bg-transparent !text-[hsl(var(--foreground))] hover:!bg-[hsl(var(--muted))]",
+        ButtonVariant.Ghost => "!bg-transparent !text-[hsl(var(--foreground))] hover:!bg-[hsl(var(--muted))]",
+        ButtonVariant.Destructive => "!bg-[hsl(var(--destructive))] !text-[hsl(var(--destructive-foreground))] hover:opacity-90",
+        ButtonVariant.Link => "!bg-transparent !text-[hsl(var(--primary))] underline-offset-4 hover:underline",
+        _ => throw new ArgumentOutOfRangeException(nameof(Variant), Variant, "Variant is not a button variant."),
+    };
+
+    private string SizeClass => Size switch
+    {
+        ComponentSize.Sm => "!px-[var(--spacing-sm)] !py-[var(--spacing-xs)] text-sm",
+        ComponentSize.Md => "!text-base",
+        ComponentSize.Lg => "!px-[var(--spacing-lg)] !py-[var(--spacing-sm)] !text-lg",
+        ComponentSize.Icon => "!px-[var(--spacing-sm)] !py-[var(--spacing-sm)] !min-w-[calc(1.25rem+2*var(--spacing-sm))] text-sm",
+        _ => throw new ArgumentOutOfRangeException(nameof(Size), Size, "Size is not a button size."),
+    };
+
+    private string? VariantInk => Variant switch
+    {
+        ButtonVariant.Outline => "hsl(var(--foreground))",
+        ButtonVariant.Ghost => "hsl(var(--foreground))",
+        ButtonVariant.Destructive => "hsl(var(--destructive-foreground))",
+        ButtonVariant.Link => "hsl(var(--primary))",
+        ButtonVariant.Default => null,
+        _ => throw new ArgumentOutOfRangeException(nameof(Variant), Variant, "Variant is not a button variant."),
+    };
+
+    private async Task Clicked(MouseEventArgs args)
+    {
+        if (IsEnabled && !Loading)
+        {
+            await PressAsync().ConfigureAwait(false);
+        }
+
+        await InvokeAsync(() => OnClick.InvokeAsync(args)).ConfigureAwait(false);
+    }
+
+    private async Task PressAsync()
+    {
+        if (_press is not null)
+        {
+            await _press.DisposeAsync().ConfigureAwait(false);
+            _press = null;
+        }
+
+        _press = await Anime.CreateTimeline(props => props.AutoPlay(false)).ConfigureAwait(false);
+        await _press.AddAsync(props => props
+            .Targets("." + _target)
+            .Scale(0.98)
+            .Duration(75)
+            .Ease(Easing.InOutQuad)).ConfigureAwait(false);
+        await _press.AddAsync(props => props
+            .Targets("." + _target)
+            .Scale(1)
+            .Duration(75)
+            .Ease(Easing.InOutQuad)).ConfigureAwait(false);
+        await _press.Play().ConfigureAwait(false);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_press is not null)
+        {
+            await _press.DisposeAsync().ConfigureAwait(false);
+        }
+    }
+}

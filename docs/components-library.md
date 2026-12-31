@@ -12,7 +12,9 @@ An animated component injects `IAnime`. The host registers it once:
 builder.Services.AddBlazorAnime();
 ```
 
-The composed sample does this in `samples/ReactorStack.High/Program.cs`. Blazor loads the package script.
+The composed sample does this in `samples/ReactorStack.High/Program.cs`. Blazor loads the package script. The composed button is on `/components`.
+
+`Button` takes `Variant` (`Default`, `Outline`, `Ghost`, `Destructive`, `Link`), `Size` (`Sm`, `Md`, `Lg`, `Icon`), `Text`, `OnClick`, `Loading`, and `IsEnabled`. `Sm`, `Md`, and `Lg` keep the base vertical inset and step the horizontal padding and the type. `Icon` uses equal padding from `--spacing-sm`. `Loading` disables the button and shows an `ActivityIndicator` with the label. A press scales the button to `0.98` and back over 150ms.
 
 ```bash
 dotnet run --project samples/ReactorStack.High

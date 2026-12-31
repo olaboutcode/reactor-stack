@@ -54,7 +54,7 @@ dotnet run --project samples/ReactorStack.Base
 | `/progressbar` | `ProgressBar` |
 | `/dialog` | `Dialog` |
 
-Composed components are shown in `samples/ReactorStack.High`.
+Composed components are shown in `samples/ReactorStack.High`. The button is at `/components`.
 
 ```bash
 dotnet run --project samples/ReactorStack.High

@@ -1,0 +1,62 @@
+@page "/components"
+@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
+@using ReactorStack.Components.Button
+
+<PageTitle>Components</PageTitle>
+
+<main>
+    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="1" Text="Components" />
+            <Label Text="Composed from the base library. Variant, size, and loading sit on the button. The base button stays beside it." />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Variant" />
+            <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
+                <Button id="variant-default" Text="Default" OnClick="Count" />
+                <Button id="variant-outline" Text="Outline" Variant="ButtonVariant.Outline" OnClick="Count" />
+                <Button id="variant-ghost" Text="Ghost" Variant="ButtonVariant.Ghost" OnClick="Count" />
+                <Button id="variant-destructive" Text="Destructive" Variant="ButtonVariant.Destructive" OnClick="Count" />
+                <Button id="variant-link" Text="Link" Variant="ButtonVariant.Link" OnClick="Count" />
+            </div>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Size" />
+            <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
+                <Button id="size-sm" Text="Small" Size="ComponentSize.Sm" OnClick="Count" />
+                <Button id="size-md" Text="Medium" Size="ComponentSize.Md" OnClick="Count" />
+                <Button id="size-lg" Text="Large" Size="ComponentSize.Lg" OnClick="Count" />
+                <Button id="size-icon" Text="+" Size="ComponentSize.Icon" OnClick="Count" />
+            </div>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Loading" />
+            <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
+                <Button id="loading-toggle" Text="Save" Loading="@_loading" />
+                <Button Text="@(_loading ? "Stop" : "Load")" Variant="ButtonVariant.Outline" OnClick="Toggle" />
+                <Button id="loading-fixed" Text="Wait" Loading="true" />
+            </div>
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Base" />
+            <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
+                <Button id="composed" Text="Composed" OnClick="Count" />
+                <ReactorStack.Controls.Button.Button id="base" Text="Base" VCenter OnClicked="Count" />
+            </div>
+            <Label id="clicks" Text="@("Clicks " + _clicks)" />
+        </VStack>
+    </VStack>
+</main>
+
+@code {
+    private int _clicks;
+    private bool _loading;
+
+    private void Count() => _clicks++;
+
+    private void Toggle() => _loading = !_loading;
+}
