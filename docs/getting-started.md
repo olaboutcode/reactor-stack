@@ -69,7 +69,7 @@ Shared parameters such as `Padding`, `Width`, and `IsEnabled` are documented in 
 ## Run the sample
 
 ```bash
-dotnet run --project samples/ReactorStack.Web
+dotnet run --project samples/ReactorStack.Base
 ```
 
-The sample is `samples/ReactorStack.Web`, a Blazor Web App on Interactive Server. It loads Tailwind from the CDN, sets Lexend as the typeface, and wraps the page in `ThemeProvider`. Routes are listed on the [docs home](README.md).
+The base sample is `samples/ReactorStack.Base`, a Blazor Web App on Interactive Server. It loads Tailwind from the CDN, sets Lexend as the typeface, and wraps the page in `ThemeProvider`. Routes are listed on the [docs home](README.md). Composed components are shown in `samples/ReactorStack.High`.

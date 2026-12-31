@@ -1,0 +1,20 @@
+@inherits LayoutComponentBase
+
+<ThemeProvider Theme="AppTheme.Default">
+    <div class="min-h-dvh">
+        <header class="border-b border-[hsl(var(--border))]">
+            <div class="mx-auto flex max-w-2xl flex-wrap items-center gap-[var(--spacing-lg)] px-6 py-4">
+                <NavLink href="" Match="NavLinkMatch.All" class="text-sm font-medium text-[hsl(var(--muted-foreground))]" ActiveClass="text-[hsl(var(--foreground))]">
+                    High
+                </NavLink>
+            </div>
+        </header>
+        @Body
+    </div>
+</ThemeProvider>
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>

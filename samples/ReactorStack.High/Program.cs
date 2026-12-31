@@ -1,10 +1,12 @@
-using ReactorStack.Web.Components;
+using BlazorAnime;
+using ReactorStack.High.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+builder.Services.AddBlazorAnime();
 
 var app = builder.Build();
 

@@ -1,9 +1,13 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/ReactorStack/ReactorStack.csproj" />
+    <Project Path="src/ReactorStack.Components/ReactorStack.Components.csproj" />
   </Folder>
   <Folder Name="/samples/">
-    <Project Path="samples/ReactorStack.Web/ReactorStack.Web.csproj">
+    <Project Path="samples/ReactorStack.Base/ReactorStack.Base.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="samples/ReactorStack.High/ReactorStack.High.csproj">
       <Deploy />
     </Project>
   </Folder>

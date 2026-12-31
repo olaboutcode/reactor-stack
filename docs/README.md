@@ -12,10 +12,15 @@ The public landing page is the repository [README](../README.md). This folder is
 - [Primitives](primitives.md) lists the parameters on `View`, `Layout`, and `InputView`.
 - [Components](components/README.md) indexes layouts, controls, and overlays.
 - [Recipes](recipes.md) shows a form, a card, a list, a dialog, and a themed page.
+- [Higher-level components](components-library.md) describes the composed library.
 
-## Sample routes
+## Samples
 
-Run the sample with `dotnet run --project samples/ReactorStack.Web`.
+The base gallery is `samples/ReactorStack.Base`.
+
+```bash
+dotnet run --project samples/ReactorStack.Base
+```
 
 | Route | Components |
 | --- | --- |
@@ -48,3 +53,9 @@ Run the sample with `dotnet run --project samples/ReactorStack.Web`.
 | `/activityindicator` | `ActivityIndicator` |
 | `/progressbar` | `ProgressBar` |
 | `/dialog` | `Dialog` |
+
+Composed components are shown in `samples/ReactorStack.High`.
+
+```bash
+dotnet run --project samples/ReactorStack.High
+```

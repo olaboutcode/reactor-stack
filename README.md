@@ -29,10 +29,16 @@ Wrap the page in `ThemeProvider` and load Tailwind so the component classes appl
 ## Sample
 
 ```bash
-dotnet run --project samples/ReactorStack.Web
+dotnet run --project samples/ReactorStack.Base
 ```
 
-The sample is a Blazor Web App. Stacks are at `/stack`, and each other component has its own route. The [docs home](docs/README.md) lists them.
+The base sample is a Blazor Web App. Stacks are at `/stack`, and each other component has its own route. The [docs home](docs/README.md) lists them.
+
+Composed components are shown in `samples/ReactorStack.High`:
+
+```bash
+dotnet run --project samples/ReactorStack.High
+```
 
 ## Docs
 

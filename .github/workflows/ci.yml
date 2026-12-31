@@ -30,5 +30,7 @@ jobs:
       - name: Test
         run: dotnet test tests/ReactorStack.Tests/ReactorStack.Tests.csproj -c Release --verbosity normal
 
-      - name: Build sample
-        run: dotnet build samples/ReactorStack.Web/ReactorStack.Web.csproj -c Release
+      - name: Build samples
+        run: |
+          dotnet build samples/ReactorStack.Base/ReactorStack.Base.csproj -c Release
+          dotnet build samples/ReactorStack.High/ReactorStack.High.csproj -c Release
