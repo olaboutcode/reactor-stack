@@ -186,7 +186,12 @@
         {
             await _cursorButton.FocusAsync();
         }
-        catch (Exception ex) when (ex is JSException or JSDisconnectedException or ObjectDisposedException or TaskCanceledException or InvalidOperationException)
+        catch (Exception ex) when (
+            ex is JSException
+            or JSDisconnectedException
+            or ObjectDisposedException
+            or TaskCanceledException
+            or InvalidOperationException)
         {
         }
     }
