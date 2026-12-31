@@ -26,6 +26,7 @@ public sealed record AppTheme
             MutedForeground = "215 16% 47%",
             Border = "214 32% 91%",
             Destructive = "0 84% 60%",
+            DestructiveForeground = "210 40% 98%",
         },
         Spacing = new SpacingScale
         {

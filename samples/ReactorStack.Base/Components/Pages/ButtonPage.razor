@@ -57,6 +57,11 @@
         </VStack>
 
         <VStack Spacing="VStackSpacing.Sm">
+            <Label Heading="2" Text="Destructive" />
+            <Button id="destructive" Text="Delete" TextColor="hsl(var(--destructive-foreground))" BackgroundColor="hsl(var(--destructive))" OnClicked="Count" />
+        </VStack>
+
+        <VStack Spacing="VStackSpacing.Sm">
             <Label Heading="2" Text="Chrome" />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
                 <Button id="round" Text="Round" CornerRadius="16" />

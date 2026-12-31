@@ -28,6 +28,7 @@
 | `MutedForeground` | `--muted-foreground` |
 | `Border` | `--border` |
 | `Destructive` | `--destructive` |
+| `DestructiveForeground` | `--destructive-foreground` |
 
 `SpacingScale` stores CSS lengths.
 
@@ -62,6 +63,7 @@
 | Muted foreground | `215 16% 47%` |
 | Border | `214 32% 91%` |
 | Destructive | `0 84% 60%` |
+| Destructive foreground | `210 40% 98%` |
 
 Spacing and radius defaults are the tables above.
 
@@ -115,4 +117,4 @@ rounded-[var(--radius)]
 
 `VStack.Spacing`, `HStack.Spacing`, `Grid` gaps, `Padding`, and `Margin` map the enum steps onto `--spacing-*`. `BoxView.CornerRadius` maps onto the radius variables. A button with no `CornerRadius` uses `--radius`.
 
-The shipping controls paint themselves with `--primary`, `--primary-foreground`, `--background`, `--foreground`, `--muted`, `--muted-foreground`, and `--border`. `ThemeProvider` also writes `--destructive`. The sample error page reads it. Pass a CSS color to a parameter such as `TextColor` or `BackgroundColor` when a single control should leave the theme.
+The shipping controls paint themselves with `--primary`, `--primary-foreground`, `--background`, `--foreground`, `--muted`, `--muted-foreground`, and `--border`. `ThemeProvider` also writes `--destructive` and `--destructive-foreground`. The button sample shows the foreground on a destructive fill. The sample error page reads `--destructive`. Pass a CSS color to a parameter such as `TextColor` or `BackgroundColor` when a single control should leave the theme.

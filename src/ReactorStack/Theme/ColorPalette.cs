@@ -21,4 +21,6 @@ public sealed record ColorPalette
     public required string Border { get; init; }
 
     public required string Destructive { get; init; }
+
+    public required string DestructiveForeground { get; init; }
 }
