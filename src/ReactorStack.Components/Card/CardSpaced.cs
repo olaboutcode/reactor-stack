@@ -10,8 +10,8 @@ namespace ReactorStack.Components.Card;
 public abstract class CardSpaced : CardSlot
 {
     /// <summary>
-    /// Gap between children. The default is <see cref="LayoutSpacing.None"/>.
+    /// Gap between children. The default is <see cref="Spacing.None"/>.
     /// </summary>
     [Parameter]
-    public LayoutSpacing Spacing { get; set; } = LayoutSpacing.None;
+    public Spacing Spacing { get; set; } = Spacing.None;
 }

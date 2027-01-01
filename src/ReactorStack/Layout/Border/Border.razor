@@ -11,10 +11,10 @@
 
 @code {
     /// <summary>
-    /// Padding inside the border, on every side. The default is <see cref="LayoutSpacing.None"/>.
+    /// Padding inside the border. A <see cref="Thickness"/> of theme steps. The default is <see cref="Spacing.None"/>.
     /// </summary>
     [Parameter]
-    public LayoutSpacing Padding { get; set; } = LayoutSpacing.None;
+    public Thickness Padding { get; set; } = Spacing.None;
 
     /// <summary>
     /// Stroke color. A CSS color. Leave unset and the stroke reads <c>--border</c>.

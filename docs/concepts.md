@@ -7,7 +7,7 @@ A Reactor.Stack component is a Razor tag. Parameters use the short names from [M
 Parent and child are both components. The parent declares a `ChildContent` parameter, and the markup nested inside the tag is that content.
 
 ```razor
-<VStack Spacing="LayoutSpacing.Md">
+<VStack Spacing="Spacing.Md">
     <Label Text="Name" />
     <Entry @bind-Text="name" Placeholder="Name" />
 </VStack>
@@ -39,18 +39,28 @@ Tailwind is the class layer: horizontal alignment is `justify-self-*`, and verti
 
 ## Spacing and padding
 
-`LayoutSpacing` in `ReactorStack.Primitives` is the one spacing scale: `None`, `Xs`, `Sm`, `Md`, `Lg`, and `Xl`. `None` adds no class. The other steps read `--spacing-xs` through `--spacing-xl`.
+`Spacing` in `ReactorStack.Primitives` is the one spacing scale: `None`, `Xs`, `Sm`, `Md`, `Lg`, and `Xl`. `None` adds no class. The other steps read `--spacing-xs` through `--spacing-xl`.
 
-`VStack.Spacing`, `HStack.Spacing`, `Grid.RowSpacing`, `Grid.ColumnSpacing`, `Padding`, and `Margin` all use it.
+`VStack.Spacing`, `HStack.Spacing`, `Grid.RowSpacing`, and `Grid.ColumnSpacing` are one step. The gap between children stays a single step.
+
+`Padding` and `Margin` are a `Thickness` of those steps. One step sets every side. Two steps are the horizontal sides, then the vertical sides. Four steps are left, top, right, and bottom. `Horizontal` sets the left and right. `Vertical` sets the top and bottom. `Only` sets the sides you name.
 
 ```razor
-<VStack Spacing="LayoutSpacing.Md" Padding="LayoutSpacing.Lg">
+<VStack Spacing="Spacing.Md" Padding="Spacing.Lg">
     <Label Text="One" />
     <Label Text="Two" />
 </VStack>
+
+<VStack Padding="Thickness.Vertical(Spacing.Md)">
+    <Label Text="Top and bottom" />
+</VStack>
+
+<VStack Padding="Thickness.Only(right: Spacing.Lg)">
+    <Label Text="Right" />
+</VStack>
 ```
 
-`Padding` on `Layout` defaults to `LayoutSpacing.None`. `Margin` on `View` uses the same steps and defaults to none.
+`Padding` on `Layout` defaults to none. `Margin` on `View` uses the same thickness and defaults to none. A uniform step still reads one `--spacing-*` variable.
 
 ## Shared visuals
 

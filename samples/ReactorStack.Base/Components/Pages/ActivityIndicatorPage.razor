@@ -3,36 +3,36 @@
 <PageTitle>ActivityIndicator</PageTitle>
 
 <main>
-    <VStack Spacing="LayoutSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="LayoutSpacing.Sm">
+    <VStack Spacing="Spacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="1" Text="ActivityIndicator" />
             <Label Text="A spinner. IsRunning shows it. It is hidden when it is not running. Color is a CSS color, and the default reads the theme primary. The role is status. IsEnabled false marks it inert." />
             <Label id="state" Text="@("Running " + _running)" />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Running" />
             <Button id="toggle" Text="@(_running ? "Stop" : "Start")" OnClicked="Toggle" HStart />
             <ActivityIndicator id="live" IsRunning="_running" HStart />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Stopped" />
             <Label Text="The indicator below is not running, so it is hidden." />
             <ActivityIndicator id="stopped" HStart />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Color" />
             <ActivityIndicator id="alert" IsRunning Color="#dc2626" HStart />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Enabled" />
             <ActivityIndicator id="off" IsRunning IsEnabled="false" HStart />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Alignment" />
             <Grid Columns="* *" Rows="* *" Class="h-40">
                 <ActivityIndicator IsRunning HStart VStart />
@@ -42,7 +42,7 @@
             </Grid>
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Size" />
             <ActivityIndicator id="wide" IsRunning Width="12rem" Height="4rem" />
         </VStack>

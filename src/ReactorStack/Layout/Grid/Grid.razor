@@ -25,16 +25,16 @@
     public string? Rows { get; set; }
 
     /// <summary>
-    /// Gap between rows. The default is <see cref="LayoutSpacing.None"/>.
+    /// Gap between rows. The default is <see cref="Spacing.None"/>.
     /// </summary>
     [Parameter]
-    public LayoutSpacing RowSpacing { get; set; } = LayoutSpacing.None;
+    public Spacing RowSpacing { get; set; } = Spacing.None;
 
     /// <summary>
-    /// Gap between columns. The default is <see cref="LayoutSpacing.None"/>.
+    /// Gap between columns. The default is <see cref="Spacing.None"/>.
     /// </summary>
     [Parameter]
-    public LayoutSpacing ColumnSpacing { get; set; } = LayoutSpacing.None;
+    public Spacing ColumnSpacing { get; set; } = Spacing.None;
 
     /// <summary>
     /// Children placed in column order.

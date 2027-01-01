@@ -8,7 +8,7 @@ public sealed class ScrollViewTests
     [Fact]
     public void Default_scrolls_vertically_and_fills_its_parent()
     {
-        var frame = ScrollClasses.Frame(LayoutOptions.Fill, LayoutOptions.Fill, LayoutSpacing.None, null);
+        var frame = ScrollClasses.Frame(LayoutOptions.Fill, LayoutOptions.Fill, Spacing.None, null);
 
         Assert.Equal("min-h-0 min-w-0 justify-self-stretch self-stretch", frame);
         Assert.Equal(
@@ -19,7 +19,7 @@ public sealed class ScrollViewTests
     [Fact]
     public void Alignment_padding_and_class_map_to_theme_variables()
     {
-        var frame = ScrollClasses.Frame(LayoutOptions.Center, LayoutOptions.End, LayoutSpacing.Sm, " w-full ");
+        var frame = ScrollClasses.Frame(LayoutOptions.Center, LayoutOptions.End, Spacing.Sm, " w-full ");
 
         Assert.Equal("min-h-0 min-w-0 justify-self-center self-end p-[var(--spacing-sm)] w-full", frame);
     }
@@ -32,12 +32,12 @@ public sealed class ScrollViewTests
         Assert.Equal(expected, ScrollClasses.Port(orientation, ScrollBarVisibility.Default, ScrollBarVisibility.Default));
 
     [Theory]
-    [InlineData(LayoutSpacing.Xs, "p-[var(--spacing-xs)]")]
-    [InlineData(LayoutSpacing.Sm, "p-[var(--spacing-sm)]")]
-    [InlineData(LayoutSpacing.Md, "p-[var(--spacing-md)]")]
-    [InlineData(LayoutSpacing.Lg, "p-[var(--spacing-lg)]")]
-    [InlineData(LayoutSpacing.Xl, "p-[var(--spacing-xl)]")]
-    public void Padding_reads_the_matching_theme_step(LayoutSpacing spacing, string expected)
+    [InlineData(Spacing.Xs, "p-[var(--spacing-xs)]")]
+    [InlineData(Spacing.Sm, "p-[var(--spacing-sm)]")]
+    [InlineData(Spacing.Md, "p-[var(--spacing-md)]")]
+    [InlineData(Spacing.Lg, "p-[var(--spacing-lg)]")]
+    [InlineData(Spacing.Xl, "p-[var(--spacing-xl)]")]
+    public void Padding_reads_the_matching_theme_step(Spacing spacing, string expected)
     {
         var frame = ScrollClasses.Frame(LayoutOptions.Fill, LayoutOptions.Fill, spacing, null);
 
@@ -51,7 +51,7 @@ public sealed class ScrollViewTests
     [InlineData(LayoutAlignment.Fill, "justify-self-stretch")]
     public void Horizontal_alignment_places_the_scroll_view_in_its_parent(LayoutAlignment alignment, string expected)
     {
-        var frame = ScrollClasses.Frame(new LayoutOptions(alignment, false), LayoutOptions.Fill, LayoutSpacing.None, null);
+        var frame = ScrollClasses.Frame(new LayoutOptions(alignment, false), LayoutOptions.Fill, Spacing.None, null);
 
         Assert.Contains(expected, frame);
         Assert.DoesNotContain("items-", frame);
@@ -64,7 +64,7 @@ public sealed class ScrollViewTests
     [InlineData(LayoutAlignment.Fill, " self-stretch")]
     public void Vertical_alignment_places_the_scroll_view_in_its_parent(LayoutAlignment alignment, string expected)
     {
-        var frame = ScrollClasses.Frame(LayoutOptions.Fill, new LayoutOptions(alignment, false), LayoutSpacing.None, null);
+        var frame = ScrollClasses.Frame(LayoutOptions.Fill, new LayoutOptions(alignment, false), Spacing.None, null);
 
         Assert.Contains(expected, frame);
         Assert.DoesNotContain("h-full", frame);
@@ -132,6 +132,6 @@ public sealed class ScrollViewTests
     public void Unknown_padding_throws()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            ScrollClasses.Frame(LayoutOptions.Fill, LayoutOptions.Fill, (LayoutSpacing)99, null));
+            ScrollClasses.Frame(LayoutOptions.Fill, LayoutOptions.Fill, (Spacing)99, null));
     }
 }

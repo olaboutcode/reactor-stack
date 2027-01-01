@@ -84,12 +84,12 @@ public sealed class LabelTests
         Assert.Throws<ArgumentOutOfRangeException>(() => LabelClasses.Style(null, lineHeight));
 
     [Theory]
-    [InlineData(LayoutSpacing.Xs, "p-[var(--spacing-xs)]")]
-    [InlineData(LayoutSpacing.Sm, "p-[var(--spacing-sm)]")]
-    [InlineData(LayoutSpacing.Md, "p-[var(--spacing-md)]")]
-    [InlineData(LayoutSpacing.Lg, "p-[var(--spacing-lg)]")]
-    [InlineData(LayoutSpacing.Xl, "p-[var(--spacing-xl)]")]
-    public void Padding_is_a_theme_step_on_every_side(LayoutSpacing padding, string token)
+    [InlineData(Spacing.Xs, "p-[var(--spacing-xs)]")]
+    [InlineData(Spacing.Sm, "p-[var(--spacing-sm)]")]
+    [InlineData(Spacing.Md, "p-[var(--spacing-md)]")]
+    [InlineData(Spacing.Lg, "p-[var(--spacing-lg)]")]
+    [InlineData(Spacing.Xl, "p-[var(--spacing-xl)]")]
+    public void Padding_is_a_theme_step_on_every_side(Spacing padding, string token)
     {
         var classes = LabelClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, null, null, false, false, padding);
 
@@ -100,7 +100,7 @@ public sealed class LabelTests
     [Fact]
     public void Padding_none_adds_no_class()
     {
-        var classes = LabelClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, null, null, false, false, LayoutSpacing.None);
+        var classes = LabelClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, null, null, false, false, Spacing.None);
 
         Assert.DoesNotContain(" p-[var(--spacing-", classes);
     }
@@ -108,5 +108,5 @@ public sealed class LabelTests
     [Fact]
     public void Padding_outside_the_scale_throws() =>
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            LabelClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, null, null, false, false, (LayoutSpacing)42));
+            LabelClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, null, null, false, false, (Spacing)42));
 }

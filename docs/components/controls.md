@@ -21,7 +21,7 @@ Sample: `/stack`.
 
 The theme paints the button. `TextColor` replaces the primary foreground, and the fill stays primary. `FontFamily`, `FontSize`, `FontAttributes`, `CharacterSpacing`, and `TextTransform` style the label.
 
-`CornerRadius` is a number of pixels. Unset keeps `--radius`. `BorderWidth` is a number of pixels. Unset draws no border. When `BorderWidth` is set and `BorderColor` is unset, the border reads `--border`. `BorderColor` is a CSS color. `Padding` is a `LayoutSpacing` step on every side. Unset keeps the theme inset. A negative radius or width, a value that is not finite, or a border color that is not a CSS color is rejected.
+`CornerRadius` is a number of pixels. Unset keeps `--radius`. `BorderWidth` is a number of pixels. Unset draws no border. When `BorderWidth` is set and `BorderColor` is unset, the border reads `--border`. `BorderColor` is a CSS color. `Padding` is a `Thickness` of theme steps. Unset keeps the theme inset. A negative radius or width, a value that is not finite, or a border color that is not a CSS color is rejected.
 
 ```razor
 <Button Text="Save" OnClicked="Save" />
@@ -33,7 +33,7 @@ Sample: `/button`.
 
 `ReactorStack.Controls.ImageButton`. A button that shows `Source`, a URL. `Alt` is required and is the accessible name. A missing `Alt` is rejected. `Aspect` matches `Image`. `OnClicked` runs on click.
 
-`CornerRadius` is a number of pixels. Unset keeps square corners. `BorderWidth` is a number of pixels. Unset draws no border. When `BorderWidth` is set and `BorderColor` is unset, the border reads `--border`. `BorderColor` is a CSS color. `Padding` is a `LayoutSpacing` step. Unset keeps no inset. A negative radius or width, a value that is not finite, or a border color that is not a CSS color is rejected.
+`CornerRadius` is a number of pixels. Unset keeps square corners. `BorderWidth` is a number of pixels. Unset draws no border. When `BorderWidth` is set and `BorderColor` is unset, the border reads `--border`. `BorderColor` is a CSS color. `Padding` is a `Thickness` of theme steps. Unset keeps no inset. A negative radius or width, a value that is not finite, or a border color that is not a CSS color is rejected.
 
 ```razor
 <ImageButton Source="mark.svg" Alt="Mark" OnClicked="Open" />
@@ -47,7 +47,7 @@ Sample: `/imagebutton`.
 
 The color reads `--foreground`. `TextColor` replaces it. `FontFamily`, `FontSize`, `FontAttributes`, `CharacterSpacing`, and `TextTransform` style the text. A heading keeps its weight when `FontSize` is set.
 
-`TextDecorations` is `None`, `Underline`, `Strikethrough`, or both. `LineHeight` is a multiplier of the font size. A value that is not greater than 0, or a value that is not finite, is rejected. `Padding` is a `LayoutSpacing` step on every side. `HorizontalTextAlignment` and `VerticalTextAlignment` are `Start`, `Center`, or `End`. Unset keeps the text at the start.
+`TextDecorations` is `None`, `Underline`, `Strikethrough`, or both. `LineHeight` is a multiplier of the font size. A value that is not greater than 0, or a value that is not finite, is rejected. `Padding` is a `Thickness` of theme steps. `HorizontalTextAlignment` and `VerticalTextAlignment` are `Start`, `Center`, or `End`. Unset keeps the text at the start.
 
 ```razor
 <Label Text="Hello" />

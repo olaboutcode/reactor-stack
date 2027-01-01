@@ -7,7 +7,7 @@ namespace ReactorStack.Layout.ScrollView;
 /// </summary>
 internal static class ScrollClasses
 {
-    public static string Frame(LayoutOptions horizontal, LayoutOptions vertical, LayoutSpacing padding, string? extra)
+    public static string Frame(LayoutOptions horizontal, LayoutOptions vertical, Thickness padding, string? extra)
     {
         string?[] parts =
         [

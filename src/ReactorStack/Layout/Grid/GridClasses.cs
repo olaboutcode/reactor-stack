@@ -12,13 +12,13 @@ internal static class GridClasses
 {
     public static string Build(
         string? columns,
-        LayoutSpacing rowSpacing,
-        LayoutSpacing columnSpacing,
+        Spacing rowSpacing,
+        Spacing columnSpacing,
         LayoutOptions horizontal,
         LayoutOptions vertical,
         string? extra,
         string? rows = null,
-        LayoutSpacing padding = LayoutSpacing.None)
+        Thickness padding = default)
     {
         string?[] parts =
         [

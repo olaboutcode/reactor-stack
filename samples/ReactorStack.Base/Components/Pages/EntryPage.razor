@@ -3,8 +3,8 @@
 <PageTitle>Entry</PageTitle>
 
 <main>
-    <VStack Spacing="LayoutSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="LayoutSpacing.Sm">
+    <VStack Spacing="Spacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="1" Text="Entry" />
             <Label Text="A single-line field. Text, Placeholder, MaxLength, IsReadOnly, TextChanged, OnTextChanged, TextColor, FontFamily, FontSize, FontAttributes, CharacterSpacing, TextTransform, and PlaceholderColor come from InputView. @@bind-Text writes the text. OnTextChanged reports the previous text and the next text. HorizontalTextAlignment and VerticalTextAlignment are Start, Center, or End. Unset keeps the text at the start and centered. InputView does not have them. IsPassword hides the text. OnCompleted runs when Enter is pressed. IsEnabled false disables the field." />
             <Label id="text" Text="@("Text " + _text)" />
@@ -12,37 +12,37 @@
             <Label id="completed" Text="@("Completed " + _completed)" />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Text" />
             <Entry id="name" @bind-Text="_text" Placeholder="Name" OnTextChanged="TextChanged" OnCompleted="Complete" />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Password" />
             <Entry id="password" IsPassword="true" Text="@_password" Placeholder="Password" OnTextChanged="PasswordChanged" />
             <Label id="secret" Text="@("Password " + _password)" />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Max length" />
             <Entry id="limited" MaxLength="4" Text="@_limited" Placeholder="Four" OnTextChanged="LimitedChanged" />
             <Label id="capped" Text="@("Limited " + _limited)" />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Read only" />
             <Entry id="locked" IsReadOnly="true" Text="Read only" />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Enabled" />
-            <Grid Columns="* *" ColumnSpacing="LayoutSpacing.Md">
+            <Grid Columns="* *" ColumnSpacing="Spacing.Md">
                 <Entry id="on" Text="On" />
                 <Entry id="off" Text="Off" IsEnabled="false" />
             </Grid>
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Alignment" />
             <Grid Columns="* *" Rows="* *" Class="h-40">
                 <Entry Placeholder="Start" HStart VStart />
@@ -52,7 +52,7 @@
             </Grid>
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Type" />
             <Entry id="ink" Text="Ink" Placeholder="Muted" TextColor="#b45309" />
             <Entry id="hint" Placeholder="Hint" PlaceholderColor="#0f766e" />
@@ -64,14 +64,14 @@
             <Entry id="upper" Text="Upper" TextTransform="TextTransform.Uppercase" />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Text alignment" />
             <Entry id="align-start" Text="Start" HorizontalTextAlignment="TextAlignment.Start" VerticalTextAlignment="TextAlignment.Start" Height="5rem" />
             <Entry id="align-center" Text="Center" HorizontalTextAlignment="TextAlignment.Center" VerticalTextAlignment="TextAlignment.Center" Height="5rem" />
             <Entry id="align-end" Text="End" HorizontalTextAlignment="TextAlignment.End" VerticalTextAlignment="TextAlignment.End" Height="5rem" />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Size" />
             <Entry id="wide" Placeholder="Wide" Width="12rem" Height="3rem" />
         </VStack>

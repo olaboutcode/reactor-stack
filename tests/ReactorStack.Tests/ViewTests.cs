@@ -87,7 +87,7 @@ public sealed class ViewTests
 
     [Fact]
     public void Default_surface_writes_nothing() =>
-        Assert.Null(Frame.Surface(null, null, null, true, null, LayoutSpacing.None, false, 0, 0, 0, 1, null, null, false));
+        Assert.Null(Frame.Surface(null, null, null, true, null, Spacing.None, false, 0, 0, 0, 1, null, null, false));
 
     [Fact]
     public void Opacity_is_a_fraction()
@@ -132,18 +132,35 @@ public sealed class ViewTests
     {
         Assert.Equal("z-index: 0;", Surface(zIndex: 0));
         Assert.Equal("z-index: -2;", Surface(zIndex: -2));
-        Assert.Equal("margin: var(--spacing-xs);", Surface(margin: LayoutSpacing.Xs));
-        Assert.Equal("margin: var(--spacing-sm);", Surface(margin: LayoutSpacing.Sm));
-        Assert.Equal("margin: var(--spacing-md);", Surface(margin: LayoutSpacing.Md));
-        Assert.Equal("margin: var(--spacing-lg);", Surface(margin: LayoutSpacing.Lg));
-        Assert.Equal("margin: var(--spacing-xl);", Surface(margin: LayoutSpacing.Xl));
+        Assert.Equal("margin: var(--spacing-xs);", Surface(margin: Spacing.Xs));
+        Assert.Equal("margin: var(--spacing-sm);", Surface(margin: Spacing.Sm));
+        Assert.Equal("margin: var(--spacing-md);", Surface(margin: Spacing.Md));
+        Assert.Equal("margin: var(--spacing-lg);", Surface(margin: Spacing.Lg));
+        Assert.Equal("margin: var(--spacing-xl);", Surface(margin: Spacing.Xl));
         Assert.Equal("pointer-events: none;", Surface(inputTransparent: true));
         Assert.Equal("overflow: hidden;", Surface(clip: true));
     }
 
     [Fact]
     public void Margin_must_be_a_theme_step() =>
-        Assert.Throws<ArgumentOutOfRangeException>(() => Surface(margin: (LayoutSpacing)42));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Surface(margin: (Spacing)42));
+
+    [Fact]
+    public void Margin_can_set_one_axis_or_one_side()
+    {
+        Assert.Equal(
+            "margin: 0 var(--spacing-lg) 0 var(--spacing-lg);",
+            Surface(margin: Thickness.Horizontal(Spacing.Lg)));
+        Assert.Equal(
+            "margin: var(--spacing-md) 0 var(--spacing-md) 0;",
+            Surface(margin: Thickness.Vertical(Spacing.Md)));
+        Assert.Equal(
+            "margin: 0 var(--spacing-sm) 0 0;",
+            Surface(margin: Thickness.Only(right: Spacing.Sm)));
+        Assert.Equal(
+            "margin: var(--spacing-sm) var(--spacing-lg) var(--spacing-sm) var(--spacing-lg);",
+            Surface(margin: Thickness.From(Spacing.Lg, Spacing.Sm)));
+    }
 
     [Fact]
     public void Transform_is_translate_then_rotate_then_scale()
@@ -187,7 +204,7 @@ public sealed class ViewTests
         string? background = null,
         bool visible = true,
         int? zIndex = null,
-        LayoutSpacing margin = LayoutSpacing.None,
+        Thickness margin = default,
         bool inputTransparent = false,
         double translationX = 0,
         double translationY = 0,

@@ -23,22 +23,10 @@ internal static class Chrome
     }
 
     /// <summary>
-    /// Uniform padding class. Unset writes nothing. None is no padding.
+    /// Padding class. Unset writes nothing. None on every side is no padding.
     /// </summary>
-    public static string? Inset(LayoutSpacing? padding)
-    {
-        return padding switch
-        {
-            null => null,
-            LayoutSpacing.None => "p-0",
-            LayoutSpacing.Xs => "p-[var(--spacing-xs)]",
-            LayoutSpacing.Sm => "p-[var(--spacing-sm)]",
-            LayoutSpacing.Md => "p-[var(--spacing-md)]",
-            LayoutSpacing.Lg => "p-[var(--spacing-lg)]",
-            LayoutSpacing.Xl => "p-[var(--spacing-xl)]",
-            _ => throw new ArgumentOutOfRangeException(nameof(padding), padding, "Padding is not a theme step."),
-        };
-    }
+    public static string? Inset(Thickness? padding) =>
+        padding is null ? null : ClassList.Pad(padding.Value) ?? "p-0";
 
     private static string? Radius(double? radius)
     {

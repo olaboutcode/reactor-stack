@@ -54,7 +54,7 @@ Extra HTML attributes are forwarded. On `CheckBox`, `Switch`, and `RadioButton` 
 | `Background` | unset | A CSS color or gradient. It replaces `BackgroundColor`. |
 | `IsVisible` | `true` | `false` sets `display: none`. The view stays in the tree. |
 | `ZIndex` | unset | Stacking order. |
-| `Margin` | `None` | A `LayoutSpacing` step on every side. |
+| `Margin` | `None` | A `Thickness` of theme steps. One step sets every side. Two steps are horizontal, then vertical. Four steps are left, top, right, and bottom. |
 | `FlowDirection` | `MatchParent` | `LeftToRight` sets `dir="ltr"`. `RightToLeft` sets `dir="rtl"`. `MatchParent` leaves `dir` unset. |
 | `InputTransparent` | `false` | `true` sets `pointer-events: none`. |
 | `TranslationX`, `TranslationY` | `0` | A shift in pixels. A value that is not finite is rejected. |
@@ -70,10 +70,10 @@ Extra HTML attributes are forwarded. On `CheckBox`, `Switch`, and `RadioButton` 
 
 | Parameter | Default | Meaning |
 | --- | --- | --- |
-| `Padding` | `None` | A `LayoutSpacing` step. `None` adds no padding class. |
+| `Padding` | `None` | A `Thickness` of theme steps. `None` on every side adds no padding class. |
 | `IsClippedToBounds` | `false` | `true` sets `overflow: hidden` on the layout root. |
 
-`LayoutSpacing` is also the gap on `VStack`, `HStack`, and `Grid`. The steps are `None`, `Xs`, `Sm`, `Md`, `Lg`, and `Xl`.
+`Spacing` is the gap on `VStack`, `HStack`, and `Grid`, and each side of a `Thickness`. The steps are `None`, `Xs`, `Sm`, `Md`, `Lg`, and `Xl`. `Thickness.From` takes one step, a horizontal step and a vertical step, or left, top, right, and bottom. `Horizontal` and `Vertical` set one axis. `Only` sets the named sides.
 
 On a scroll view, `IsClippedToBounds` clips the outer frame. The scrollport still scrolls.
 

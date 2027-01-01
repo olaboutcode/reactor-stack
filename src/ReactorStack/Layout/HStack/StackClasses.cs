@@ -8,10 +8,10 @@ namespace ReactorStack.Layout.HStack;
 internal static class StackClasses
 {
     public static string Row(
-        LayoutSpacing spacing,
+        Spacing spacing,
         LayoutOptions horizontal,
         LayoutOptions vertical,
-        LayoutSpacing padding,
+        Thickness padding,
         string? extra)
     {
         string?[] parts =

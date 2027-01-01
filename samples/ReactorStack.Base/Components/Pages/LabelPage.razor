@@ -2,18 +2,18 @@
 <PageTitle>Label</PageTitle>
 
 <main>
-    <VStack Spacing="LayoutSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="LayoutSpacing.Sm">
+    <VStack Spacing="Spacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="1" Text="Label" />
             <Label Text="Text is the content. The default element is a paragraph. Heading from 1 through 6 renders h1 through h6. The color reads the theme foreground. TextColor, FontFamily, FontSize, FontAttributes, CharacterSpacing, and TextTransform style the text. Unset keeps that type. A heading keeps its weight when FontSize is set. TextDecorations, LineHeight, and Padding lay out the text. HorizontalTextAlignment and VerticalTextAlignment are Start, Center, or End. Unset keeps the text at the start. IsEnabled false blocks interaction." />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Paragraph" />
             <Label id="body" Text="@("First line" + '\n' + "Second line")" />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Heading" />
             <Label id="h1" Heading="1" Text="Heading 1" />
             <Label id="h2" Heading="2" Text="Heading 2" />
@@ -23,13 +23,13 @@
             <Label id="h6" Heading="6" Text="Heading 6" />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Enabled" />
             <Label id="on" Text="On" />
             <Label id="off" Text="Off" IsEnabled="false" />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Alignment" />
             <Grid Columns="* *" Rows="* *" Class="h-40">
                 <Label Text="Start" HStart VStart />
@@ -39,7 +39,7 @@
             </Grid>
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Type" />
             <Label id="ink" Text="Ink" TextColor="#b45309" />
             <Label id="family" Text="Family" FontFamily="Georgia, serif" />
@@ -55,7 +55,7 @@
             <Label id="flat" Text="Flat" TextTransform="TextTransform.None" />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Layout" />
             <Label id="underline" Text="Underline" TextDecorations="TextDecorations.Underline" />
             <Label id="strike" Text="Strike" TextDecorations="TextDecorations.Strikethrough" />
@@ -63,17 +63,17 @@
             <Label id="bare" Text="Bare" TextDecorations="TextDecorations.None" />
             <Label id="lines" Text="@("First" + '\n' + "Second")" LineHeight="2" />
             <Label id="tight" Heading="1" Text="Tight" LineHeight="1" />
-            <Label id="padded" Text="Padded" Padding="LayoutSpacing.Lg" BackgroundColor="#e2e8f0" />
+            <Label id="padded" Text="Padded" Padding="Spacing.Lg" BackgroundColor="#e2e8f0" />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Text alignment" />
             <Label id="align-start" Text="Start" HorizontalTextAlignment="TextAlignment.Start" VerticalTextAlignment="TextAlignment.Start" Height="6rem" BackgroundColor="#e2e8f0" />
             <Label id="align-center" Text="Center" HorizontalTextAlignment="TextAlignment.Center" VerticalTextAlignment="TextAlignment.Center" Height="6rem" BackgroundColor="#e2e8f0" />
             <Label id="align-end" Text="End" HorizontalTextAlignment="TextAlignment.End" VerticalTextAlignment="TextAlignment.End" Height="6rem" BackgroundColor="#e2e8f0" />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Size" />
             <Label id="wide" Text="Wide" Width="12rem" Height="4rem" />
         </VStack>

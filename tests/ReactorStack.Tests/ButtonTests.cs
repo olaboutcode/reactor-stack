@@ -31,12 +31,12 @@ public sealed class ButtonTests
             LayoutOptions.Fill,
             LayoutOptions.Fill,
             null,
-            padding: LayoutSpacing.Lg);
+            padding: Spacing.Lg);
         var flush = ButtonClasses.Build(
             LayoutOptions.Fill,
             LayoutOptions.Fill,
             null,
-            padding: LayoutSpacing.None);
+            padding: Spacing.None);
 
         Assert.Contains(" p-[var(--spacing-lg)] ", $" {roomy} ");
         Assert.DoesNotContain("px-[var(--spacing-md)]", roomy);
@@ -44,5 +44,19 @@ public sealed class ButtonTests
         Assert.Contains(" p-0 ", $" {flush} ");
         Assert.DoesNotContain("px-[var(--spacing-md)]", flush);
         Assert.DoesNotContain("py-[var(--spacing-sm)]", flush);
+    }
+
+    [Fact]
+    public void Padding_can_set_one_side()
+    {
+        var classes = ButtonClasses.Build(
+            LayoutOptions.Fill,
+            LayoutOptions.Fill,
+            null,
+            padding: Thickness.Only(right: Spacing.Lg));
+
+        Assert.Contains(" pr-[var(--spacing-lg)] ", $" {classes} ");
+        Assert.DoesNotContain("px-[var(--spacing-md)]", classes);
+        Assert.DoesNotContain("py-[var(--spacing-sm)]", classes);
     }
 }

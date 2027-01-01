@@ -13,7 +13,7 @@ internal static class ImageButtonClasses
         LayoutOptions vertical,
         string? alt,
         string? extra,
-        LayoutSpacing? padding = null)
+        Thickness? padding = null)
     {
         _ = ImageClasses.Alt(alt);
         string?[] parts =

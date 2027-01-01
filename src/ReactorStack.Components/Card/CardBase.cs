@@ -10,10 +10,10 @@ namespace ReactorStack.Components.Card;
 public abstract class CardBase : ComponentBase
 {
     /// <summary>
-    /// Padding on every side. The default is <see cref="LayoutSpacing.None"/>.
+    /// Padding inside the piece. A <see cref="Thickness"/> of theme steps. The default is <see cref="Spacing.None"/>.
     /// </summary>
     [Parameter]
-    public LayoutSpacing Padding { get; set; } = LayoutSpacing.None;
+    public Thickness Padding { get; set; } = Spacing.None;
 
     /// <summary>
     /// Zero-based column. Leave unset and the piece flows with the other children.

@@ -11,7 +11,7 @@ public sealed class AbsoluteLayoutTests
         var classes = AbsoluteLayoutClasses.Build(
             LayoutOptions.Fill,
             LayoutOptions.Fill,
-            LayoutSpacing.None,
+            Spacing.None,
             null);
 
         Assert.Equal("flex flex-col justify-self-stretch self-stretch", classes);
@@ -23,7 +23,7 @@ public sealed class AbsoluteLayoutTests
         var classes = AbsoluteLayoutClasses.Build(
             LayoutOptions.Center,
             LayoutOptions.End,
-            LayoutSpacing.Md,
+            Spacing.Md,
             " uppercase ");
 
         Assert.Equal(
@@ -38,7 +38,7 @@ public sealed class AbsoluteLayoutTests
             AbsoluteLayoutClasses.Build(
                 LayoutOptions.Fill,
                 LayoutOptions.Fill,
-                (LayoutSpacing)99,
+                (Spacing)99,
                 null));
 
         Assert.Equal("padding", padding.ParamName);

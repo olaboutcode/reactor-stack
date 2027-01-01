@@ -3,14 +3,14 @@
 <PageTitle>WebView</PageTitle>
 
 <main>
-    <VStack Spacing="LayoutSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="LayoutSpacing.Sm">
+    <VStack Spacing="Spacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="1" Text="WebView" />
             <Label Text="A web view. Source is a URL. The control is an iframe. OnNavigated reports the URL when the frame loads. A blank source omits the address. IsEnabled false marks it inert." />
             <Label id="visits" Text="@VisitText" />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Source" />
             <WebView id="frame" Source="@_source" OnNavigated="Visit" Width="24rem" Height="12rem" />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
@@ -19,13 +19,13 @@
             </div>
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Blank" />
             <Label id="blank" Text="@("Blank " + _blank)" />
             <WebView id="empty" OnNavigated="Blank" Width="12rem" Height="6rem" />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Enabled" />
             <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">
                 <WebView id="on" Source="/webview-a.html" Width="12rem" Height="6rem" />
@@ -33,7 +33,7 @@
             </div>
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Alignment" />
             <Grid Columns="* *" Rows="* *" Class="h-48 bg-[hsl(var(--background))]">
                 <WebView Source="/webview-a.html" HStart VStart Width="4rem" Height="3rem" />
@@ -43,7 +43,7 @@
             </Grid>
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Size" />
             <WebView id="wide" Source="/webview-a.html" Width="12rem" Height="4rem" />
         </VStack>

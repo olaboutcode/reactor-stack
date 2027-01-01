@@ -148,10 +148,10 @@ public abstract class View : ComponentBase
     public int? ZIndex { get; set; }
 
     /// <summary>
-    /// Space outside the view, on every side. The default is <see cref="LayoutSpacing.None"/>.
+    /// Space outside the view. A <see cref="Thickness"/> of theme steps. The default is <see cref="Spacing.None"/>.
     /// </summary>
     [Parameter]
-    public LayoutSpacing Margin { get; set; } = LayoutSpacing.None;
+    public Thickness Margin { get; set; } = Spacing.None;
 
     /// <summary>
     /// Which way the view flows. The default is <see cref="FlowDirection.MatchParent"/>.

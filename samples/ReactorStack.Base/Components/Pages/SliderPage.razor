@@ -4,15 +4,15 @@
 <PageTitle>Slider</PageTitle>
 
 <main>
-    <VStack Spacing="LayoutSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="LayoutSpacing.Sm">
+    <VStack Spacing="Spacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="1" Text="Slider" />
             <Label Text="A slider. Minimum defaults to 0. Maximum defaults to 1. Value is the position. OnValueChanged reports the next value. The input is a native range. MinimumTrackColor, MaximumTrackColor, and ThumbColor paint the track and the knob. ThumbImageSource draws a URL on the knob. Unset keeps the theme and a circle. IsEnabled false disables it." />
             <Label id="value" Text="@("Value " + Shown(_value))" />
             <Label id="changes" Text="@("Changes " + _changes)" />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Value" />
             <Slider id="level" Value="@_value" OnValueChanged="Change" />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
@@ -21,20 +21,20 @@
             </div>
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Range" />
             <Label id="scale" Text="@("Scale " + Shown(_scale))" />
             <Slider id="hundred" Minimum="0" Maximum="100" Value="@_scale" OnValueChanged="Scale" />
             <Slider id="band" Minimum="10" Maximum="20" Value="15" HStart />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Enabled" />
             <Label id="blocked" Text="@("Blocked " + _blocked)" />
             <Slider id="off" Value="0.5" IsEnabled="false" OnValueChanged="Blocked" />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Alignment" />
             <Grid Columns="* *" Rows="* *" Class="h-40">
                 <Slider HStart VStart />
@@ -44,13 +44,13 @@
             </Grid>
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Color" />
             <Slider id="ink" Value="0.5" MinimumTrackColor="#b45309" MaximumTrackColor="#e2e8f0" ThumbColor="#0f766e" />
             <Slider id="mark" Value="0.5" ThumbImageSource="image-mark.svg" />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Size" />
             <Slider id="wide" Width="12rem" Height="4rem" />
         </VStack>

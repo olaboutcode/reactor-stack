@@ -62,13 +62,13 @@ public sealed class ImageButtonTests
             LayoutOptions.Fill,
             "Mark",
             null,
-            LayoutSpacing.Md);
+            Spacing.Md);
         var flush = ImageButtonClasses.Build(
             LayoutOptions.Fill,
             LayoutOptions.Fill,
             "Mark",
             null,
-            LayoutSpacing.None);
+            Spacing.None);
 
         Assert.Contains(" p-[var(--spacing-md)] ", $" {roomy} ");
         Assert.DoesNotContain(" p-0 ", $" {roomy} ");

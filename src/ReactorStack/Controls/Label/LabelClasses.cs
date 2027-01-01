@@ -15,7 +15,7 @@ internal static class LabelClasses
         string? extra,
         bool sized = false,
         bool colored = false,
-        LayoutSpacing padding = LayoutSpacing.None)
+        Thickness padding = default)
     {
         _ = Tag(heading);
         string?[] parts =

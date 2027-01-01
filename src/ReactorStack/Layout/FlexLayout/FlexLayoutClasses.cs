@@ -16,7 +16,7 @@ internal static class FlexLayoutClasses
         FlexWrap wrap,
         LayoutOptions horizontal,
         LayoutOptions vertical,
-        LayoutSpacing padding,
+        Thickness padding,
         string? extra)
     {
         string?[] parts =

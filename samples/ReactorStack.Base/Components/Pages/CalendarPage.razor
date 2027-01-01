@@ -4,33 +4,33 @@
 <PageTitle>Calendar</PageTitle>
 
 <main>
-    <VStack Spacing="LayoutSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="LayoutSpacing.Sm">
+    <VStack Spacing="Spacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="1" Text="Calendar" />
             <Label Text="A month grid. Date is the selected day. Null means none. MinimumDate and MaximumDate are the optional bounds. OnDateSelected reports the next day. Days outside the bounds are disabled. The selected day uses the primary color. IsEnabled false marks it inert." />
             <Label id="date" Text="@("Date " + Shown(_date))" />
             <Label id="changes" Text="@("Changes " + _changes)" />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Date" />
             <Calendar id="empty" Date="@_date" OnDateSelected="Choose" HStart />
             <Calendar id="picked" Date="@_picked" HStart />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Range" />
             <Label id="trip" Text="@("Trip " + Shown(_trip))" />
             <Calendar id="bounded" MinimumDate="@_first" MaximumDate="@_last" Date="@_trip" OnDateSelected="Trip" HStart />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Enabled" />
             <Label id="blocked" Text="@("Blocked " + _blocked)" />
             <Calendar id="off" Date="@_off" IsEnabled="false" OnDateSelected="Blocked" HStart />
         </VStack>
 
-        <VStack Spacing="LayoutSpacing.Sm">
+        <VStack Spacing="Spacing.Sm">
             <Label Heading="2" Text="Alignment" />
             <Calendar Date="@_picked" HStart />
             <Calendar Date="@_picked" HEnd />

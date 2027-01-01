@@ -65,8 +65,8 @@
     public string? BorderColor { get; set; }
 
     /// <summary>
-    /// Padding on every side. Leave unset and the button has no inset.
+    /// Padding inside the button. A <see cref="Thickness"/> of theme steps. Leave unset and the button has no inset.
     /// </summary>
     [Parameter]
-    public LayoutSpacing? Padding { get; set; }
+    public Thickness? Padding { get; set; }
 }

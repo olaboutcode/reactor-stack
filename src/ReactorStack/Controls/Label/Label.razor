@@ -148,10 +148,10 @@
     public double? LineHeight { get; set; }
 
     /// <summary>
-    /// Padding inside the label, on every side. The default is <see cref="LayoutSpacing.None"/>.
+    /// Padding inside the label. A <see cref="Thickness"/> of theme steps. The default is <see cref="Spacing.None"/>.
     /// </summary>
     [Parameter]
-    public LayoutSpacing Padding { get; set; } = LayoutSpacing.None;
+    public Thickness Padding { get; set; } = Spacing.None;
 
     /// <summary>
     /// Horizontal alignment of the text. Leave unset and the text stays at the start.

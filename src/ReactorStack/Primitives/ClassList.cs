@@ -23,20 +23,34 @@ internal static class ClassList
     /// <summary>
     /// Gap for one theme step. None adds no class.
     /// </summary>
-    public static string? Gap(LayoutSpacing spacing) =>
+    public static string? Gap(Spacing spacing) =>
         Step("gap", (int)spacing, nameof(spacing), spacing, "Spacing is not a theme step.");
 
     /// <summary>
     /// Gap on one axis. None adds no class.
     /// </summary>
-    public static string? Gap(string axis, LayoutSpacing spacing) =>
+    public static string? Gap(string axis, Spacing spacing) =>
         Step($"gap-{axis}", (int)spacing, nameof(spacing), spacing, "Spacing is not a theme step.");
 
     /// <summary>
-    /// Padding for one theme step. None adds no class.
+    /// Padding for a theme thickness. None on every side adds no class. A uniform step uses one padding class.
     /// </summary>
-    public static string? Pad(LayoutSpacing padding) =>
-        Step("p", (int)padding, nameof(padding), padding, "Padding is not a theme step.");
+    public static string? Pad(Thickness padding) =>
+        padding.Left == padding.Right && padding.Top == padding.Bottom ? Axis(padding) : Edges(padding);
+
+    private static string? Axis(Thickness padding) =>
+        padding.Left == padding.Top
+            ? Step("p", (int)padding.Left, nameof(padding), padding.Left, PaddingStep)
+            : JoinSteps(
+                Step("px", (int)padding.Left, nameof(padding), padding.Left, PaddingStep),
+                Step("py", (int)padding.Top, nameof(padding), padding.Top, PaddingStep));
+
+    private static string? Edges(Thickness padding) =>
+        JoinSteps(
+            Step("pl", (int)padding.Left, nameof(padding), padding.Left, PaddingStep),
+            Step("pt", (int)padding.Top, nameof(padding), padding.Top, PaddingStep),
+            Step("pr", (int)padding.Right, nameof(padding), padding.Right, PaddingStep),
+            Step("pb", (int)padding.Bottom, nameof(padding), padding.Bottom, PaddingStep));
 
     /// <summary>
     /// Joins class parts. Null and blank parts are skipped. <paramref name="extra"/> is trimmed and written last.
@@ -60,16 +74,32 @@ internal static class ClassList
         return string.Join(' ', classes);
     }
 
+    private const string PaddingStep = "Padding is not a theme step.";
+
+    private static string? JoinSteps(params string?[] parts)
+    {
+        var classes = new List<string>(parts.Length);
+        foreach (var part in parts)
+        {
+            if (!string.IsNullOrWhiteSpace(part))
+            {
+                classes.Add(part);
+            }
+        }
+
+        return classes.Count == 0 ? null : string.Join(' ', classes);
+    }
+
     private static string? Step(string property, int value, string name, object raw, string message)
     {
         var token = value switch
         {
-            (int)LayoutSpacing.None => null,
-            (int)LayoutSpacing.Xs => "xs",
-            (int)LayoutSpacing.Sm => "sm",
-            (int)LayoutSpacing.Md => "md",
-            (int)LayoutSpacing.Lg => "lg",
-            (int)LayoutSpacing.Xl => "xl",
+            (int)Spacing.None => null,
+            (int)Spacing.Xs => "xs",
+            (int)Spacing.Sm => "sm",
+            (int)Spacing.Md => "md",
+            (int)Spacing.Lg => "lg",
+            (int)Spacing.Xl => "xl",
             _ => throw new ArgumentOutOfRangeException(name, raw, message),
         };
 

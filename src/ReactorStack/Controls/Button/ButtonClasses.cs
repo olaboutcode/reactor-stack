@@ -13,7 +13,7 @@ internal static class ButtonClasses
         string? extra,
         bool sized = false,
         bool colored = false,
-        LayoutSpacing? padding = null)
+        Thickness? padding = null)
     {
         var inset = Chrome.Inset(padding);
         string?[] parts =

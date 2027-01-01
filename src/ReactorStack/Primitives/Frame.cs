@@ -75,7 +75,7 @@ internal static class Frame
         string? background,
         bool visible,
         int? zIndex,
-        LayoutSpacing margin,
+        Thickness margin,
         bool inputTransparent,
         double translationX,
         double translationY,
@@ -115,16 +115,28 @@ internal static class Frame
             : throw new ArgumentOutOfRangeException(nameof(opacity), opacity, "Opacity is a fraction from 0 to 1.");
     }
 
-    private static string? MarginStyle(LayoutSpacing margin)
+    private static string? MarginStyle(Thickness margin) =>
+        Uniform(margin) ? UniformMargin(margin.Left) : SideMargin(margin);
+
+    private static bool Uniform(Thickness margin) =>
+        margin.Left == margin.Top && margin.Top == margin.Right && margin.Right == margin.Bottom;
+
+    private static string? UniformMargin(Spacing margin) =>
+        margin == Spacing.None ? null : $"margin: {MarginLength(margin)};";
+
+    private static string SideMargin(Thickness margin) =>
+        $"margin: {MarginLength(margin.Top)} {MarginLength(margin.Right)} {MarginLength(margin.Bottom)} {MarginLength(margin.Left)};";
+
+    private static string MarginLength(Spacing margin)
     {
         return margin switch
         {
-            LayoutSpacing.None => null,
-            LayoutSpacing.Xs => "margin: var(--spacing-xs);",
-            LayoutSpacing.Sm => "margin: var(--spacing-sm);",
-            LayoutSpacing.Md => "margin: var(--spacing-md);",
-            LayoutSpacing.Lg => "margin: var(--spacing-lg);",
-            LayoutSpacing.Xl => "margin: var(--spacing-xl);",
+            Spacing.None => "0",
+            Spacing.Xs => "var(--spacing-xs)",
+            Spacing.Sm => "var(--spacing-sm)",
+            Spacing.Md => "var(--spacing-md)",
+            Spacing.Lg => "var(--spacing-lg)",
+            Spacing.Xl => "var(--spacing-xl)",
             _ => throw new ArgumentOutOfRangeException(nameof(margin), margin, "Margin is not a theme step."),
         };
     }

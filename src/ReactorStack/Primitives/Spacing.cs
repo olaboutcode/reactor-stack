@@ -3,7 +3,7 @@ namespace ReactorStack.Primitives;
 /// <summary>
 /// A step on the theme spacing scale. None adds no gap, padding, or margin.
 /// </summary>
-public enum LayoutSpacing
+public enum Spacing
 {
     /// <summary>
     /// No gap, padding, or margin class.

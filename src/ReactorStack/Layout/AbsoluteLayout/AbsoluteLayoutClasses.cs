@@ -10,7 +10,7 @@ internal static class AbsoluteLayoutClasses
     public static string Build(
         LayoutOptions horizontal,
         LayoutOptions vertical,
-        LayoutSpacing padding,
+        Thickness padding,
         string? extra)
     {
         string?[] parts =

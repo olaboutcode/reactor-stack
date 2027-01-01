@@ -8,10 +8,10 @@ namespace ReactorStack.Layout.VStack;
 internal static class StackClasses
 {
     public static string Column(
-        LayoutSpacing spacing,
+        Spacing spacing,
         LayoutOptions horizontal,
         LayoutOptions vertical,
-        LayoutSpacing padding,
+        Thickness padding,
         string? extra)
     {
         string?[] parts =

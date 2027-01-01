@@ -8,10 +8,10 @@ namespace ReactorStack.Primitives;
 public abstract class Layout : View
 {
     /// <summary>
-    /// Padding inside the layout, on every side. The default is <see cref="LayoutSpacing.None"/>.
+    /// Padding inside the layout. A <see cref="Thickness"/> of theme steps. The default is <see cref="Spacing.None"/>.
     /// </summary>
     [Parameter]
-    public LayoutSpacing Padding { get; set; } = LayoutSpacing.None;
+    public Thickness Padding { get; set; } = Spacing.None;
 
     /// <summary>
     /// When true, children outside the layout are clipped. The default is false.

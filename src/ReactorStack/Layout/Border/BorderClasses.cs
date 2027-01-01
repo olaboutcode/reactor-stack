@@ -12,7 +12,7 @@ internal static class BorderClasses
     public static string Build(
         LayoutOptions horizontal,
         LayoutOptions vertical,
-        LayoutSpacing padding,
+        Thickness padding,
         string? stroke,
         double thickness,
         string? shape,
