@@ -1,6 +1,7 @@
 using System.Globalization;
 
 using ReactorStack.Primitives;
+using ReactorStack.Theme;
 
 namespace ReactorStack.Controls.BoxView;
 
@@ -15,7 +16,7 @@ internal static class BoxClasses
         LayoutOptions horizontal,
         LayoutOptions vertical,
         BoxColor color,
-        BoxRadius radius,
+        RadiusScale radius,
         string? width,
         string? height,
         string? extra,
@@ -74,17 +75,17 @@ internal static class BoxClasses
         _ => throw new ArgumentOutOfRangeException(nameof(color), color, "Color is not a box color."),
     };
 
-    private static string? Radius(BoxRadius radius) => radius switch
+    private static string? Radius(RadiusScale radius) => radius switch
     {
-        BoxRadius.None => null,
-        BoxRadius.Sm => "rounded-[var(--radius-sm)]",
-        BoxRadius.Md => "rounded-[var(--radius)]",
-        BoxRadius.Lg => "rounded-[var(--radius-lg)]",
-        BoxRadius.Full => "rounded-[var(--radius-full)]",
+        RadiusScale.None => null,
+        RadiusScale.Sm => "rounded-[var(--radius-sm)]",
+        RadiusScale.Md => "rounded-[var(--radius)]",
+        RadiusScale.Lg => "rounded-[var(--radius-lg)]",
+        RadiusScale.Full => "rounded-[var(--radius-full)]",
         _ => throw new ArgumentOutOfRangeException(nameof(radius), radius, "Radius is not a box radius."),
     };
 
-    private static string? Corner(BoxRadius radius, string? lengths) =>
+    private static string? Corner(RadiusScale radius, string? lengths) =>
         string.IsNullOrWhiteSpace(lengths) ? Radius(radius) : Lengths(lengths);
 
     private static string Lengths(string lengths)

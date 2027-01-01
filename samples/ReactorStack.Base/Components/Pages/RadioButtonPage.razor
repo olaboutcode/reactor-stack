@@ -3,8 +3,8 @@
 <PageTitle>RadioButton</PageTitle>
 
 <main>
-    <VStack Spacing="Spacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="Spacing.Sm">
+    <VStack Spacing="SpacingScale.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="1" Text="RadioButton" />
             <Label Text="A native radio button. GroupName forms the group. Value is the option. IsChecked is the state. OnCheckedChanged reports the next value. Content is the optional label. TextColor colors Content. FontFamily, FontSize, FontAttributes, CharacterSpacing, and TextTransform style it. The theme paints the button. IsEnabled false disables it." />
             <Label id="color" Text="@("Color " + _color)" />
@@ -12,13 +12,13 @@
             <Label id="changes" Text="@("Changes " + _changes)" />
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Content" />
             <RadioButton Content="Labeled" HStart />
             <RadioButton id="plain" HStart />
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Group" />
             <RadioButton id="red" GroupName="color" Value="red" Content="Red" IsChecked="@(_color == "red")" OnCheckedChanged="@(value => Choose("red", value))" HStart />
             <RadioButton id="green" GroupName="color" Value="green" Content="Green" IsChecked="@(_color == "green")" OnCheckedChanged="@(value => Choose("green", value))" HStart />
@@ -27,13 +27,13 @@
             <RadioButton id="large" GroupName="size" Value="large" Content="Large" IsChecked="@(_size == "large")" OnCheckedChanged="@(value => Resize("large", value))" HStart />
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Enabled" />
             <Label id="blocked" Text="@("Blocked " + _blocked)" />
             <RadioButton id="off" GroupName="color" Value="off" Content="Off" IsChecked="false" IsEnabled="false" OnCheckedChanged="Blocked" HStart />
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Alignment" />
             <Grid Columns="* *" Rows="* *" Class="h-40">
                 <RadioButton Content="Start" HStart VStart />
@@ -43,7 +43,7 @@
             </Grid>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Type" />
             <RadioButton id="ink" GroupName="type" Content="Ink" TextColor="#b45309" />
             <RadioButton id="family" GroupName="type" Content="Family" FontFamily="Georgia, serif" />
@@ -54,7 +54,7 @@
             <RadioButton id="upper" GroupName="type" Content="Upper" TextTransform="TextTransform.Uppercase" />
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Size" />
             <RadioButton id="wide" Content="Wide" Width="12rem" Height="4rem" />
         </VStack>

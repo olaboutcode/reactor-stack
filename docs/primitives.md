@@ -73,7 +73,7 @@ Extra HTML attributes are forwarded. On `CheckBox`, `Switch`, and `RadioButton` 
 | `Padding` | `None` | A `Thickness` of theme steps. `None` on every side adds no padding class. |
 | `IsClippedToBounds` | `false` | `true` sets `overflow: hidden` on the layout root. |
 
-`Spacing` is the gap on `VStack`, `HStack`, and `Grid`, and each side of a `Thickness`. The steps are `None`, `Xs`, `Sm`, `Md`, `Lg`, and `Xl`. `Thickness.From` takes one step, a horizontal step and a vertical step, or left, top, right, and bottom. `Horizontal` and `Vertical` set one axis. `Only` sets the named sides.
+`SpacingScale` is the gap on `VStack`, `HStack`, and `Grid`, and each side of a `Thickness`. The steps are `None`, `Xs`, `Sm`, `Md`, `Lg`, and `Xl`. `Thickness.From` takes one step, a horizontal step and a vertical step, or left, top, right, and bottom. `Horizontal` and `Vertical` set one axis. `Only` sets the named sides.
 
 On a scroll view, `IsClippedToBounds` clips the outer frame. The scrollport still scrolls.
 

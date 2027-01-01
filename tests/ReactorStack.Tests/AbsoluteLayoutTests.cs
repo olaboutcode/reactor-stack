@@ -1,5 +1,6 @@
 using ReactorStack.Layout.AbsoluteLayout;
 using ReactorStack.Primitives;
+using ReactorStack.Theme;
 
 namespace ReactorStack.Tests;
 
@@ -11,7 +12,7 @@ public sealed class AbsoluteLayoutTests
         var classes = AbsoluteLayoutClasses.Build(
             LayoutOptions.Fill,
             LayoutOptions.Fill,
-            Spacing.None,
+            SpacingScale.None,
             null);
 
         Assert.Equal("flex flex-col justify-self-stretch self-stretch", classes);
@@ -23,7 +24,7 @@ public sealed class AbsoluteLayoutTests
         var classes = AbsoluteLayoutClasses.Build(
             LayoutOptions.Center,
             LayoutOptions.End,
-            Spacing.Md,
+            SpacingScale.Md,
             " uppercase ");
 
         Assert.Equal(
@@ -38,7 +39,7 @@ public sealed class AbsoluteLayoutTests
             AbsoluteLayoutClasses.Build(
                 LayoutOptions.Fill,
                 LayoutOptions.Fill,
-                (Spacing)99,
+                (SpacingScale)99,
                 null));
 
         Assert.Equal("padding", padding.ParamName);

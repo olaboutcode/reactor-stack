@@ -6,33 +6,33 @@
 <PageTitle>Card</PageTitle>
 
 <main>
-    <VStack Spacing="Spacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="Spacing.Sm">
+    <VStack Spacing="SpacingScale.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="1" Text="Card" />
             <Label Text="The caller sets the stack, the gap, and the padding from the theme. Outline is transparent, so it sits on a muted band." />
         </VStack>
 
         <Card id="card-default">
-            <VStack Spacing="Spacing.Md" Padding="Spacing.Md">
-                <CardHeader id="card-header" Columns="*, Auto" RowSpacing="Spacing.Md" ColumnSpacing="Spacing.Sm">
+            <VStack Spacing="SpacingScale.Md" Padding="SpacingScale.Lg">
+                <CardHeader id="card-header" Columns="*, Auto" RowSpacing="SpacingScale.Md" ColumnSpacing="SpacingScale.Sm">
                     <CardTitle id="card-title" Text="Default" Heading="3" LineHeight="1" GridColumn="0" GridRow="0" />
                     <CardDescription id="card-description" Text="The fill reads the theme background." TextColor="hsl(var(--muted-foreground))" FontSize="14" GridColumn="0" GridRow="1" />
                     <CardAction id="card-action-slot" GridColumn="1" GridRow="0" GridRowSpan="2" HEnd VStart>
-                        <Button id="card-action" Text="Action" Size="ComponentSize.Sm" />
+                        <Button id="card-action" Text="Action" Size="SizingScale.Sm" />
                     </CardAction>
                 </CardHeader>
                 <CardContent id="card-content">
                     <Label Text="The body sits in the content." />
                 </CardContent>
-                <CardFooter id="card-footer" Padding="Spacing.Sm" Spacing="Spacing.Md" Class="border-t border-[hsl(var(--border))]">
+                <CardFooter id="card-footer" Padding="Thickness.Only(top:SpacingScale.Md)" Class="border-t border-[hsl(var(--border))]">
                     <Label Text="Footer" />
                 </CardFooter>
             </VStack>
         </Card>
-        <Border id="card-band" BackgroundColor="hsl(var(--muted))" Padding="Spacing.Lg" StrokeThickness="0">
+        <Border id="card-band" BackgroundColor="hsl(var(--muted))" Padding="SpacingScale.Lg" StrokeThickness="0">
             <Card id="card-outline" Variant="CardVariant.Outline">
-                <VStack Spacing="Spacing.Lg" Padding="Spacing.Lg">
-                    <CardHeader id="card-outline-header" Columns="*, Auto" RowSpacing="Spacing.Sm">
+                <VStack Spacing="SpacingScale.Lg" Padding="SpacingScale.Lg">
+                    <CardHeader id="card-outline-header" Columns="*, Auto" RowSpacing="SpacingScale.Sm">
                         <CardTitle id="card-outline-title" Text="Outline" Heading="3" LineHeight="1" GridColumn="0" GridRow="0" />
                         <CardDescription id="card-outline-description" Text="The fill is transparent." TextColor="hsl(var(--muted-foreground))" FontSize="14" GridColumn="0" GridRow="1" />
                     </CardHeader>

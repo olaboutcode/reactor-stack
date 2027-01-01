@@ -3,14 +3,14 @@
 <PageTitle>Button</PageTitle>
 
 <main>
-    <VStack Spacing="Spacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="Spacing.Sm">
+    <VStack Spacing="SpacingScale.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="1" Text="Button" />
             <Label Text="Text labels the button. Child content labels it when Text is unset. The theme paints the button. TextColor replaces the primary foreground and the fill stays primary. FontFamily, FontSize, FontAttributes, CharacterSpacing, and TextTransform style the label. CornerRadius, BorderWidth, BorderColor, and Padding set the chrome. Unset keeps the theme radius and inset, and draws no border. OnClicked runs on click. IsEnabled false disables it." />
             <Label id="clicks" Text="@("Clicks " + _clicks)" />
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Text" />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
                 <Button Text="Save" OnClicked="Count" />
@@ -18,14 +18,14 @@
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Child content" />
             <Button OnClicked="Count">
                 <span>Label</span>
             </Button>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Enabled" />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
                 <Button Text="On" OnClicked="Count" />
@@ -33,7 +33,7 @@
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Alignment" />
             <Grid Columns="* *" Rows="* *" Class="h-40">
                 <Button Text="Start" HStart VStart />
@@ -43,7 +43,7 @@
             </Grid>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Type" />
             <Button id="ink" Text="Ink" TextColor="#b45309" />
             <Button id="family" Text="Family" FontFamily="Georgia, serif" />
@@ -55,24 +55,24 @@
             <Button id="upper" Text="Upper" TextTransform="TextTransform.Uppercase" />
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Destructive" />
             <Button id="destructive" Text="Delete" TextColor="hsl(var(--destructive-foreground))" BackgroundColor="hsl(var(--destructive))" OnClicked="Count" />
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Chrome" />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
                 <Button id="round" Text="Round" CornerRadius="16" />
                 <Button id="square" Text="Square" CornerRadius="0" />
                 <Button id="edge" Text="Edge" BorderWidth="2" />
                 <Button id="ink-edge" Text="Ink" BorderWidth="2" BorderColor="#b45309" />
-                <Button id="roomy" Text="Roomy" Padding="Spacing.Lg" />
-                <Button id="flush" Text="Flush" Padding="Spacing.None" />
+                <Button id="roomy" Text="Roomy" Padding="SpacingScale.Lg" />
+                <Button id="flush" Text="Flush" Padding="SpacingScale.None" />
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Size" />
             <Button Text="Wide" Width="12rem" Height="3rem" OnClicked="Count" />
         </VStack>

@@ -1,6 +1,7 @@
 using ReactorStack.Controls.Image;
 using ReactorStack.Controls.ImageButton;
 using ReactorStack.Primitives;
+using ReactorStack.Theme;
 
 namespace ReactorStack.Tests;
 
@@ -62,13 +63,13 @@ public sealed class ImageButtonTests
             LayoutOptions.Fill,
             "Mark",
             null,
-            Spacing.Md);
+            SpacingScale.Md);
         var flush = ImageButtonClasses.Build(
             LayoutOptions.Fill,
             LayoutOptions.Fill,
             "Mark",
             null,
-            Spacing.None);
+            SpacingScale.None);
 
         Assert.Contains(" p-[var(--spacing-md)] ", $" {roomy} ");
         Assert.DoesNotContain(" p-0 ", $" {roomy} ");

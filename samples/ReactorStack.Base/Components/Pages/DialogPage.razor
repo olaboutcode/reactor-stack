@@ -3,14 +3,14 @@
 <PageTitle>Dialog</PageTitle>
 
 <main>
-    <VStack Spacing="Spacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="Spacing.Sm">
+    <VStack Spacing="SpacingScale.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="1" Text="Dialog" />
             <Label Text="An overlay. Open shows it. Title is the heading. OnDismiss runs when the backdrop is clicked or Escape is pressed, and the parent updates Open. Focus stays inside while it is open. Child content is the body." />
             <Label id="state" Text="@("Open " + _open)" />
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Open" />
             <Button id="open" Text="Open" OnClicked="Show" HStart />
             <Button id="plain" Text="Open untitled" OnClicked="ShowPlain" HStart />

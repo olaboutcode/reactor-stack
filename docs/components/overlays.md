@@ -8,9 +8,9 @@
 
 ```razor
 <Dialog Open="@open" Title="Save changes" OnDismiss="Dismiss">
-    <VStack Spacing="Spacing.Md">
+    <VStack Spacing="SpacingScale.Md">
         <Label Text="Keep the edits?" />
-        <HStack Spacing="Spacing.Sm">
+        <HStack Spacing="SpacingScale.Sm">
             <Button Text="Save" OnClicked="Save" />
             <Button Text="Close" OnClicked="Dismiss" />
         </HStack>

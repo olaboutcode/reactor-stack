@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Components;
+using ReactorStack.Theme;
 
 namespace ReactorStack.Primitives;
 
@@ -8,10 +9,10 @@ namespace ReactorStack.Primitives;
 public abstract class Layout : View
 {
     /// <summary>
-    /// Padding inside the layout. A <see cref="Thickness"/> of theme steps. The default is <see cref="Spacing.None"/>.
+    /// Padding inside the layout. A <see cref="Thickness"/> of theme steps. The default is <see cref="SpacingScale.None"/>.
     /// </summary>
     [Parameter]
-    public Thickness Padding { get; set; } = Spacing.None;
+    public Thickness Padding { get; set; } = SpacingScale.None;
 
     /// <summary>
     /// When true, children outside the layout are clipped. The default is false.

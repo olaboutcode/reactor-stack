@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Components;
 
 using ReactorStack.Layout.AbsoluteLayout;
+using ReactorStack.Theme;
 
 namespace ReactorStack.Primitives;
 
@@ -148,10 +149,10 @@ public abstract class View : ComponentBase
     public int? ZIndex { get; set; }
 
     /// <summary>
-    /// Space outside the view. A <see cref="Thickness"/> of theme steps. The default is <see cref="Spacing.None"/>.
+    /// Space outside the view. A <see cref="Thickness"/> of theme steps. The default is <see cref="SpacingScale.None"/>.
     /// </summary>
     [Parameter]
-    public Thickness Margin { get; set; } = Spacing.None;
+    public Thickness Margin { get; set; } = SpacingScale.None;
 
     /// <summary>
     /// Which way the view flows. The default is <see cref="FlowDirection.MatchParent"/>.

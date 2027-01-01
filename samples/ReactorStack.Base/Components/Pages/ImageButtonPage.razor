@@ -3,41 +3,41 @@
 <PageTitle>ImageButton</PageTitle>
 
 <main>
-    <VStack Spacing="Spacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="Spacing.Sm">
+    <VStack Spacing="SpacingScale.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="1" Text="ImageButton" />
             <Label Text="An image button. Source is a URL. Alt is the accessible name. Aspect matches Image. CornerRadius, BorderWidth, BorderColor, and Padding set the chrome. Unset keeps square corners, no border, and no inset. OnClicked runs on click. IsEnabled false disables it." />
             <Label id="clicks" Text="@("Clicks " + _clicks)" />
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Source" />
             <ImageButton id="mark" Source="image-mark.svg" Alt="A violet field with an orange circle and a white square" Width="12rem" Height="6rem" Class="bg-[hsl(var(--muted))]" OnClicked="Count" />
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Aspect" />
             <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">AspectFit</span>
                     <ImageButton id="fit" Source="image-mark.svg" Alt="Contained mark" Aspect="Aspect.AspectFit" Width="12rem" Height="8rem" Class="bg-[hsl(var(--muted))]" />
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">AspectFill</span>
                     <ImageButton id="cover" Source="image-mark.svg" Alt="Covered mark" Aspect="Aspect.AspectFill" Width="12rem" Height="8rem" Class="bg-[hsl(var(--muted))]" />
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Fill</span>
                     <ImageButton id="stretch" Source="image-mark.svg" Alt="Stretched mark" Aspect="Aspect.Fill" Width="12rem" Height="8rem" Class="bg-[hsl(var(--muted))]" />
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Center</span>
                     <ImageButton id="center" Source="image-mark.svg" Alt="Centered mark" Aspect="Aspect.Center" Width="12rem" Height="8rem" Class="bg-[hsl(var(--muted))]" />
                 </VStack>
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Enabled" />
             <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">
                 <ImageButton id="on" Source="image-mark.svg" Alt="On" Width="6rem" Height="4rem" OnClicked="Count" />
@@ -45,7 +45,7 @@
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Alignment" />
             <Grid Columns="* *" Rows="* *" Class="h-48 bg-[hsl(var(--muted))]">
                 <ImageButton Source="image-mark.svg" Alt="Start" HStart VStart Width="4rem" Height="3rem" />
@@ -55,17 +55,17 @@
             </Grid>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Chrome" />
             <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">
                 <ImageButton id="round" Source="image-mark.svg" Alt="Round mark" CornerRadius="16" Width="6rem" Height="4rem" Class="bg-[hsl(var(--muted))]" />
                 <ImageButton id="edge" Source="image-mark.svg" Alt="Edged mark" BorderWidth="4" Width="6rem" Height="4rem" Class="bg-[hsl(var(--muted))]" />
                 <ImageButton id="ink-edge" Source="image-mark.svg" Alt="Ink edged mark" CornerRadius="12" BorderWidth="4" BorderColor="#b45309" Width="6rem" Height="4rem" />
-                <ImageButton id="roomy" Source="image-mark.svg" Alt="Roomy mark" Padding="Spacing.Md" Width="6rem" Height="4rem" Class="bg-[hsl(var(--muted))]" />
+                <ImageButton id="roomy" Source="image-mark.svg" Alt="Roomy mark" Padding="SpacingScale.Md" Width="6rem" Height="4rem" Class="bg-[hsl(var(--muted))]" />
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Size" />
             <ImageButton id="wide" Source="image-mark.svg" Alt="Wide mark" Width="12rem" Height="4rem" />
         </VStack>

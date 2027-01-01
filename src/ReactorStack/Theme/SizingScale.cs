@@ -1,9 +1,9 @@
-namespace ReactorStack.Components.Button;
+namespace ReactorStack.Theme;
 
 /// <summary>
-/// Padding and type size for a composed button.
+/// Size steps. Sm, Md, and Lg step the padding and the type. Icon is square.
 /// </summary>
-public enum ComponentSize
+public enum SizingScale
 {
     /// <summary>
     /// Horizontal padding from <c>--spacing-sm</c>, vertical padding from <c>--spacing-xs</c>, and <c>text-sm</c>.

@@ -1,5 +1,6 @@
 using ReactorStack.Primitives;
 using ReactorStack.Controls.Button;
+using ReactorStack.Theme;
 
 namespace ReactorStack.Tests;
 
@@ -31,12 +32,12 @@ public sealed class ButtonTests
             LayoutOptions.Fill,
             LayoutOptions.Fill,
             null,
-            padding: Spacing.Lg);
+            padding: SpacingScale.Lg);
         var flush = ButtonClasses.Build(
             LayoutOptions.Fill,
             LayoutOptions.Fill,
             null,
-            padding: Spacing.None);
+            padding: SpacingScale.None);
 
         Assert.Contains(" p-[var(--spacing-lg)] ", $" {roomy} ");
         Assert.DoesNotContain("px-[var(--spacing-md)]", roomy);
@@ -53,7 +54,7 @@ public sealed class ButtonTests
             LayoutOptions.Fill,
             LayoutOptions.Fill,
             null,
-            padding: Thickness.Only(right: Spacing.Lg));
+            padding: Thickness.Only(right: SpacingScale.Lg));
 
         Assert.Contains(" pr-[var(--spacing-lg)] ", $" {classes} ");
         Assert.DoesNotContain("px-[var(--spacing-md)]", classes);

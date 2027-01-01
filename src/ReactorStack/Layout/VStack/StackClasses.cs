@@ -1,4 +1,5 @@
 using ReactorStack.Primitives;
+using ReactorStack.Theme;
 
 namespace ReactorStack.Layout.VStack;
 
@@ -8,7 +9,7 @@ namespace ReactorStack.Layout.VStack;
 internal static class StackClasses
 {
     public static string Column(
-        Spacing spacing,
+        SpacingScale spacing,
         LayoutOptions horizontal,
         LayoutOptions vertical,
         Thickness padding,

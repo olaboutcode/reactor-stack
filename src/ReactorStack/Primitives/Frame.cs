@@ -1,4 +1,5 @@
 using System.Globalization;
+using ReactorStack.Theme;
 
 namespace ReactorStack.Primitives;
 
@@ -121,22 +122,22 @@ internal static class Frame
     private static bool Uniform(Thickness margin) =>
         margin.Left == margin.Top && margin.Top == margin.Right && margin.Right == margin.Bottom;
 
-    private static string? UniformMargin(Spacing margin) =>
-        margin == Spacing.None ? null : $"margin: {MarginLength(margin)};";
+    private static string? UniformMargin(SpacingScale margin) =>
+        margin == SpacingScale.None ? null : $"margin: {MarginLength(margin)};";
 
     private static string SideMargin(Thickness margin) =>
         $"margin: {MarginLength(margin.Top)} {MarginLength(margin.Right)} {MarginLength(margin.Bottom)} {MarginLength(margin.Left)};";
 
-    private static string MarginLength(Spacing margin)
+    private static string MarginLength(SpacingScale margin)
     {
         return margin switch
         {
-            Spacing.None => "0",
-            Spacing.Xs => "var(--spacing-xs)",
-            Spacing.Sm => "var(--spacing-sm)",
-            Spacing.Md => "var(--spacing-md)",
-            Spacing.Lg => "var(--spacing-lg)",
-            Spacing.Xl => "var(--spacing-xl)",
+            SpacingScale.None => "0",
+            SpacingScale.Xs => "var(--spacing-xs)",
+            SpacingScale.Sm => "var(--spacing-sm)",
+            SpacingScale.Md => "var(--spacing-md)",
+            SpacingScale.Lg => "var(--spacing-lg)",
+            SpacingScale.Xl => "var(--spacing-xl)",
             _ => throw new ArgumentOutOfRangeException(nameof(margin), margin, "Margin is not a theme step."),
         };
     }

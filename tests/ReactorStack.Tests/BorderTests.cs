@@ -1,5 +1,6 @@
 using ReactorStack.Primitives;
 using ReactorStack.Layout.Border;
+using ReactorStack.Theme;
 
 namespace ReactorStack.Tests;
 
@@ -11,7 +12,7 @@ public sealed class BorderTests
         var classes = BorderClasses.Build(
             LayoutOptions.Fill,
             LayoutOptions.Fill,
-            Spacing.None,
+            SpacingScale.None,
             null,
             1,
             null,
@@ -29,7 +30,7 @@ public sealed class BorderTests
         var classes = BorderClasses.Build(
             LayoutOptions.Center,
             LayoutOptions.End,
-            Spacing.Md,
+            SpacingScale.Md,
             null,
             1,
             null,
@@ -41,11 +42,11 @@ public sealed class BorderTests
     }
 
     [Theory]
-    [InlineData(Spacing.Xs, "p-[var(--spacing-xs)]")]
-    [InlineData(Spacing.Sm, "p-[var(--spacing-sm)]")]
-    [InlineData(Spacing.Lg, "p-[var(--spacing-lg)]")]
-    [InlineData(Spacing.Xl, "p-[var(--spacing-xl)]")]
-    public void Padding_reads_the_matching_theme_step(Spacing padding, string expected)
+    [InlineData(SpacingScale.Xs, "p-[var(--spacing-xs)]")]
+    [InlineData(SpacingScale.Sm, "p-[var(--spacing-sm)]")]
+    [InlineData(SpacingScale.Lg, "p-[var(--spacing-lg)]")]
+    [InlineData(SpacingScale.Xl, "p-[var(--spacing-xl)]")]
+    public void Padding_reads_the_matching_theme_step(SpacingScale padding, string expected)
     {
         var classes = BorderClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, padding, null, 1, null, null);
 
@@ -55,7 +56,7 @@ public sealed class BorderTests
     [Fact]
     public void Stroke_replaces_the_theme_border()
     {
-        var classes = BorderClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, Spacing.None, " #0f172a ", 1, null, null);
+        var classes = BorderClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, SpacingScale.None, " #0f172a ", 1, null, null);
 
         Assert.DoesNotContain("border-[hsl(var(--border))]", classes);
         Assert.Equal("border-color: #0f172a;", BorderClasses.Style(" #0f172a ", 1));
@@ -67,7 +68,7 @@ public sealed class BorderTests
     [InlineData(1.5, "border-width: 1.5px;")]
     public void Thickness_other_than_one_is_inline(double thickness, string expected)
     {
-        var classes = BorderClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, Spacing.None, null, thickness, null, null);
+        var classes = BorderClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, SpacingScale.None, null, thickness, null, null);
 
         Assert.DoesNotContain(" border ", $" {classes} ");
         Assert.Equal(expected, BorderClasses.Style(null, thickness));
@@ -83,7 +84,7 @@ public sealed class BorderTests
     [InlineData("24", "rounded-[24px]")]
     public void One_length_sets_every_corner(string shape, string expected)
     {
-        var classes = BorderClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, Spacing.None, null, 1, shape, null);
+        var classes = BorderClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, SpacingScale.None, null, 1, shape, null);
 
         Assert.Contains(expected, classes);
         Assert.DoesNotContain("rounded-[var(--radius)]", classes);
@@ -95,7 +96,7 @@ public sealed class BorderTests
         var commas = BorderClasses.Build(
             LayoutOptions.Fill,
             LayoutOptions.Fill,
-            Spacing.None,
+            SpacingScale.None,
             null,
             1,
             "1rem, 0.25rem, 0.5rem, 0",
@@ -103,7 +104,7 @@ public sealed class BorderTests
         var spaces = BorderClasses.Build(
             LayoutOptions.Fill,
             LayoutOptions.Fill,
-            Spacing.None,
+            SpacingScale.None,
             null,
             1,
             "1rem 0.25rem 0.5rem 0",
@@ -118,7 +119,7 @@ public sealed class BorderTests
     [InlineData(double.NaN)]
     public void Invalid_thickness_throws(double thickness) =>
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            BorderClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, Spacing.None, null, thickness, null, null));
+            BorderClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, SpacingScale.None, null, thickness, null, null));
 
     [Theory]
     [InlineData("red;")]
@@ -133,10 +134,10 @@ public sealed class BorderTests
     [InlineData("10 px")]
     public void Invalid_shape_throws(string shape) =>
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            BorderClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, Spacing.None, null, 1, shape, null));
+            BorderClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, SpacingScale.None, null, 1, shape, null));
 
     [Fact]
     public void Unknown_padding_throws() =>
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            BorderClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, (Spacing)99, null, 1, null, null));
+            BorderClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, (SpacingScale)99, null, 1, null, null));
 }

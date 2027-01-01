@@ -1,4 +1,5 @@
 using ReactorStack.Primitives;
+using ReactorStack.Theme;
 
 namespace ReactorStack.Tests;
 
@@ -77,19 +78,19 @@ public sealed class ChromeTests
     }
 
     [Theory]
-    [InlineData(Spacing.None, "p-0")]
-    [InlineData(Spacing.Xs, "p-[var(--spacing-xs)]")]
-    [InlineData(Spacing.Sm, "p-[var(--spacing-sm)]")]
-    [InlineData(Spacing.Md, "p-[var(--spacing-md)]")]
-    [InlineData(Spacing.Lg, "p-[var(--spacing-lg)]")]
-    [InlineData(Spacing.Xl, "p-[var(--spacing-xl)]")]
-    public void Padding_is_one_inset_on_every_side(Spacing padding, string expected) =>
+    [InlineData(SpacingScale.None, "p-0")]
+    [InlineData(SpacingScale.Xs, "p-[var(--spacing-xs)]")]
+    [InlineData(SpacingScale.Sm, "p-[var(--spacing-sm)]")]
+    [InlineData(SpacingScale.Md, "p-[var(--spacing-md)]")]
+    [InlineData(SpacingScale.Lg, "p-[var(--spacing-lg)]")]
+    [InlineData(SpacingScale.Xl, "p-[var(--spacing-xl)]")]
+    public void Padding_is_one_inset_on_every_side(SpacingScale padding, string expected) =>
         Assert.Equal(expected, Chrome.Inset(padding));
 
     [Fact]
     public void Padding_rejects_a_step_outside_the_scale()
     {
-        var error = Assert.Throws<ArgumentOutOfRangeException>(() => Chrome.Inset((Spacing)99));
+        var error = Assert.Throws<ArgumentOutOfRangeException>(() => Chrome.Inset((SpacingScale)99));
 
         Assert.Equal("padding", error.ParamName);
     }

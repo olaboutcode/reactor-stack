@@ -45,7 +45,7 @@ A built Tailwind stylesheet works the same way when it includes the classes the 
 @using ReactorStack.Controls.Label
 
 <ThemeProvider Theme="AppTheme.Default">
-    <VStack Spacing="Spacing.Md" Padding="Spacing.Lg">
+    <VStack Spacing="SpacingScale.Md" Padding="SpacingScale.Lg">
         <Label Heading="1" Text="Hello" />
         <Button Text="Save" OnClicked="Save" />
     </VStack>
@@ -58,7 +58,7 @@ A built Tailwind stylesheet works the same way when it includes the classes the 
 }
 ```
 
-`Spacing` is `ReactorStack.Primitives.Spacing`. `Padding` and `Margin` are a `Thickness` of those steps. The steps are `None`, `Xs`, `Sm`, `Md`, `Lg`, and `Xl`.
+`Spacing`, `Padding`, and `Margin` take a `SpacingScale` step: `None`, `Xs`, `Sm`, `Md`, `Lg`, and `Xl`. `Padding` and `Margin` are a `Thickness` of those steps.
 
 Shared parameters such as `Padding`, `Width`, and `IsEnabled` are documented in [Primitives](primitives.md).
 

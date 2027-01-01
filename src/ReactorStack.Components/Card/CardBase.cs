@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Components;
 
 using ReactorStack.Primitives;
+using ReactorStack.Theme;
 
 namespace ReactorStack.Components.Card;
 
@@ -10,10 +11,10 @@ namespace ReactorStack.Components.Card;
 public abstract class CardBase : ComponentBase
 {
     /// <summary>
-    /// Padding inside the piece. A <see cref="Thickness"/> of theme steps. The default is <see cref="Spacing.None"/>.
+    /// Padding inside the piece. A <see cref="Thickness"/> of theme steps. The default is <see cref="SpacingScale.None"/>.
     /// </summary>
     [Parameter]
-    public Thickness Padding { get; set; } = Spacing.None;
+    public Thickness Padding { get; set; } = SpacingScale.None;
 
     /// <summary>
     /// Zero-based column. Leave unset and the piece flows with the other children.

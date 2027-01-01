@@ -1,5 +1,6 @@
 using ReactorStack.Primitives;
 using ReactorStack.Controls.BoxView;
+using ReactorStack.Theme;
 
 namespace ReactorStack.Tests;
 
@@ -12,7 +13,7 @@ public sealed class BoxViewTests
             LayoutOptions.Fill,
             LayoutOptions.Fill,
             BoxColor.Primary,
-            BoxRadius.None,
+            RadiusScale.None,
             null,
             null,
             null);
@@ -38,7 +39,7 @@ public sealed class BoxViewTests
             LayoutOptions.Fill,
             LayoutOptions.End,
             BoxColor.Muted,
-            BoxRadius.Md,
+            RadiusScale.Md,
             " 4rem ",
             " 2.5rem ",
             null);
@@ -55,16 +56,16 @@ public sealed class BoxViewTests
     [InlineData(BoxColor.Muted, "bg-[hsl(var(--muted))] text-[hsl(var(--foreground))]")]
     public void Color_reads_the_theme(BoxColor color, string expected)
     {
-        var classes = BoxClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, color, BoxRadius.None, null, null, null);
+        var classes = BoxClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, color, RadiusScale.None, null, null, null);
 
         Assert.Contains(expected, classes);
     }
 
     [Theory]
-    [InlineData(BoxRadius.Sm, "rounded-[var(--radius-sm)]")]
-    [InlineData(BoxRadius.Lg, "rounded-[var(--radius-lg)]")]
-    [InlineData(BoxRadius.Full, "rounded-[var(--radius-full)]")]
-    public void Radius_reads_the_theme(BoxRadius radius, string expected)
+    [InlineData(RadiusScale.Sm, "rounded-[var(--radius-sm)]")]
+    [InlineData(RadiusScale.Lg, "rounded-[var(--radius-lg)]")]
+    [InlineData(RadiusScale.Full, "rounded-[var(--radius-full)]")]
+    public void Radius_reads_the_theme(RadiusScale radius, string expected)
     {
         var classes = BoxClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, BoxColor.Primary, radius, null, null, null);
 
@@ -75,9 +76,9 @@ public sealed class BoxViewTests
     public void Unknown_values_throw()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            BoxClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, (BoxColor)99, BoxRadius.None, null, null, null));
+            BoxClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, (BoxColor)99, RadiusScale.None, null, null, null));
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            BoxClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, BoxColor.Primary, (BoxRadius)99, null, null, null));
+            BoxClasses.Build(LayoutOptions.Fill, LayoutOptions.Fill, BoxColor.Primary, (RadiusScale)99, null, null, null));
     }
 
     [Fact]
@@ -87,7 +88,7 @@ public sealed class BoxViewTests
             LayoutOptions.Fill,
             LayoutOptions.Fill,
             BoxColor.Primary,
-            BoxRadius.Md,
+            RadiusScale.Md,
             null,
             null,
             null,
@@ -105,7 +106,7 @@ public sealed class BoxViewTests
             LayoutOptions.Fill,
             LayoutOptions.Fill,
             BoxColor.Primary,
-            BoxRadius.None,
+            RadiusScale.None,
             null,
             null,
             null,
@@ -124,7 +125,7 @@ public sealed class BoxViewTests
             LayoutOptions.Fill,
             LayoutOptions.Fill,
             BoxColor.Primary,
-            BoxRadius.None,
+            RadiusScale.None,
             null,
             null,
             null,
@@ -134,7 +135,7 @@ public sealed class BoxViewTests
             LayoutOptions.Fill,
             LayoutOptions.Fill,
             BoxColor.Primary,
-            BoxRadius.None,
+            RadiusScale.None,
             null,
             null,
             null,
@@ -153,7 +154,7 @@ public sealed class BoxViewTests
             LayoutOptions.Fill,
             LayoutOptions.Fill,
             BoxColor.Primary,
-            BoxRadius.None,
+            RadiusScale.None,
             null,
             null,
             null,
@@ -175,7 +176,7 @@ public sealed class BoxViewTests
                 LayoutOptions.Fill,
                 LayoutOptions.Fill,
                 BoxColor.Primary,
-                BoxRadius.None,
+                RadiusScale.None,
                 null,
                 null,
                 null,
@@ -190,7 +191,7 @@ public sealed class BoxViewTests
             LayoutOptions.Fill,
             LayoutOptions.Fill,
             BoxColor.Primary,
-            BoxRadius.None,
+            RadiusScale.None,
             "4rem",
             "2.5rem",
             null,
@@ -215,7 +216,7 @@ public sealed class BoxViewTests
                 LayoutOptions.Fill,
                 LayoutOptions.Fill,
                 BoxColor.Primary,
-                BoxRadius.None,
+                RadiusScale.None,
                 null,
                 null,
                 null,

@@ -3,13 +3,13 @@
 <PageTitle>Button</PageTitle>
 
 <main>
-    <VStack Spacing="Spacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="Spacing.Sm">
+    <VStack Spacing="SpacingScale.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="1" Text="Button" />
             <Label Text="Variant, size, and loading sit on the composed button. The base button stays beside it." />
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Variant" />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
                 <Button id="variant-default" Text="Default" OnClick="Count" />
@@ -20,17 +20,17 @@
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Size" />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
-                <Button id="size-sm" Text="Small" Size="ComponentSize.Sm" OnClick="Count" />
-                <Button id="size-md" Text="Medium" Size="ComponentSize.Md" OnClick="Count" />
-                <Button id="size-lg" Text="Large" Size="ComponentSize.Lg" OnClick="Count" />
-                <Button id="size-icon" Text="+" Size="ComponentSize.Icon" OnClick="Count" />
+                <Button id="size-sm" Text="Small" Size="SizingScale.Sm" OnClick="Count" />
+                <Button id="size-md" Text="Medium" Size="SizingScale.Md" OnClick="Count" />
+                <Button id="size-lg" Text="Large" Size="SizingScale.Lg" OnClick="Count" />
+                <Button id="size-icon" Text="+" Size="SizingScale.Icon" OnClick="Count" />
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Loading" />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
                 <Button id="loading-toggle" Text="Save" Loading="@_loading" />
@@ -39,7 +39,7 @@
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Base" />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
                 <Button id="composed" Text="Composed" OnClick="Count" />

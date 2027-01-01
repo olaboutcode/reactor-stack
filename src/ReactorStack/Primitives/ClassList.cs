@@ -1,3 +1,5 @@
+using ReactorStack.Theme;
+
 namespace ReactorStack.Primitives;
 
 /// <summary>
@@ -23,13 +25,13 @@ internal static class ClassList
     /// <summary>
     /// Gap for one theme step. None adds no class.
     /// </summary>
-    public static string? Gap(Spacing spacing) =>
+    public static string? Gap(SpacingScale spacing) =>
         Step("gap", (int)spacing, nameof(spacing), spacing, "Spacing is not a theme step.");
 
     /// <summary>
     /// Gap on one axis. None adds no class.
     /// </summary>
-    public static string? Gap(string axis, Spacing spacing) =>
+    public static string? Gap(string axis, SpacingScale spacing) =>
         Step($"gap-{axis}", (int)spacing, nameof(spacing), spacing, "Spacing is not a theme step.");
 
     /// <summary>
@@ -94,12 +96,12 @@ internal static class ClassList
     {
         var token = value switch
         {
-            (int)Spacing.None => null,
-            (int)Spacing.Xs => "xs",
-            (int)Spacing.Sm => "sm",
-            (int)Spacing.Md => "md",
-            (int)Spacing.Lg => "lg",
-            (int)Spacing.Xl => "xl",
+            (int)SpacingScale.None => null,
+            (int)SpacingScale.Xs => "xs",
+            (int)SpacingScale.Sm => "sm",
+            (int)SpacingScale.Md => "md",
+            (int)SpacingScale.Lg => "lg",
+            (int)SpacingScale.Xl => "xl",
             _ => throw new ArgumentOutOfRangeException(name, raw, message),
         };
 

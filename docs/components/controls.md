@@ -9,7 +9,7 @@ Controls inherit `View` unless a section says otherwise. Shared parameters are i
 `Color` is `Primary`, `Muted`, or `Foreground`. `Fill` is a CSS color or gradient and replaces `Color`. `CornerRadius` is `None`, `Sm`, `Md`, `Lg`, or `Full`. `Radius` is one length, or four lengths for the top-left, top-right, bottom-left, and bottom-right. A number is pixels. `Radius` replaces `CornerRadius`. Child content is drawn inside the box.
 
 ```razor
-<BoxView HCenter CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" />
+<BoxView HCenter CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem" />
 <BoxView Fill="linear-gradient(90deg, #6d28d9, #dc2626)" Radius="60,20,20,60" Width="8rem" Height="2.5rem" />
 ```
 

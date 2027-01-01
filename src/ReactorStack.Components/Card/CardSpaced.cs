@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Components;
 
 using ReactorStack.Primitives;
+using ReactorStack.Theme;
 
 namespace ReactorStack.Components.Card;
 
@@ -10,8 +11,8 @@ namespace ReactorStack.Components.Card;
 public abstract class CardSpaced : CardSlot
 {
     /// <summary>
-    /// Gap between children. The default is <see cref="Spacing.None"/>.
+    /// Gap between children. The default is <see cref="SpacingScale.None"/>.
     /// </summary>
     [Parameter]
-    public Spacing Spacing { get; set; } = Spacing.None;
+    public SpacingScale Spacing { get; set; } = SpacingScale.None;
 }

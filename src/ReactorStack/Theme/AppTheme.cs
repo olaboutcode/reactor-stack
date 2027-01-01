@@ -7,9 +7,9 @@ public sealed record AppTheme
 {
     public required ColorPalette Colors { get; init; }
 
-    public required SpacingScale Spacing { get; init; }
+    public required SpacingPalette Spacing { get; init; }
 
-    public required RadiusScale Radius { get; init; }
+    public required RadiusPalette Radius { get; init; }
 
     /// <summary>
     /// Light theme. Primary is blue. Surfaces are neutral.
@@ -28,7 +28,7 @@ public sealed record AppTheme
             Destructive = "0 84% 60%",
             DestructiveForeground = "210 40% 98%",
         },
-        Spacing = new SpacingScale
+        Spacing = new SpacingPalette
         {
             Xs = "0.25rem",
             Sm = "0.5rem",
@@ -36,7 +36,7 @@ public sealed record AppTheme
             Lg = "1.5rem",
             Xl = "2rem",
         },
-        Radius = new RadiusScale
+        Radius = new RadiusPalette
         {
             Sm = "0.25rem",
             Md = "0.5rem",

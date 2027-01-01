@@ -1,15 +1,32 @@
 namespace ReactorStack.Theme;
 
 /// <summary>
-/// CSS lengths for corner radii. ThemeProvider writes Md to --radius.
+/// A step on the radius scale. None is square.
 /// </summary>
-public sealed record RadiusScale
+public enum RadiusScale
 {
-    public required string Sm { get; init; }
+    /// <summary>
+    /// Square corners.
+    /// </summary>
+    None,
 
-    public required string Md { get; init; }
+    /// <summary>
+    /// Theme small radius, <c>--radius-sm</c>.
+    /// </summary>
+    Sm,
 
-    public required string Lg { get; init; }
+    /// <summary>
+    /// Theme medium radius, <c>--radius</c>.
+    /// </summary>
+    Md,
 
-    public required string Full { get; init; }
+    /// <summary>
+    /// Theme large radius, <c>--radius-lg</c>.
+    /// </summary>
+    Lg,
+
+    /// <summary>
+    /// Theme full radius, <c>--radius-full</c>.
+    /// </summary>
+    Full,
 }

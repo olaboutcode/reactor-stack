@@ -8,7 +8,7 @@ The public landing page is the repository [README](../README.md). This folder is
 
 - [Getting started](getting-started.md) installs the package, adds Tailwind, and wraps a page in `ThemeProvider`.
 - [Concepts](concepts.md) covers composition, alignment, spacing, shared visuals, and text binding.
-- [Theming](theming.md) covers `AppTheme`, the CSS variables, and a custom theme.
+- [Theming](theming.md) covers `AppTheme`, the CSS variables, `SizingScale`, and a custom theme.
 - [Primitives](primitives.md) lists the parameters on `View`, `Layout`, and `InputView`.
 - [Components](components/README.md) indexes layouts, controls, and overlays.
 - [Recipes](recipes.md) shows a form, a card, a list, a dialog, and a themed page.

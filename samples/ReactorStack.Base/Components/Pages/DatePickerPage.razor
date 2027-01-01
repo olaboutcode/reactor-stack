@@ -4,34 +4,34 @@
 <PageTitle>DatePicker</PageTitle>
 
 <main>
-    <VStack Spacing="Spacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="Spacing.Sm">
+    <VStack Spacing="SpacingScale.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="1" Text="DatePicker" />
             <Label Text="A date picker. Date is the selected day. Null means none. MinimumDate and MaximumDate are the optional bounds. OnDateSelected reports the next day. The closed control shows the selected day, or a prompt when Date is null. TextColor colors the selected day. The empty prompt stays muted. FontFamily, FontSize, FontAttributes, and CharacterSpacing style the field. There is no TextTransform. The dropped view is a calendar. Choosing an allowed day closes it. IsEnabled false disables it." />
             <Label id="date" Text="@("Date " + Shown(_date))" />
             <Label id="changes" Text="@("Changes " + _changes)" />
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Date" />
             <DatePicker id="day" Date="@_date" OnDateSelected="Choose" />
             <DatePicker id="picked" Date="@_picked" HStart />
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Range" />
             <Label id="trip" Text="@("Trip " + Shown(_trip))" />
             <DatePicker id="trip-day" MinimumDate="@_first" MaximumDate="@_last" Date="@_trip" OnDateSelected="Trip" />
             <DatePicker id="clamped" MinimumDate="@_first" MaximumDate="@_last" Date="@_early" HStart />
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Enabled" />
             <Label id="blocked" Text="@("Blocked " + _blocked)" />
             <DatePicker id="off" Date="@_off" IsEnabled="false" OnDateSelected="Blocked" />
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Alignment" />
             <Grid Columns="* *" Rows="* *" Class="h-40">
                 <DatePicker Date="@_picked" HStart VStart />
@@ -41,7 +41,7 @@
             </Grid>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Type" />
             <DatePicker id="prompt-ink" TextColor="#b45309" />
             <DatePicker id="value-ink" Date="@_picked" TextColor="#b45309" />
@@ -52,7 +52,7 @@
             <DatePicker id="spaced" Date="@_picked" CharacterSpacing="3" />
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Size" />
             <DatePicker id="wide" Date="@_picked" Width="12rem" Height="4rem" />
         </VStack>

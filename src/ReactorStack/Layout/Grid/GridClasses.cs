@@ -1,6 +1,7 @@
 using System.Globalization;
 
 using ReactorStack.Primitives;
+using ReactorStack.Theme;
 
 namespace ReactorStack.Layout.Grid;
 
@@ -12,8 +13,8 @@ internal static class GridClasses
 {
     public static string Build(
         string? columns,
-        Spacing rowSpacing,
-        Spacing columnSpacing,
+        SpacingScale rowSpacing,
+        SpacingScale columnSpacing,
         LayoutOptions horizontal,
         LayoutOptions vertical,
         string? extra,

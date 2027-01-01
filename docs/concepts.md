@@ -7,7 +7,7 @@ A Reactor.Stack component is a Razor tag. Parameters use the short names from [M
 Parent and child are both components. The parent declares a `ChildContent` parameter, and the markup nested inside the tag is that content.
 
 ```razor
-<VStack Spacing="Spacing.Md">
+<VStack Spacing="SpacingScale.Md">
     <Label Text="Name" />
     <Entry @bind-Text="name" Placeholder="Name" />
 </VStack>
@@ -39,23 +39,23 @@ Tailwind is the class layer: horizontal alignment is `justify-self-*`, and verti
 
 ## Spacing and padding
 
-`Spacing` in `ReactorStack.Primitives` is the one spacing scale: `None`, `Xs`, `Sm`, `Md`, `Lg`, and `Xl`. `None` adds no class. The other steps read `--spacing-xs` through `--spacing-xl`.
+`SpacingScale` in `ReactorStack.Theme` is the spacing scale: `None`, `Xs`, `Sm`, `Md`, `Lg`, and `Xl`. `None` adds no class. The other steps read `--spacing-xs` through `--spacing-xl`. The lengths live on `AppTheme.Spacing`.
 
 `VStack.Spacing`, `HStack.Spacing`, `Grid.RowSpacing`, and `Grid.ColumnSpacing` are one step. The gap between children stays a single step.
 
 `Padding` and `Margin` are a `Thickness` of those steps. One step sets every side. Two steps are the horizontal sides, then the vertical sides. Four steps are left, top, right, and bottom. `Horizontal` sets the left and right. `Vertical` sets the top and bottom. `Only` sets the sides you name.
 
 ```razor
-<VStack Spacing="Spacing.Md" Padding="Spacing.Lg">
+<VStack Spacing="SpacingScale.Md" Padding="SpacingScale.Lg">
     <Label Text="One" />
     <Label Text="Two" />
 </VStack>
 
-<VStack Padding="Thickness.Vertical(Spacing.Md)">
+<VStack Padding="Thickness.Vertical(SpacingScale.Md)">
     <Label Text="Top and bottom" />
 </VStack>
 
-<VStack Padding="Thickness.Only(right: Spacing.Lg)">
+<VStack Padding="Thickness.Only(right: SpacingScale.Lg)">
     <Label Text="Right" />
 </VStack>
 ```

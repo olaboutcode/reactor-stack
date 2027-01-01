@@ -13,7 +13,7 @@
     @attributes="AdditionalAttributes">
     @if (Loading)
     {
-        <HStack Spacing="Spacing.Sm" Class="items-center">
+        <HStack Spacing="SpacingScale.Sm" Class="items-center">
             <ActivityIndicator IsRunning="true" Color="currentColor" />
             @if (!string.IsNullOrWhiteSpace(Text))
             {
@@ -42,10 +42,10 @@
     public ButtonVariant Variant { get; set; } = ButtonVariant.Default;
 
     /// <summary>
-    /// Padding and type size. The default is <see cref="ComponentSize.Md"/>.
+    /// Padding and type size. The default is <see cref="SizingScale.Md"/>.
     /// </summary>
     [Parameter]
-    public ComponentSize Size { get; set; } = ComponentSize.Md;
+    public SizingScale Size { get; set; } = SizingScale.Md;
 
     /// <summary>
     /// Label. Child content is the label when this is unset.
@@ -120,10 +120,10 @@
 
     private string SizeClass => Size switch
     {
-        ComponentSize.Sm => "!px-[var(--spacing-sm)] !py-[var(--spacing-xs)] text-sm",
-        ComponentSize.Md => "!text-base",
-        ComponentSize.Lg => "!px-[var(--spacing-lg)] !py-[var(--spacing-sm)] !text-lg",
-        ComponentSize.Icon => "!px-[var(--spacing-sm)] !py-[var(--spacing-sm)] !min-w-[calc(1.25rem+2*var(--spacing-sm))] text-sm",
+        SizingScale.Sm => "!px-[var(--spacing-sm)] !py-[var(--spacing-xs)] text-sm",
+        SizingScale.Md => "!text-base",
+        SizingScale.Lg => "!px-[var(--spacing-lg)] !py-[var(--spacing-sm)] !text-lg",
+        SizingScale.Icon => "!px-[var(--spacing-sm)] !py-[var(--spacing-sm)] !min-w-[calc(1.25rem+2*var(--spacing-sm))] text-sm",
         _ => throw new ArgumentOutOfRangeException(nameof(Size), Size, "Size is not a button size."),
     };
 

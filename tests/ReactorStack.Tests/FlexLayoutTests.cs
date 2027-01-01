@@ -1,5 +1,6 @@
 using ReactorStack.Layout.FlexLayout;
 using ReactorStack.Primitives;
+using ReactorStack.Theme;
 
 namespace ReactorStack.Tests;
 
@@ -27,7 +28,7 @@ public sealed class FlexLayoutTests
             FlexWrap.Reverse,
             LayoutOptions.Fill,
             LayoutOptions.Fill,
-            Spacing.None,
+            SpacingScale.None,
             null);
 
         Assert.Contains("flex-col-reverse", classes);
@@ -50,7 +51,7 @@ public sealed class FlexLayoutTests
             FlexWrap.Wrap,
             LayoutOptions.Center,
             LayoutOptions.End,
-            Spacing.Md,
+            SpacingScale.Md,
             " uppercase ");
 
         Assert.StartsWith("flex reactor-flex flex-col flex-wrap justify-between items-center content-center ", classes);
@@ -69,7 +70,7 @@ public sealed class FlexLayoutTests
         var items = Assert.Throws<ArgumentOutOfRangeException>(() => Build(alignItems: (FlexAlignItems)99));
         var position = Assert.Throws<ArgumentOutOfRangeException>(() => Build(position: (FlexPosition)99));
         var wrap = Assert.Throws<ArgumentOutOfRangeException>(() => Build(wrap: (FlexWrap)99));
-        var padding = Assert.Throws<ArgumentOutOfRangeException>(() => Build(padding: (Spacing)99));
+        var padding = Assert.Throws<ArgumentOutOfRangeException>(() => Build(padding: (SpacingScale)99));
 
         Assert.Equal("direction", direction.ParamName);
         Assert.Equal("justifyContent", justify.ParamName);
@@ -87,7 +88,7 @@ public sealed class FlexLayoutTests
         FlexAlignItems alignItems = FlexAlignItems.Stretch,
         FlexPosition position = FlexPosition.Relative,
         FlexWrap wrap = FlexWrap.NoWrap,
-        Spacing padding = Spacing.None)
+        SpacingScale padding = SpacingScale.None)
     {
         return FlexLayoutClasses.Build(
             direction,

@@ -1,6 +1,6 @@
 # Recipes
 
-These pages compose the components that ship. Shared parameters are in [Primitives](primitives.md). The gap is a `Spacing` step. `Padding` and `Margin` are a `Thickness` of those steps. See [Concepts](concepts.md).
+These pages compose the components that ship. Shared parameters are in [Primitives](primitives.md). The gap is a `SpacingScale` step. `Padding` and `Margin` are a `Thickness` of those steps. See [Concepts](concepts.md).
 
 ## A form
 
@@ -16,7 +16,7 @@ The parent owns `name`. An empty name disables Save and shows a label. The libra
 @using ReactorStack.Controls.Label
 
 <ThemeProvider Theme="AppTheme.Default">
-    <VStack Spacing="Spacing.Md" Padding="Spacing.Lg">
+    <VStack Spacing="SpacingScale.Md" Padding="SpacingScale.Lg">
         <Label Heading="1" Text="Join" />
         <Entry @bind-Text="name" Placeholder="Name" OnCompleted="Save" />
         @if (string.IsNullOrWhiteSpace(name))
@@ -43,8 +43,8 @@ The parent owns `name`. An empty name disables Save and shows a label. The libra
 `Border` supplies the stroke and the inset. `VStack` stacks the title, the copy, and the action.
 
 ```razor
-<Border Padding="Spacing.Lg" StrokeShape="1rem">
-    <VStack Spacing="Spacing.Sm">
+<Border Padding="SpacingScale.Lg" StrokeShape="1rem">
+    <VStack Spacing="SpacingScale.Sm">
         <Label Heading="2" Text="Notes" />
         <Label Text="A short note kept with the primitives." />
         <Button Text="Open" OnClicked="Open" />
@@ -62,7 +62,7 @@ Give the collection a size on the scrolling axis. `TGroup` is `object` when the 
         <Label Text="No names yet." />
     </EmptyView>
     <ItemTemplate Context="name">
-        <Label Text="@name" Padding="Spacing.Sm" />
+        <Label Text="@name" Padding="SpacingScale.Sm" />
     </ItemTemplate>
 </CollectionView>
 ```
@@ -74,7 +74,7 @@ Give the collection a size on the scrolling axis. `TGroup` is `object` when the 
 ```razor
 <Button Text="Review" OnClicked="@(() => open = true)" />
 <Dialog Open="@open" Title="Save changes" OnDismiss="@(() => open = false)">
-    <VStack Spacing="Spacing.Md">
+    <VStack Spacing="SpacingScale.Md">
         <Label Text="Keep the edits?" />
         <Button Text="Save" OnClicked="Save" />
     </VStack>
@@ -100,7 +100,7 @@ Give the collection a size on the scrolling axis. `TGroup` is `object` when the 
 @using ReactorStack.Controls.Label
 
 <ThemeProvider Theme="Forest">
-    <VStack Spacing="Spacing.Md" Padding="Spacing.Lg">
+    <VStack Spacing="SpacingScale.Md" Padding="SpacingScale.Lg">
         <Label Heading="1" Text="Forest" />
         <Button Text="Save" OnClicked="Save" />
     </VStack>

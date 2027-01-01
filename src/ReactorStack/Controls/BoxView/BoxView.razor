@@ -17,11 +17,11 @@
     public BoxColor Color { get; set; } = BoxColor.Primary;
 
     /// <summary>
-    /// Corner radius on the theme scale. The default is <see cref="BoxRadius.None"/>, a square.
+    /// Corner radius on the theme scale. The default is <see cref="RadiusScale.None"/>, a square.
     /// <see cref="Radius"/> replaces this.
     /// </summary>
     [Parameter]
-    public BoxRadius CornerRadius { get; set; } = BoxRadius.None;
+    public RadiusScale CornerRadius { get; set; } = RadiusScale.None;
 
     /// <summary>
     /// Maui corner radius: one CSS length, or four lengths for the top-left, top-right, bottom-left, and bottom-right.

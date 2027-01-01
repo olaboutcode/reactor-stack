@@ -3,361 +3,361 @@
 <PageTitle>Stack</PageTitle>
 
 <main>
-    <VStack Spacing="Spacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="Spacing.Sm">
+    <VStack Spacing="SpacingScale.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="1" Text="Stack" />
             <Label Text="Spacing, padding, and alignment. HStart, HCenter, HEnd, and HFill place a child across the row. VStart, VCenter, VEnd, and VFill place it along the column. Center sets both. The default is fill. A VStack honors the horizontal flags and stacks from the top. An HStack honors the vertical flags and stacks from the start. BoxView shows its color, corner radius, and fill. Opacity, background, margin, direction, and a transform are on every view. A layout can clip its children." />
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="VStack spacing" />
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
-                    <VStack Spacing="Spacing.None">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">A</BoxView>
-                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">B</BoxView>
+                    <VStack Spacing="SpacingScale.None">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem">B</BoxView>
                     </VStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Xs</span>
-                    <VStack Spacing="Spacing.Xs">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">A</BoxView>
-                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">B</BoxView>
+                    <VStack Spacing="SpacingScale.Xs">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem">B</BoxView>
                     </VStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Sm</span>
-                    <VStack Spacing="Spacing.Sm">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">A</BoxView>
-                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">B</BoxView>
+                    <VStack Spacing="SpacingScale.Sm">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem">B</BoxView>
                     </VStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Md</span>
-                    <VStack Spacing="Spacing.Md">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">A</BoxView>
-                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">B</BoxView>
+                    <VStack Spacing="SpacingScale.Md">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem">B</BoxView>
                     </VStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Lg</span>
-                    <VStack Spacing="Spacing.Lg">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">A</BoxView>
-                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">B</BoxView>
+                    <VStack Spacing="SpacingScale.Lg">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem">B</BoxView>
                     </VStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Xl</span>
-                    <VStack Spacing="Spacing.Xl">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">A</BoxView>
-                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">B</BoxView>
+                    <VStack Spacing="SpacingScale.Xl">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem">B</BoxView>
                     </VStack>
                 </VStack>
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="VStack horizontal" />
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Start</span>
-                    <VStack Spacing="Spacing.Sm" Class="w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
-                        <BoxView HStart CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
-                        <BoxView Color="BoxColor.Foreground" HStart CornerRadius="BoxRadius.Md" Width="5rem" Height="2rem">B</BoxView>
+                    <VStack Spacing="SpacingScale.Sm" Class="w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <BoxView HStart CornerRadius="RadiusScale.Md" Width="3rem" Height="2rem">A</BoxView>
+                        <BoxView Color="BoxColor.Foreground" HStart CornerRadius="RadiusScale.Md" Width="5rem" Height="2rem">B</BoxView>
                     </VStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Center</span>
-                    <VStack Spacing="Spacing.Sm" Class="w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
-                        <BoxView HCenter CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
-                        <BoxView Color="BoxColor.Foreground" HCenter CornerRadius="BoxRadius.Md" Width="5rem" Height="2rem">B</BoxView>
+                    <VStack Spacing="SpacingScale.Sm" Class="w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <BoxView HCenter CornerRadius="RadiusScale.Md" Width="3rem" Height="2rem">A</BoxView>
+                        <BoxView Color="BoxColor.Foreground" HCenter CornerRadius="RadiusScale.Md" Width="5rem" Height="2rem">B</BoxView>
                     </VStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">End</span>
-                    <VStack Spacing="Spacing.Sm" Class="w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
-                        <BoxView HEnd CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
-                        <BoxView Color="BoxColor.Foreground" HEnd CornerRadius="BoxRadius.Md" Width="5rem" Height="2rem">B</BoxView>
+                    <VStack Spacing="SpacingScale.Sm" Class="w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <BoxView HEnd CornerRadius="RadiusScale.Md" Width="3rem" Height="2rem">A</BoxView>
+                        <BoxView Color="BoxColor.Foreground" HEnd CornerRadius="RadiusScale.Md" Width="5rem" Height="2rem">B</BoxView>
                     </VStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Fill</span>
-                    <VStack Spacing="Spacing.Sm" Class="w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
-                        <BoxView HFill CornerRadius="BoxRadius.Md" Height="2rem">A</BoxView>
-                        <BoxView Color="BoxColor.Foreground" HFill CornerRadius="BoxRadius.Md" Height="2rem">B</BoxView>
+                    <VStack Spacing="SpacingScale.Sm" Class="w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <BoxView HFill CornerRadius="RadiusScale.Md" Height="2rem">A</BoxView>
+                        <BoxView Color="BoxColor.Foreground" HFill CornerRadius="RadiusScale.Md" Height="2rem">B</BoxView>
                     </VStack>
                 </VStack>
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="VStack ignores vertical options" />
-            <VStack Spacing="Spacing.Sm" Class="h-36 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
-                <BoxView VStart CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">Start</BoxView>
-                <BoxView Color="BoxColor.Muted" VCenter CornerRadius="BoxRadius.Md" Width="4rem" Height="2rem">Center</BoxView>
-                <BoxView Color="BoxColor.Foreground" VEnd CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">End</BoxView>
+            <VStack Spacing="SpacingScale.Sm" Class="h-36 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                <BoxView VStart CornerRadius="RadiusScale.Md" Width="3rem" Height="2rem">Start</BoxView>
+                <BoxView Color="BoxColor.Muted" VCenter CornerRadius="RadiusScale.Md" Width="4rem" Height="2rem">Center</BoxView>
+                <BoxView Color="BoxColor.Foreground" VEnd CornerRadius="RadiusScale.Md" Width="3rem" Height="2rem">End</BoxView>
             </VStack>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="VStack padding" />
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
-                    <VStack Padding="Spacing.None" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
+                    <VStack Padding="SpacingScale.None" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="3.5rem" Height="2rem">A</BoxView>
                     </VStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Xs</span>
-                    <VStack Padding="Spacing.Xs" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
+                    <VStack Padding="SpacingScale.Xs" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="3.5rem" Height="2rem">A</BoxView>
                     </VStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Sm</span>
-                    <VStack Padding="Spacing.Sm" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
+                    <VStack Padding="SpacingScale.Sm" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="3.5rem" Height="2rem">A</BoxView>
                     </VStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Md</span>
-                    <VStack Padding="Spacing.Md" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
+                    <VStack Padding="SpacingScale.Md" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="3.5rem" Height="2rem">A</BoxView>
                     </VStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Lg</span>
-                    <VStack Padding="Spacing.Lg" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
+                    <VStack Padding="SpacingScale.Lg" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="3.5rem" Height="2rem">A</BoxView>
                     </VStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Xl</span>
-                    <VStack Padding="Spacing.Xl" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
+                    <VStack Padding="SpacingScale.Xl" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="3.5rem" Height="2rem">A</BoxView>
                     </VStack>
                 </VStack>
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Padding sides" />
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Left and right</span>
-                    <VStack id="pad-x" Padding="Thickness.Horizontal(Spacing.Lg)" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
+                    <VStack id="pad-x" Padding="Thickness.Horizontal(SpacingScale.Lg)" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="3.5rem" Height="2rem">A</BoxView>
                     </VStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Top and bottom</span>
-                    <VStack id="pad-y" Padding="Thickness.Vertical(Spacing.Md)" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
+                    <VStack id="pad-y" Padding="Thickness.Vertical(SpacingScale.Md)" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="3.5rem" Height="2rem">A</BoxView>
                     </VStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Right</span>
-                    <VStack id="pad-right" Padding="Thickness.Only(right: Spacing.Sm)" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
+                    <VStack id="pad-right" Padding="Thickness.Only(right: SpacingScale.Sm)" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="3.5rem" Height="2rem">A</BoxView>
                     </VStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Horizontal Lg, vertical Sm</span>
-                    <VStack id="pad-axes" Padding="Thickness.From(Spacing.Lg, Spacing.Sm)" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="3.5rem" Height="2rem">A</BoxView>
+                    <VStack id="pad-axes" Padding="Thickness.From(SpacingScale.Lg, SpacingScale.Sm)" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="3.5rem" Height="2rem">A</BoxView>
                     </VStack>
                 </VStack>
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="HStack spacing" />
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
-                    <HStack Spacing="Spacing.None">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">A</BoxView>
-                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">B</BoxView>
+                    <HStack Spacing="SpacingScale.None">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2.5rem">B</BoxView>
                     </HStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Xs</span>
-                    <HStack Spacing="Spacing.Xs">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">A</BoxView>
-                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">B</BoxView>
+                    <HStack Spacing="SpacingScale.Xs">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2.5rem">B</BoxView>
                     </HStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Sm</span>
-                    <HStack Spacing="Spacing.Sm">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">A</BoxView>
-                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">B</BoxView>
+                    <HStack Spacing="SpacingScale.Sm">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2.5rem">B</BoxView>
                     </HStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Md</span>
-                    <HStack Spacing="Spacing.Md">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">A</BoxView>
-                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">B</BoxView>
+                    <HStack Spacing="SpacingScale.Md">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2.5rem">B</BoxView>
                     </HStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Lg</span>
-                    <HStack Spacing="Spacing.Lg">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">A</BoxView>
-                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">B</BoxView>
+                    <HStack Spacing="SpacingScale.Lg">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2.5rem">B</BoxView>
                     </HStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Xl</span>
-                    <HStack Spacing="Spacing.Xl">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">A</BoxView>
-                        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2.5rem">B</BoxView>
+                    <HStack Spacing="SpacingScale.Xl">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Muted" CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2.5rem">B</BoxView>
                     </HStack>
                 </VStack>
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="HStack vertical" />
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Start</span>
-                    <HStack Spacing="Spacing.Sm" Class="h-24 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
-                        <BoxView VStart CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">A</BoxView>
-                        <BoxView Color="BoxColor.Foreground" VStart CornerRadius="BoxRadius.Md" Width="2.5rem" Height="4rem">B</BoxView>
+                    <HStack Spacing="SpacingScale.Sm" Class="h-24 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <BoxView VStart CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2rem">A</BoxView>
+                        <BoxView Color="BoxColor.Foreground" VStart CornerRadius="RadiusScale.Md" Width="2.5rem" Height="4rem">B</BoxView>
                     </HStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Center</span>
-                    <HStack Spacing="Spacing.Sm" Class="h-24 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
-                        <BoxView VCenter CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">A</BoxView>
-                        <BoxView Color="BoxColor.Foreground" VCenter CornerRadius="BoxRadius.Md" Width="2.5rem" Height="4rem">B</BoxView>
+                    <HStack Spacing="SpacingScale.Sm" Class="h-24 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <BoxView VCenter CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2rem">A</BoxView>
+                        <BoxView Color="BoxColor.Foreground" VCenter CornerRadius="RadiusScale.Md" Width="2.5rem" Height="4rem">B</BoxView>
                     </HStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">End</span>
-                    <HStack Spacing="Spacing.Sm" Class="h-24 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
-                        <BoxView VEnd CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">A</BoxView>
-                        <BoxView Color="BoxColor.Foreground" VEnd CornerRadius="BoxRadius.Md" Width="2.5rem" Height="4rem">B</BoxView>
+                    <HStack Spacing="SpacingScale.Sm" Class="h-24 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <BoxView VEnd CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2rem">A</BoxView>
+                        <BoxView Color="BoxColor.Foreground" VEnd CornerRadius="RadiusScale.Md" Width="2.5rem" Height="4rem">B</BoxView>
                     </HStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Fill</span>
-                    <HStack Spacing="Spacing.Sm" Class="h-24 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
-                        <BoxView VFill CornerRadius="BoxRadius.Md" Width="2.5rem">A</BoxView>
-                        <BoxView Color="BoxColor.Foreground" VFill CornerRadius="BoxRadius.Md" Width="2.5rem">B</BoxView>
+                    <HStack Spacing="SpacingScale.Sm" Class="h-24 w-36 rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                        <BoxView VFill CornerRadius="RadiusScale.Md" Width="2.5rem">A</BoxView>
+                        <BoxView Color="BoxColor.Foreground" VFill CornerRadius="RadiusScale.Md" Width="2.5rem">B</BoxView>
                     </HStack>
                 </VStack>
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="HStack ignores horizontal options" />
-            <HStack Spacing="Spacing.Sm" Class="h-16 w-full rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
-                <BoxView HStart CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">Start</BoxView>
-                <BoxView Color="BoxColor.Muted" HCenter CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">Center</BoxView>
-                <BoxView Color="BoxColor.Foreground" HEnd CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">End</BoxView>
+            <HStack Spacing="SpacingScale.Sm" Class="h-16 w-full rounded-[var(--radius)] border border-[hsl(var(--border))] p-2">
+                <BoxView HStart CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2rem">Start</BoxView>
+                <BoxView Color="BoxColor.Muted" HCenter CornerRadius="RadiusScale.Md" Width="3rem" Height="2rem">Center</BoxView>
+                <BoxView Color="BoxColor.Foreground" HEnd CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2rem">End</BoxView>
             </HStack>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="HStack padding" />
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
-                    <HStack Padding="Spacing.None" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">A</BoxView>
+                    <HStack Padding="SpacingScale.None" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2rem">A</BoxView>
                     </HStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Xs</span>
-                    <HStack Padding="Spacing.Xs" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">A</BoxView>
+                    <HStack Padding="SpacingScale.Xs" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2rem">A</BoxView>
                     </HStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Sm</span>
-                    <HStack Padding="Spacing.Sm" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">A</BoxView>
+                    <HStack Padding="SpacingScale.Sm" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2rem">A</BoxView>
                     </HStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Md</span>
-                    <HStack Padding="Spacing.Md" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">A</BoxView>
+                    <HStack Padding="SpacingScale.Md" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2rem">A</BoxView>
                     </HStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Lg</span>
-                    <HStack Padding="Spacing.Lg" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">A</BoxView>
+                    <HStack Padding="SpacingScale.Lg" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2rem">A</BoxView>
                     </HStack>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Xl</span>
-                    <HStack Padding="Spacing.Xl" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
-                        <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">A</BoxView>
+                    <HStack Padding="SpacingScale.Xl" Class="rounded-[var(--radius)] bg-[hsl(var(--muted))]">
+                        <BoxView CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2rem">A</BoxView>
                     </HStack>
                 </VStack>
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="BoxView color" />
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Primary</span>
-                    <BoxView Color="BoxColor.Primary" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" />
+                    <BoxView Color="BoxColor.Primary" CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem" />
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Muted</span>
-                    <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" />
+                    <BoxView Color="BoxColor.Muted" CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem" />
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Foreground</span>
-                    <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" />
+                    <BoxView Color="BoxColor.Foreground" CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem" />
                 </VStack>
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="BoxView corner radius" />
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
-                    <BoxView CornerRadius="BoxRadius.None" Width="4rem" Height="2.5rem" />
+                    <BoxView CornerRadius="RadiusScale.None" Width="4rem" Height="2.5rem" />
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Sm</span>
-                    <BoxView CornerRadius="BoxRadius.Sm" Width="4rem" Height="2.5rem" />
+                    <BoxView CornerRadius="RadiusScale.Sm" Width="4rem" Height="2.5rem" />
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Md</span>
-                    <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" />
+                    <BoxView CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem" />
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Lg</span>
-                    <BoxView CornerRadius="BoxRadius.Lg" Width="4rem" Height="2.5rem" />
+                    <BoxView CornerRadius="RadiusScale.Lg" Width="4rem" Height="2.5rem" />
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Full</span>
-                    <BoxView CornerRadius="BoxRadius.Full" Width="4rem" Height="2.5rem" />
+                    <BoxView CornerRadius="RadiusScale.Full" Width="4rem" Height="2.5rem" />
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">16</span>
                     <BoxView Radius="16" Width="4rem" Height="2.5rem" />
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">60, 20, 20, 60</span>
                     <BoxView Radius="60,20,20,60" Width="8rem" Height="4rem" />
                 </VStack>
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="BoxView fill" />
             <Label Text="Fill is a CSS color or gradient. It replaces Color. Radius replaces CornerRadius, in top-left, top-right, bottom-left, bottom-right order." />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
@@ -367,101 +367,101 @@
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Both axes" />
             <Label Text="Center on both options places the view in the middle of a parent that honors both axes. A Grid does. The view stays its own size." />
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">BoxView</span>
                     <Grid Class="h-28 w-48 grid-rows-1 rounded-[var(--radius)] border border-[hsl(var(--border))]">
-                        <BoxView Center CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">Box</BoxView>
+                        <BoxView Center CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem">Box</BoxView>
                     </Grid>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">VStack</span>
                     <Grid Class="h-36 w-48 grid-rows-1 rounded-[var(--radius)] border border-[hsl(var(--border))]">
-                        <VStack Center Spacing="Spacing.Sm">
-                            <BoxView CornerRadius="BoxRadius.Md" Width="3rem" Height="2rem">A</BoxView>
-                            <BoxView Color="BoxColor.Foreground" CornerRadius="BoxRadius.Md" Width="5rem" Height="2rem">B</BoxView>
+                        <VStack Center Spacing="SpacingScale.Sm">
+                            <BoxView CornerRadius="RadiusScale.Md" Width="3rem" Height="2rem">A</BoxView>
+                            <BoxView Color="BoxColor.Foreground" CornerRadius="RadiusScale.Md" Width="5rem" Height="2rem">B</BoxView>
                         </VStack>
                     </Grid>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">HStack</span>
                     <Grid Class="h-24 w-48 grid-rows-1 rounded-[var(--radius)] border border-[hsl(var(--border))]">
-                        <HStack Center Spacing="Spacing.Sm">
-                            <BoxView CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem">A</BoxView>
-                            <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="3.5rem">B</BoxView>
+                        <HStack Center Spacing="SpacingScale.Sm">
+                            <BoxView CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2rem">A</BoxView>
+                            <BoxView Color="BoxColor.Muted" CornerRadius="RadiusScale.Md" Width="2.5rem" Height="3.5rem">B</BoxView>
                         </HStack>
                     </Grid>
                 </VStack>
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Enabled" />
             <Label Text="IsEnabled false marks the view inert. The default is true." />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
-                <BoxView CornerRadius="BoxRadius.Md" Width="6rem" Height="3rem">On</BoxView>
-                <BoxView IsEnabled="false" Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="6rem" Height="3rem">Off</BoxView>
+                <BoxView CornerRadius="RadiusScale.Md" Width="6rem" Height="3rem">On</BoxView>
+                <BoxView IsEnabled="false" Color="BoxColor.Muted" CornerRadius="RadiusScale.Md" Width="6rem" Height="3rem">Off</BoxView>
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Surface" />
             <Label Text="Opacity is a fraction from 0 to 1. BackgroundColor is a CSS color. Background is a CSS color or gradient and replaces BackgroundColor. Margin is a theme thickness: one step, horizontal then vertical, or left, top, right, and bottom. IsVisible false keeps the view in the tree and removes it from layout. InputTransparent ignores pointer input. Translation, rotation, and scale share one transform. IsClippedToBounds clips a layout. On a scroll view it clips the outer frame, and the scrollport still scrolls." />
             <div class="flex flex-wrap items-end gap-[var(--spacing-lg)]">
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Opacity</span>
-                    <BoxView id="opacity-box" Opacity="0.4" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">40%</BoxView>
+                    <BoxView id="opacity-box" Opacity="0.4" CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem">40%</BoxView>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Background</span>
-                    <BoxView id="background-box" BackgroundColor="#b45309" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" Class="text-white">Color</BoxView>
+                    <BoxView id="background-box" BackgroundColor="#b45309" CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem" Class="text-white">Color</BoxView>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Gradient</span>
-                    <BoxView id="gradient-box" Background="linear-gradient(to right, #1d4ed8, #86efac)" CornerRadius="BoxRadius.Md" Width="6rem" Height="2.5rem">Gradient</BoxView>
+                    <BoxView id="gradient-box" Background="linear-gradient(to right, #1d4ed8, #86efac)" CornerRadius="RadiusScale.Md" Width="6rem" Height="2.5rem">Gradient</BoxView>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Margin</span>
                     <div class="bg-[hsl(var(--muted))]">
-                        <BoxView id="margin-box" Margin="Spacing.Lg" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem" />
+                        <BoxView id="margin-box" Margin="SpacingScale.Lg" CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2rem" />
                     </div>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Margin right</span>
                     <div class="bg-[hsl(var(--muted))]">
-                        <BoxView id="margin-right" Margin="Thickness.Only(right: Spacing.Lg)" CornerRadius="BoxRadius.Md" Width="2.5rem" Height="2rem" />
+                        <BoxView id="margin-right" Margin="Thickness.Only(right: SpacingScale.Lg)" CornerRadius="RadiusScale.Md" Width="2.5rem" Height="2rem" />
                     </div>
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Left to right</span>
                     <Label id="ltr-label" FlowDirection="FlowDirection.LeftToRight" Text="Left to right" />
                 </VStack>
-                <VStack Spacing="Spacing.Xs">
+                <VStack Spacing="SpacingScale.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Right to left</span>
                     <Label id="flow-label" FlowDirection="FlowDirection.RightToLeft" Text="Right to left" />
                 </VStack>
             </div>
             <div id="stack-layer" class="relative h-16 w-48">
-                <BoxView id="low-box" Class="absolute left-0 top-0" ZIndex="1" TranslationX="12" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">Low</BoxView>
-                <BoxView id="high-box" Color="BoxColor.Foreground" Class="absolute left-6 top-2" ZIndex="2" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">High</BoxView>
+                <BoxView id="low-box" Class="absolute left-0 top-0" ZIndex="1" TranslationX="12" CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem">Low</BoxView>
+                <BoxView id="high-box" Color="BoxColor.Foreground" Class="absolute left-6 top-2" ZIndex="2" CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem">High</BoxView>
             </div>
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
-                <BoxView id="turn-box" Rotation="12" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">Turn</BoxView>
-                <BoxView id="scale-box" Scale="1.25" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">Scale</BoxView>
-                <BoxView id="wide-box" ScaleX="1.4" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">Wide</BoxView>
+                <BoxView id="turn-box" Rotation="12" CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem">Turn</BoxView>
+                <BoxView id="scale-box" Scale="1.25" CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem">Scale</BoxView>
+                <BoxView id="wide-box" ScaleX="1.4" CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem">Wide</BoxView>
                 <Label id="hidden-view" IsVisible="false" Text="Hidden" />
                 <Button id="pass-button" Text="@($"Passes {passes}")" InputTransparent="true" OnClicked="Pass" />
                 <Button id="hit-button" Text="@($"Hits {hits}")" OnClicked="Hit" />
             </div>
             <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">
                 <VStack id="clipped" IsClippedToBounds="true" Height="3rem" Width="6rem" Class="min-h-0 rounded-[var(--radius)] border border-[hsl(var(--border))]">
-                    <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="6rem">Tall</BoxView>
+                    <BoxView CornerRadius="RadiusScale.Md" Width="4rem" Height="6rem">Tall</BoxView>
                 </VStack>
                 <VScrollView id="clip-scroll" IsClippedToBounds="true" Height="4rem" Class="w-40 min-h-0 rounded-[var(--radius)] border border-[hsl(var(--border))]">
-                    <VStack Spacing="Spacing.Sm">
+                    <VStack Spacing="SpacingScale.Sm">
                         <Label Text="One" />
                         <Label Text="Two" />
                         <Label Text="Three" />

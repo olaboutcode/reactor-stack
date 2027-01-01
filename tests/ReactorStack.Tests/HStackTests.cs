@@ -1,5 +1,6 @@
 using ReactorStack.Primitives;
 using ReactorStack.Layout.HStack;
+using ReactorStack.Theme;
 
 namespace ReactorStack.Tests;
 
@@ -9,10 +10,10 @@ public sealed class HStackTests
     public void Default_fills_both_axes_in_its_parent()
     {
         var classes = StackClasses.Row(
-            Spacing.None,
+            SpacingScale.None,
             LayoutOptions.Fill,
             LayoutOptions.Fill,
-            Spacing.None,
+            SpacingScale.None,
             null);
 
         Assert.Equal("grid grid-flow-col grid-rows-1 justify-self-stretch self-stretch", classes);
@@ -22,10 +23,10 @@ public sealed class HStackTests
     public void Spacing_alignment_padding_and_class_map_to_theme_variables()
     {
         var classes = StackClasses.Row(
-            Spacing.Md,
+            SpacingScale.Md,
             LayoutOptions.End,
             LayoutOptions.Center,
-            Spacing.Sm,
+            SpacingScale.Sm,
             " w-full ");
 
         Assert.Equal(
@@ -34,13 +35,13 @@ public sealed class HStackTests
     }
 
     [Theory]
-    [InlineData(Spacing.Xs, "gap-[var(--spacing-xs)]")]
-    [InlineData(Spacing.Sm, "gap-[var(--spacing-sm)]")]
-    [InlineData(Spacing.Lg, "gap-[var(--spacing-lg)]")]
-    [InlineData(Spacing.Xl, "gap-[var(--spacing-xl)]")]
-    public void Spacing_reads_the_matching_theme_step(Spacing spacing, string expected)
+    [InlineData(SpacingScale.Xs, "gap-[var(--spacing-xs)]")]
+    [InlineData(SpacingScale.Sm, "gap-[var(--spacing-sm)]")]
+    [InlineData(SpacingScale.Lg, "gap-[var(--spacing-lg)]")]
+    [InlineData(SpacingScale.Xl, "gap-[var(--spacing-xl)]")]
+    public void Spacing_reads_the_matching_theme_step(SpacingScale spacing, string expected)
     {
-        var classes = StackClasses.Row(spacing, LayoutOptions.Fill, LayoutOptions.Fill, Spacing.None, null);
+        var classes = StackClasses.Row(spacing, LayoutOptions.Fill, LayoutOptions.Fill, SpacingScale.None, null);
 
         Assert.Contains(expected, classes);
     }
@@ -52,7 +53,7 @@ public sealed class HStackTests
     [InlineData(LayoutAlignment.Fill, "justify-self-stretch")]
     public void Horizontal_alignment_places_the_stack_in_its_parent(LayoutAlignment alignment, string expected)
     {
-        var classes = StackClasses.Row(Spacing.None, new LayoutOptions(alignment, false), LayoutOptions.Fill, Spacing.None, null);
+        var classes = StackClasses.Row(SpacingScale.None, new LayoutOptions(alignment, false), LayoutOptions.Fill, SpacingScale.None, null);
 
         Assert.Contains(expected, classes);
         Assert.DoesNotContain("w-full", classes);
@@ -65,7 +66,7 @@ public sealed class HStackTests
     [InlineData(LayoutAlignment.Fill, " self-stretch")]
     public void Vertical_alignment_places_the_stack_in_its_parent(LayoutAlignment alignment, string expected)
     {
-        var classes = StackClasses.Row(Spacing.None, LayoutOptions.Fill, new LayoutOptions(alignment, false), Spacing.None, null);
+        var classes = StackClasses.Row(SpacingScale.None, LayoutOptions.Fill, new LayoutOptions(alignment, false), SpacingScale.None, null);
 
         Assert.Contains(expected, classes);
         Assert.DoesNotContain("items-", classes);
@@ -75,14 +76,14 @@ public sealed class HStackTests
     public void Unknown_spacing_throws()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            StackClasses.Row((Spacing)99, LayoutOptions.Fill, LayoutOptions.Fill, Spacing.None, null));
+            StackClasses.Row((SpacingScale)99, LayoutOptions.Fill, LayoutOptions.Fill, SpacingScale.None, null));
     }
 
     [Fact]
     public void Expands_does_not_change_the_stack_classes()
     {
         var expands = new LayoutOptions(LayoutAlignment.End, true);
-        var classes = StackClasses.Row(Spacing.None, LayoutOptions.Fill, expands, Spacing.None, null);
+        var classes = StackClasses.Row(SpacingScale.None, LayoutOptions.Fill, expands, SpacingScale.None, null);
 
         Assert.Contains("justify-self-stretch", classes);
         Assert.Contains(" self-end", classes);

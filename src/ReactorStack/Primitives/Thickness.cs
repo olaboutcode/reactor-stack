@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using ReactorStack.Theme;
 
 namespace ReactorStack.Primitives;
 
@@ -7,58 +8,58 @@ namespace ReactorStack.Primitives;
 /// </summary>
 [StructLayout(LayoutKind.Auto)]
 public readonly record struct Thickness(
-    Spacing Left,
-    Spacing Top,
-    Spacing Right,
-    Spacing Bottom)
+    SpacingScale Left,
+    SpacingScale Top,
+    SpacingScale Right,
+    SpacingScale Bottom)
 {
     /// <summary>
     /// Sets every side to <paramref name="spacing"/>.
     /// </summary>
-    public static Thickness From(Spacing spacing) => new(spacing, spacing, spacing, spacing);
+    public static Thickness From(SpacingScale spacing) => new(spacing, spacing, spacing, spacing);
 
     /// <summary>
     /// Sets the left and right sides to <paramref name="horizontal"/> and the top and bottom sides to <paramref name="vertical"/>.
     /// </summary>
-    public static Thickness From(Spacing horizontal, Spacing vertical) =>
+    public static Thickness From(SpacingScale horizontal, SpacingScale vertical) =>
         new(horizontal, vertical, horizontal, vertical);
 
     /// <summary>
     /// Sets each side. The order is left, top, right, and bottom.
     /// </summary>
     public static Thickness From(
-        Spacing left,
-        Spacing top,
-        Spacing right,
-        Spacing bottom) =>
+        SpacingScale left,
+        SpacingScale top,
+        SpacingScale right,
+        SpacingScale bottom) =>
         new(left, top, right, bottom);
 
     /// <summary>
-    /// Sets the left and right sides. The top and bottom stay <see cref="Spacing.None"/>.
+    /// Sets the left and right sides. The top and bottom stay <see cref="SpacingScale.None"/>.
     /// </summary>
-    public static Thickness Horizontal(Spacing spacing) =>
-        new(spacing, Spacing.None, spacing, Spacing.None);
+    public static Thickness Horizontal(SpacingScale spacing) =>
+        new(spacing, SpacingScale.None, spacing, SpacingScale.None);
 
     /// <summary>
-    /// Sets the top and bottom sides. The left and right stay <see cref="Spacing.None"/>.
+    /// Sets the top and bottom sides. The left and right stay <see cref="SpacingScale.None"/>.
     /// </summary>
-    public static Thickness Vertical(Spacing spacing) =>
-        new(Spacing.None, spacing, Spacing.None, spacing);
+    public static Thickness Vertical(SpacingScale spacing) =>
+        new(SpacingScale.None, spacing, SpacingScale.None, spacing);
 
     /// <summary>
-    /// Sets the named sides. A side that is left out stays <see cref="Spacing.None"/>.
+    /// Sets the named sides. A side that is left out stays <see cref="SpacingScale.None"/>.
     /// </summary>
     public static Thickness Only(
-        Spacing left = Spacing.None,
-        Spacing top = Spacing.None,
-        Spacing right = Spacing.None,
-        Spacing bottom = Spacing.None) =>
+        SpacingScale left = SpacingScale.None,
+        SpacingScale top = SpacingScale.None,
+        SpacingScale right = SpacingScale.None,
+        SpacingScale bottom = SpacingScale.None) =>
         new(left, top, right, bottom);
 
     /// <summary>
     /// A uniform thickness. <paramref name="spacing"/> sets every side.
     /// </summary>
-    public static implicit operator Thickness(Spacing spacing)
+    public static implicit operator Thickness(SpacingScale spacing)
     {
         return From(spacing);
     }

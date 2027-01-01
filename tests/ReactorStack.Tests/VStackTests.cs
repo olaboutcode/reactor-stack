@@ -1,5 +1,6 @@
 using ReactorStack.Primitives;
 using ReactorStack.Layout.VStack;
+using ReactorStack.Theme;
 
 namespace ReactorStack.Tests;
 
@@ -9,10 +10,10 @@ public sealed class VStackTests
     public void Default_fills_both_axes_in_its_parent()
     {
         var classes = StackClasses.Column(
-            Spacing.None,
+            SpacingScale.None,
             LayoutOptions.Fill,
             LayoutOptions.Fill,
-            Spacing.None,
+            SpacingScale.None,
             null);
 
         Assert.Equal("grid grid-flow-row grid-cols-1 justify-self-stretch self-stretch", classes);
@@ -22,10 +23,10 @@ public sealed class VStackTests
     public void Spacing_alignment_padding_and_class_map_to_theme_variables()
     {
         var classes = StackClasses.Column(
-            Spacing.Md,
+            SpacingScale.Md,
             LayoutOptions.Center,
             LayoutOptions.End,
-            Spacing.Sm,
+            SpacingScale.Sm,
             " w-full ");
 
         Assert.Equal(
@@ -34,13 +35,13 @@ public sealed class VStackTests
     }
 
     [Theory]
-    [InlineData(Spacing.Xs, "gap-[var(--spacing-xs)]")]
-    [InlineData(Spacing.Sm, "gap-[var(--spacing-sm)]")]
-    [InlineData(Spacing.Lg, "gap-[var(--spacing-lg)]")]
-    [InlineData(Spacing.Xl, "gap-[var(--spacing-xl)]")]
-    public void Spacing_reads_the_matching_theme_step(Spacing spacing, string expected)
+    [InlineData(SpacingScale.Xs, "gap-[var(--spacing-xs)]")]
+    [InlineData(SpacingScale.Sm, "gap-[var(--spacing-sm)]")]
+    [InlineData(SpacingScale.Lg, "gap-[var(--spacing-lg)]")]
+    [InlineData(SpacingScale.Xl, "gap-[var(--spacing-xl)]")]
+    public void Spacing_reads_the_matching_theme_step(SpacingScale spacing, string expected)
     {
-        var classes = StackClasses.Column(spacing, LayoutOptions.Fill, LayoutOptions.Fill, Spacing.None, null);
+        var classes = StackClasses.Column(spacing, LayoutOptions.Fill, LayoutOptions.Fill, SpacingScale.None, null);
 
         Assert.Contains(expected, classes);
     }
@@ -52,7 +53,7 @@ public sealed class VStackTests
     [InlineData(LayoutAlignment.Fill, "justify-self-stretch")]
     public void Horizontal_alignment_places_the_stack_in_its_parent(LayoutAlignment alignment, string expected)
     {
-        var classes = StackClasses.Column(Spacing.None, new LayoutOptions(alignment, false), LayoutOptions.Fill, Spacing.None, null);
+        var classes = StackClasses.Column(SpacingScale.None, new LayoutOptions(alignment, false), LayoutOptions.Fill, SpacingScale.None, null);
 
         Assert.Contains(expected, classes);
         Assert.DoesNotContain("items-", classes);
@@ -65,7 +66,7 @@ public sealed class VStackTests
     [InlineData(LayoutAlignment.Fill, " self-stretch")]
     public void Vertical_alignment_places_the_stack_in_its_parent(LayoutAlignment alignment, string expected)
     {
-        var classes = StackClasses.Column(Spacing.None, LayoutOptions.Fill, new LayoutOptions(alignment, false), Spacing.None, null);
+        var classes = StackClasses.Column(SpacingScale.None, LayoutOptions.Fill, new LayoutOptions(alignment, false), SpacingScale.None, null);
 
         Assert.Contains(expected, classes);
         Assert.DoesNotContain("h-full", classes);
@@ -75,14 +76,14 @@ public sealed class VStackTests
     public void Unknown_spacing_throws()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            StackClasses.Column((Spacing)99, LayoutOptions.Fill, LayoutOptions.Fill, Spacing.None, null));
+            StackClasses.Column((SpacingScale)99, LayoutOptions.Fill, LayoutOptions.Fill, SpacingScale.None, null));
     }
 
     [Fact]
     public void Expands_does_not_change_the_stack_classes()
     {
         var expands = new LayoutOptions(LayoutAlignment.Center, true);
-        var classes = StackClasses.Column(Spacing.None, expands, LayoutOptions.Fill, Spacing.None, null);
+        var classes = StackClasses.Column(SpacingScale.None, expands, LayoutOptions.Fill, SpacingScale.None, null);
 
         Assert.Contains("justify-self-center", classes);
         Assert.Contains(" self-stretch", classes);

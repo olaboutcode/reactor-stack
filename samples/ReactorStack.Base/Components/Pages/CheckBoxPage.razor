@@ -3,21 +3,21 @@
 <PageTitle>CheckBox</PageTitle>
 
 <main>
-    <VStack Spacing="Spacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="Spacing.Sm">
+    <VStack Spacing="SpacingScale.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="1" Text="CheckBox" />
             <Label Text="A checkbox. IsChecked is the state. OnCheckedChanged reports the next value. Text is the optional label. The box is 1.125rem. Checked, it is primary with a check. Color paints the checked box and its border. The check stays on the primary foreground. IsEnabled false disables it." />
             <Label id="state" Text="@("Checked " + _checked)" />
             <Label id="changes" Text="@("Changes " + _changes)" />
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Text" />
             <CheckBox id="agree" Text="Agree" IsChecked="@_checked" OnCheckedChanged="Change" HStart />
             <CheckBox id="plain" HStart />
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Checked" />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
                 <CheckBox Text="Off" HStart />
@@ -25,7 +25,7 @@
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Enabled" />
             <Label id="blocked" Text="@("Blocked " + _blocked)" />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
@@ -34,7 +34,7 @@
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Alignment" />
             <Grid Columns="* *" Rows="* *" Class="h-40">
                 <CheckBox Text="Start" HStart VStart />
@@ -44,7 +44,7 @@
             </Grid>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Color" />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
                 <CheckBox id="ink" Text="Ink" IsChecked="true" Color="#b45309" HStart />
@@ -52,7 +52,7 @@
             </div>
         </VStack>
 
-        <VStack Spacing="Spacing.Sm">
+        <VStack Spacing="SpacingScale.Sm">
             <Label Heading="2" Text="Size" />
             <CheckBox id="wide" Text="Wide" Width="12rem" Height="4rem" />
         </VStack>

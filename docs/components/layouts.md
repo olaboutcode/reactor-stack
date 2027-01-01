@@ -2,18 +2,18 @@
 
 Layouts inherit `Layout`. They take `Padding` and `IsClippedToBounds`, plus the [View](../primitives.md) parameters. `IsEnabled` false marks a layout inert.
 
-`Spacing`, `RowSpacing`, and `ColumnSpacing` are a `Spacing` step: `None`, `Xs`, `Sm`, `Md`, `Lg`, or `Xl`. `Padding` and `Margin` are a `Thickness` of those steps. One step sets every side. Two steps are the horizontal sides, then the vertical sides. Four steps are left, top, right, and bottom.
+`Spacing`, `RowSpacing`, and `ColumnSpacing` are a `SpacingScale` step: `None`, `Xs`, `Sm`, `Md`, `Lg`, or `Xl`. `Padding` and `Margin` are a `Thickness` of those steps. One step sets every side. Two steps are the horizontal sides, then the vertical sides. Four steps are left, top, right, and bottom.
 
 ## VStack
 
 `ReactorStack.Layout.VStack`. Stacks its children from the top and honors their horizontal alignment.
 
-`Spacing` is a theme step. `None` adds no gap. The other steps read `--spacing-xs` through `--spacing-xl`.
+`Spacing` is a `SpacingScale` step. `None` adds no gap. The other steps read `--spacing-xs` through `--spacing-xl`.
 
 ```razor
-<VStack Spacing="Spacing.Md" Padding="Spacing.Lg">
-    <BoxView HStart CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" />
-    <BoxView HCenter Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" />
+<VStack Spacing="SpacingScale.Md" Padding="SpacingScale.Lg">
+    <BoxView HStart CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem" />
+    <BoxView HCenter Color="BoxColor.Muted" CornerRadius="RadiusScale.Md" Width="4rem" Height="2.5rem" />
 </VStack>
 ```
 
@@ -26,7 +26,7 @@ Sample: `/stack`.
 `Spacing` uses the same steps as `VStack` and `Padding`.
 
 ```razor
-<HStack Spacing="Spacing.Sm">
+<HStack Spacing="SpacingScale.Sm">
     <BoxView VStart Width="3rem" Height="2rem" />
     <BoxView VEnd Color="BoxColor.Muted" Width="3rem" Height="4rem" />
 </HStack>
@@ -40,12 +40,12 @@ Sample: `/stack`.
 
 `Columns` and `Rows` are tracks separated by a comma or a space. `*` and `2*` are star tracks and take leftover space. `Auto` sizes to the content. A number is pixels. A CSS length such as `6rem` is also a track. Leave `Columns` unset for one star column. Leave `Rows` unset and the rows stay implicit, so children keep flowing.
 
-`RowSpacing` and `ColumnSpacing` are `Spacing`.
+`RowSpacing` and `ColumnSpacing` are a `SpacingScale` step.
 
 A child sets `GridColumn`, `GridRow`, `GridColumnSpan`, and `GridRowSpan` on itself. Indexes are zero-based. A negative index is rejected. A span below 1 is rejected.
 
 ```razor
-<Grid Columns="* * *" RowSpacing="Spacing.Md" ColumnSpacing="Spacing.Md">
+<Grid Columns="* * *" RowSpacing="SpacingScale.Md" ColumnSpacing="SpacingScale.Md">
     <BoxView GridColumnSpan="2" Height="2.5rem">One</BoxView>
     <BoxView Height="2.5rem">Two</BoxView>
     <BoxView GridColumn="0" GridRow="1" GridColumnSpan="3" Height="2.5rem">Three</BoxView>
@@ -72,9 +72,9 @@ Give the scrolling axis a size, or the scroll view grows with its child and does
 
 ```razor
 <VScrollView Class="h-40">
-    <VStack Spacing="Spacing.Md">
-        <BoxView CornerRadius="BoxRadius.Md" Height="2.5rem" />
-        <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="2.5rem" />
+    <VStack Spacing="SpacingScale.Md">
+        <BoxView CornerRadius="RadiusScale.Md" Height="2.5rem" />
+        <BoxView Color="BoxColor.Muted" CornerRadius="RadiusScale.Md" Height="2.5rem" />
     </VStack>
 </VScrollView>
 ```
@@ -191,7 +191,7 @@ Sample: `/carouselview`.
 `Padding` is `Thickness`. `Stroke` is a CSS color and defaults to `--border`. `StrokeThickness` is the width in pixels and defaults to 1. A negative thickness, or a value that is not finite, is rejected. `StrokeShape` is one corner length, or four lengths for the top-left, top-right, bottom-left, and bottom-right. A number is pixels. Leave it unset and the radius reads `--radius`.
 
 ```razor
-<Border Padding="Spacing.Md" StrokeThickness="2" StrokeShape="1rem">
+<Border Padding="SpacingScale.Md" StrokeThickness="2" StrokeShape="1rem">
     <Label Text="Inside" />
 </Border>
 ```
