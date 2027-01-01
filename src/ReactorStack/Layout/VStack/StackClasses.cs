@@ -8,7 +8,7 @@ namespace ReactorStack.Layout.VStack;
 internal static class StackClasses
 {
     public static string Column(
-        StackSpacing spacing,
+        LayoutSpacing spacing,
         LayoutOptions horizontal,
         LayoutOptions vertical,
         LayoutSpacing padding,

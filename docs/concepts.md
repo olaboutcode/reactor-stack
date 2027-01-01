@@ -7,7 +7,7 @@ A Reactor.Stack component is a Razor tag. Parameters use the short names from [M
 Parent and child are both components. The parent declares a `ChildContent` parameter, and the markup nested inside the tag is that content.
 
 ```razor
-<VStack Spacing="StackSpacing.Md">
+<VStack Spacing="LayoutSpacing.Md">
     <Label Text="Name" />
     <Entry @bind-Text="name" Placeholder="Name" />
 </VStack>
@@ -39,21 +39,12 @@ Tailwind is the class layer: horizontal alignment is `justify-self-*`, and verti
 
 ## Spacing and padding
 
-A gap or a padding step is an enum. `None` adds no gap. The other steps read the theme lengths `--spacing-xs` through `--spacing-xl`.
+`LayoutSpacing` in `ReactorStack.Primitives` is the one spacing scale: `None`, `Xs`, `Sm`, `Md`, `Lg`, and `Xl`. `None` adds no class. The other steps read `--spacing-xs` through `--spacing-xl`.
 
-| Enum | Namespace | Used by |
-| --- | --- | --- |
-| `StackSpacing` | `ReactorStack.Layout.VStack` | `VStack.Spacing` |
-| `StackSpacing` | `ReactorStack.Layout.HStack` | `HStack.Spacing` |
-| `GridSpacing` | `ReactorStack.Layout.Grid` | `Grid.RowSpacing`, `Grid.ColumnSpacing` |
-| `LayoutSpacing` | `ReactorStack.Primitives` | `Padding` on a layout, and `Margin` on a view |
-
-`VStack` and `HStack` each own a `StackSpacing` enum with the same member names: `None`, `Xs`, `Sm`, `Md`, `Lg`, `Xl`. Importing both namespaces makes the name ambiguous. Alias one of them:
+`VStack.Spacing`, `HStack.Spacing`, `Grid.RowSpacing`, `Grid.ColumnSpacing`, `Padding`, and `Margin` all use it.
 
 ```razor
-@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
-
-<VStack Spacing="VStackSpacing.Md">
+<VStack Spacing="LayoutSpacing.Md" Padding="LayoutSpacing.Lg">
     <Label Text="One" />
     <Label Text="Two" />
 </VStack>

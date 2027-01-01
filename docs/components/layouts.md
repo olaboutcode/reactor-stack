@@ -2,16 +2,16 @@
 
 Layouts inherit `Layout`. They take `Padding` and `IsClippedToBounds`, plus the [View](../primitives.md) parameters. `IsEnabled` false marks a layout inert.
 
-`Padding` is `LayoutSpacing`: `None`, `Xs`, `Sm`, `Md`, `Lg`, or `Xl`.
+`Padding`, `Spacing`, `RowSpacing`, and `ColumnSpacing` are `LayoutSpacing`: `None`, `Xs`, `Sm`, `Md`, `Lg`, or `Xl`.
 
 ## VStack
 
 `ReactorStack.Layout.VStack`. Stacks its children from the top and honors their horizontal alignment.
 
-`Spacing` is `StackSpacing` in this namespace. `None` adds no gap. The other steps read `--spacing-xs` through `--spacing-xl`.
+`Spacing` is `LayoutSpacing`. `None` adds no gap. The other steps read `--spacing-xs` through `--spacing-xl`.
 
 ```razor
-<VStack Spacing="StackSpacing.Md" Padding="LayoutSpacing.Lg">
+<VStack Spacing="LayoutSpacing.Md" Padding="LayoutSpacing.Lg">
     <BoxView HStart CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" />
     <BoxView HCenter Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem" />
 </VStack>
@@ -23,12 +23,10 @@ Sample: `/stack`.
 
 `ReactorStack.Layout.HStack`. Stacks its children from the start and honors their vertical alignment.
 
-`Spacing` is `ReactorStack.Layout.HStack.StackSpacing`, with the same step names as the vertical stack. When a file imports both stacks, alias one enum. See [Concepts](../concepts.md).
+`Spacing` is `LayoutSpacing`, the same scale as `VStack` and `Padding`.
 
 ```razor
-@using HStackSpacing = ReactorStack.Layout.HStack.StackSpacing
-
-<HStack Spacing="HStackSpacing.Sm">
+<HStack Spacing="LayoutSpacing.Sm">
     <BoxView VStart Width="3rem" Height="2rem" />
     <BoxView VEnd Color="BoxColor.Muted" Width="3rem" Height="4rem" />
 </HStack>
@@ -42,12 +40,12 @@ Sample: `/stack`.
 
 `Columns` and `Rows` are tracks separated by a comma or a space. `*` and `2*` are star tracks and take leftover space. `Auto` sizes to the content. A number is pixels. A CSS length such as `6rem` is also a track. Leave `Columns` unset for one star column. Leave `Rows` unset and the rows stay implicit, so children keep flowing.
 
-`RowSpacing` and `ColumnSpacing` are `GridSpacing` (`None`, `Xs`, `Sm`, `Md`, `Lg`, `Xl`).
+`RowSpacing` and `ColumnSpacing` are `LayoutSpacing`.
 
 A child sets `GridColumn`, `GridRow`, `GridColumnSpan`, and `GridRowSpan` on itself. Indexes are zero-based. A negative index is rejected. A span below 1 is rejected.
 
 ```razor
-<Grid Columns="* * *" RowSpacing="GridSpacing.Md" ColumnSpacing="GridSpacing.Md">
+<Grid Columns="* * *" RowSpacing="LayoutSpacing.Md" ColumnSpacing="LayoutSpacing.Md">
     <BoxView GridColumnSpan="2" Height="2.5rem">One</BoxView>
     <BoxView Height="2.5rem">Two</BoxView>
     <BoxView GridColumn="0" GridRow="1" GridColumnSpan="3" Height="2.5rem">Three</BoxView>
@@ -74,7 +72,7 @@ Give the scrolling axis a size, or the scroll view grows with its child and does
 
 ```razor
 <VScrollView Class="h-40">
-    <VStack Spacing="StackSpacing.Md">
+    <VStack Spacing="LayoutSpacing.Md">
         <BoxView CornerRadius="BoxRadius.Md" Height="2.5rem" />
         <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Height="2.5rem" />
     </VStack>

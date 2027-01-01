@@ -17,7 +17,7 @@ dotnet add package Reactor.Stack
 
 ```razor
 <ThemeProvider Theme="AppTheme.Default">
-    <VStack Spacing="StackSpacing.Md" Padding="LayoutSpacing.Lg">
+    <VStack Spacing="LayoutSpacing.Md" Padding="LayoutSpacing.Lg">
         <Label Heading="1" Text="Hello" />
         <Button Text="Save" OnClicked="Save" />
     </VStack>

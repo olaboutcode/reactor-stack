@@ -1,6 +1,6 @@
 # Recipes
 
-These pages compose the components that ship. Shared parameters are in [Primitives](primitives.md). Import each component's namespace, and alias `StackSpacing` when a page uses both `VStack` and `HStack`. See [Concepts](concepts.md).
+These pages compose the components that ship. Shared parameters are in [Primitives](primitives.md). `Spacing`, `Padding`, and `Margin` are `LayoutSpacing`. See [Concepts](concepts.md).
 
 ## A form
 
@@ -16,7 +16,7 @@ The parent owns `name`. An empty name disables Save and shows a label. The libra
 @using ReactorStack.Controls.Label
 
 <ThemeProvider Theme="AppTheme.Default">
-    <VStack Spacing="StackSpacing.Md" Padding="LayoutSpacing.Lg">
+    <VStack Spacing="LayoutSpacing.Md" Padding="LayoutSpacing.Lg">
         <Label Heading="1" Text="Join" />
         <Entry @bind-Text="name" Placeholder="Name" OnCompleted="Save" />
         @if (string.IsNullOrWhiteSpace(name))
@@ -44,7 +44,7 @@ The parent owns `name`. An empty name disables Save and shows a label. The libra
 
 ```razor
 <Border Padding="LayoutSpacing.Lg" StrokeShape="1rem">
-    <VStack Spacing="StackSpacing.Sm">
+    <VStack Spacing="LayoutSpacing.Sm">
         <Label Heading="2" Text="Notes" />
         <Label Text="A short note kept with the primitives." />
         <Button Text="Open" OnClicked="Open" />
@@ -74,7 +74,7 @@ Give the collection a size on the scrolling axis. `TGroup` is `object` when the 
 ```razor
 <Button Text="Review" OnClicked="@(() => open = true)" />
 <Dialog Open="@open" Title="Save changes" OnDismiss="@(() => open = false)">
-    <VStack Spacing="StackSpacing.Md">
+    <VStack Spacing="LayoutSpacing.Md">
         <Label Text="Keep the edits?" />
         <Button Text="Save" OnClicked="Save" />
     </VStack>
@@ -100,7 +100,7 @@ Give the collection a size on the scrolling axis. `TGroup` is `object` when the 
 @using ReactorStack.Controls.Label
 
 <ThemeProvider Theme="Forest">
-    <VStack Spacing="StackSpacing.Md" Padding="LayoutSpacing.Lg">
+    <VStack Spacing="LayoutSpacing.Md" Padding="LayoutSpacing.Lg">
         <Label Heading="1" Text="Forest" />
         <Button Text="Save" OnClicked="Save" />
     </VStack>

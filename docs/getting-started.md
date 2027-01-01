@@ -45,7 +45,7 @@ A built Tailwind stylesheet works the same way when it includes the classes the 
 @using ReactorStack.Controls.Label
 
 <ThemeProvider Theme="AppTheme.Default">
-    <VStack Spacing="StackSpacing.Md" Padding="LayoutSpacing.Lg">
+    <VStack Spacing="LayoutSpacing.Md" Padding="LayoutSpacing.Lg">
         <Label Heading="1" Text="Hello" />
         <Button Text="Save" OnClicked="Save" />
     </VStack>
@@ -58,11 +58,7 @@ A built Tailwind stylesheet works the same way when it includes the classes the 
 }
 ```
 
-`StackSpacing` here is `ReactorStack.Layout.VStack.StackSpacing`. `LayoutSpacing` is `ReactorStack.Primitives.LayoutSpacing`. When a file imports both `VStack` and `HStack`, alias one spacing enum, because each stack owns a type named `StackSpacing`:
-
-```razor
-@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
-```
+`Spacing` and `Padding` are both `ReactorStack.Primitives.LayoutSpacing`. The steps are `None`, `Xs`, `Sm`, `Md`, `Lg`, and `Xl`.
 
 Shared parameters such as `Padding`, `Width`, and `IsEnabled` are documented in [Primitives](primitives.md).
 

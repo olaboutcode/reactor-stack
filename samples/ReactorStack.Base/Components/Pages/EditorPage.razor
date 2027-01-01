@@ -1,12 +1,9 @@
 @page "/editor"
-@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
-@using GridSpacing = ReactorStack.Layout.Grid.GridSpacing
-
 <PageTitle>Editor</PageTitle>
 
 <main>
-    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="VStackSpacing.Sm">
+    <VStack Spacing="LayoutSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="1" Text="Editor" />
             <Label Text="A multi-line field. Text, Placeholder, MaxLength, IsReadOnly, TextChanged, OnTextChanged, TextColor, FontFamily, FontSize, FontAttributes, CharacterSpacing, TextTransform, and PlaceholderColor come from InputView. @@bind-Text writes the text. OnTextChanged reports the previous text and the next text. HorizontalTextAlignment and VerticalTextAlignment are Start, Center, or End. Unset keeps the text at the start. InputView does not have them. AutoSize Disabled keeps the height. TextChanges grows with the text. OnCompleted runs on Ctrl+Enter or Command+Enter. IsEnabled false disables the field." />
             <Label id="text" Text="@("Text " + _text)" />
@@ -14,37 +11,37 @@
             <Label id="completed" Text="@("Completed " + _completed)" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Text" />
             <Editor id="note" @bind-Text="_text" Placeholder="Note" AutoSize="EditorAutoSize.TextChanges" OnTextChanged="TextChanged" OnCompleted="Complete" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Auto size" />
             <Editor id="fixed" AutoSize="EditorAutoSize.Disabled" Text="@Long" />
             <Editor id="grow" AutoSize="EditorAutoSize.TextChanges" Text="@Long" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Max length" />
             <Editor id="limited" MaxLength="8" Text="@_limited" Placeholder="Eight" OnTextChanged="LimitedChanged" />
             <Label id="capped" Text="@("Limited " + _limited)" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Read only" />
             <Editor id="locked" IsReadOnly="true" Text="Read only" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Enabled" />
-            <Grid Columns="* *" ColumnSpacing="GridSpacing.Md">
+            <Grid Columns="* *" ColumnSpacing="LayoutSpacing.Md">
                 <Editor id="on" Text="On" />
                 <Editor id="off" Text="Off" IsEnabled="false" />
             </Grid>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Alignment" />
             <Grid Columns="* *" Rows="* *" Class="h-80">
                 <Editor Placeholder="Start" HStart VStart />
@@ -54,7 +51,7 @@
             </Grid>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Type" />
             <Editor id="ink" Text="Ink" Placeholder="Muted" TextColor="#b45309" />
             <Editor id="hint" Placeholder="Hint" PlaceholderColor="#0f766e" />
@@ -66,14 +63,14 @@
             <Editor id="upper" Text="Upper" TextTransform="TextTransform.Uppercase" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Text alignment" />
             <Editor id="align-start" Text="Start" HorizontalTextAlignment="TextAlignment.Start" VerticalTextAlignment="TextAlignment.Start" Height="8rem" />
             <Editor id="align-center" Text="Center" HorizontalTextAlignment="TextAlignment.Center" VerticalTextAlignment="TextAlignment.Center" Height="8rem" />
             <Editor id="align-end" Text="End" HorizontalTextAlignment="TextAlignment.End" VerticalTextAlignment="TextAlignment.End" Height="8rem" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Size" />
             <Editor id="wide" Placeholder="Wide" Width="12rem" Height="6rem" />
         </VStack>

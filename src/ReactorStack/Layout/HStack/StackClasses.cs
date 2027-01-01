@@ -8,7 +8,7 @@ namespace ReactorStack.Layout.HStack;
 internal static class StackClasses
 {
     public static string Row(
-        StackSpacing spacing,
+        LayoutSpacing spacing,
         LayoutOptions horizontal,
         LayoutOptions vertical,
         LayoutSpacing padding,

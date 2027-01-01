@@ -8,20 +8,14 @@
 
 ```razor
 <Dialog Open="@open" Title="Save changes" OnDismiss="Dismiss">
-    <VStack Spacing="StackSpacing.Md">
+    <VStack Spacing="LayoutSpacing.Md">
         <Label Text="Keep the edits?" />
-        <HStack Spacing="HStackSpacing.Sm">
+        <HStack Spacing="LayoutSpacing.Sm">
             <Button Text="Save" OnClicked="Save" />
             <Button Text="Close" OnClicked="Dismiss" />
         </HStack>
     </VStack>
 </Dialog>
-```
-
-`HStackSpacing` in that snippet needs an alias when the page also imports `VStack`:
-
-```razor
-@using HStackSpacing = ReactorStack.Layout.HStack.StackSpacing
 ```
 
 Sample: `/dialog`.

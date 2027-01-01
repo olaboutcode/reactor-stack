@@ -1,8 +1,4 @@
-using ReactorStack.Layout.Grid;
 using ReactorStack.Primitives;
-
-using HStackSpacing = ReactorStack.Layout.HStack.StackSpacing;
-using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing;
 
 namespace ReactorStack.Tests;
 
@@ -24,30 +20,26 @@ public sealed class ClassListTests
     [Fact]
     public void Gap_none_adds_no_class()
     {
-        Assert.Null(ClassList.Gap(VStackSpacing.None));
-        Assert.Null(ClassList.Gap(HStackSpacing.None));
-        Assert.Null(ClassList.Gap("x", GridSpacing.None));
+        Assert.Null(ClassList.Gap(LayoutSpacing.None));
+        Assert.Null(ClassList.Gap("x", LayoutSpacing.None));
     }
 
     [Fact]
     public void Gap_reads_the_theme_step()
     {
-        Assert.Equal("gap-[var(--spacing-md)]", ClassList.Gap(VStackSpacing.Md));
-        Assert.Equal("gap-[var(--spacing-sm)]", ClassList.Gap(HStackSpacing.Sm));
-        Assert.Equal("gap-x-[var(--spacing-lg)]", ClassList.Gap("x", GridSpacing.Lg));
-        Assert.Equal("gap-y-[var(--spacing-xs)]", ClassList.Gap("y", GridSpacing.Xs));
+        Assert.Equal("gap-[var(--spacing-md)]", ClassList.Gap(LayoutSpacing.Md));
+        Assert.Equal("gap-x-[var(--spacing-lg)]", ClassList.Gap("x", LayoutSpacing.Lg));
+        Assert.Equal("gap-y-[var(--spacing-xs)]", ClassList.Gap("y", LayoutSpacing.Xs));
     }
 
     [Fact]
     public void Gap_rejects_a_step_outside_the_scale()
     {
-        var vertical = Assert.Throws<ArgumentOutOfRangeException>(() => ClassList.Gap((VStackSpacing)99));
-        var horizontal = Assert.Throws<ArgumentOutOfRangeException>(() => ClassList.Gap((HStackSpacing)99));
-        var grid = Assert.Throws<ArgumentOutOfRangeException>(() => ClassList.Gap("x", (GridSpacing)99));
+        var gap = Assert.Throws<ArgumentOutOfRangeException>(() => ClassList.Gap((LayoutSpacing)99));
+        var axis = Assert.Throws<ArgumentOutOfRangeException>(() => ClassList.Gap("x", (LayoutSpacing)99));
 
-        Assert.Equal("spacing", vertical.ParamName);
-        Assert.Equal("spacing", horizontal.ParamName);
-        Assert.Equal("spacing", grid.ParamName);
+        Assert.Equal("spacing", gap.ParamName);
+        Assert.Equal("spacing", axis.ParamName);
     }
 
     [Fact]

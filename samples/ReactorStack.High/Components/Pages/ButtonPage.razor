@@ -1,16 +1,15 @@
 @page "/button"
-@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
 
 <PageTitle>Button</PageTitle>
 
 <main>
-    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="VStackSpacing.Sm">
+    <VStack Spacing="LayoutSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="1" Text="Button" />
             <Label Text="Variant, size, and loading sit on the composed button. The base button stays beside it." />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Variant" />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
                 <Button id="variant-default" Text="Default" OnClick="Count" />
@@ -21,7 +20,7 @@
             </div>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Size" />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
                 <Button id="size-sm" Text="Small" Size="ComponentSize.Sm" OnClick="Count" />
@@ -31,7 +30,7 @@
             </div>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Loading" />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
                 <Button id="loading-toggle" Text="Save" Loading="@_loading" />
@@ -40,7 +39,7 @@
             </div>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Base" />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
                 <Button id="composed" Text="Composed" OnClick="Count" />

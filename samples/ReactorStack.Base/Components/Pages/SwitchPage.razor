@@ -1,24 +1,23 @@
 @page "/switch"
-@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
 
 <PageTitle>Switch</PageTitle>
 
 <main>
-    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="VStackSpacing.Sm">
+    <VStack Spacing="LayoutSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="1" Text="Switch" />
             <Label Text="A switch. IsToggled is the state. OnToggled reports the next value. Text is the optional label. The role is switch. OnColor, OffColor, and ThumbColor paint the track and the knob. Unset keeps primary, muted, and the theme background. IsEnabled false disables it." />
             <Label id="state" Text="@("Toggled " + _toggled)" />
             <Label id="changes" Text="@("Changes " + _changes)" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Text" />
             <Switch id="agree" Text="Agree" IsToggled="@_toggled" OnToggled="Change" HStart />
             <Switch id="plain" HStart />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Toggled" />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
                 <Switch Text="Off" HStart />
@@ -26,7 +25,7 @@
             </div>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Enabled" />
             <Label id="blocked" Text="@("Blocked " + _blocked)" />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
@@ -35,7 +34,7 @@
             </div>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Alignment" />
             <Grid Columns="* *" Rows="* *" Class="h-40">
                 <Switch Text="Start" HStart VStart />
@@ -45,7 +44,7 @@
             </Grid>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Color" />
             <div class="flex flex-wrap items-center gap-[var(--spacing-lg)]">
                 <Switch id="ink" Text="On" IsToggled="true" OnColor="#b45309" OffColor="#0f766e" ThumbColor="#fef3c7" HStart />
@@ -53,7 +52,7 @@
             </div>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Size" />
             <Switch id="wide" Text="Wide" Width="12rem" Height="4rem" />
         </VStack>

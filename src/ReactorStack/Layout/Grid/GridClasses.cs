@@ -12,8 +12,8 @@ internal static class GridClasses
 {
     public static string Build(
         string? columns,
-        GridSpacing rowSpacing,
-        GridSpacing columnSpacing,
+        LayoutSpacing rowSpacing,
+        LayoutSpacing columnSpacing,
         LayoutOptions horizontal,
         LayoutOptions vertical,
         string? extra,

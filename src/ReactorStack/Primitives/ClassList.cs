@@ -1,8 +1,3 @@
-using ReactorStack.Layout.Grid;
-
-using HStackSpacing = ReactorStack.Layout.HStack.StackSpacing;
-using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing;
-
 namespace ReactorStack.Primitives;
 
 /// <summary>
@@ -26,21 +21,15 @@ internal static class ClassList
     }
 
     /// <summary>
-    /// Gap for one vertical-stack step. None adds no class.
+    /// Gap for one theme step. None adds no class.
     /// </summary>
-    public static string? Gap(VStackSpacing spacing) =>
+    public static string? Gap(LayoutSpacing spacing) =>
         Step("gap", (int)spacing, nameof(spacing), spacing, "Spacing is not a theme step.");
 
     /// <summary>
-    /// Gap for one horizontal-stack step. None adds no class.
+    /// Gap on one axis. None adds no class.
     /// </summary>
-    public static string? Gap(HStackSpacing spacing) =>
-        Step("gap", (int)spacing, nameof(spacing), spacing, "Spacing is not a theme step.");
-
-    /// <summary>
-    /// Gap on one grid axis. None adds no class.
-    /// </summary>
-    public static string? Gap(string axis, GridSpacing spacing) =>
+    public static string? Gap(string axis, LayoutSpacing spacing) =>
         Step($"gap-{axis}", (int)spacing, nameof(spacing), spacing, "Spacing is not a theme step.");
 
     /// <summary>

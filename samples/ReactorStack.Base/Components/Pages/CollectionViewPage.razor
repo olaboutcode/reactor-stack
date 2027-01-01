@@ -1,21 +1,20 @@
 @page "/collectionview"
-@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
 
 <PageTitle>Collection</PageTitle>
 
 <main>
-    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="VStackSpacing.Sm">
+    <VStack Spacing="LayoutSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="1" Text="Collection" />
             <Label Text="ItemsSource lists the items. ItemTemplate draws each one. ItemsLayout is a vertical or horizontal list, or a grid. Selection is none, single, or multiple. IsGrouped lists groups. A drag reorders a list, and CanMixGroups lets it cross groups." />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Vertical list" />
             <CollectionView TItem="string" TGroup="object" ItemsSource="_names" ItemSpacing="8" Class="h-40 rounded-[var(--radius)] border border-[hsl(var(--border))]" id="plain" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Template" />
             <CollectionView TItem="string" TGroup="object" ItemsSource="_names" ItemSpacing="8" Class="rounded-[var(--radius)] border border-[hsl(var(--border))]" id="template">
                 <ItemTemplate Context="name">
@@ -24,30 +23,30 @@
             </CollectionView>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Horizontal list" />
             <CollectionView TItem="string" TGroup="object" ItemsSource="_names" ItemsLayout="ItemsLayout.HorizontalList" ItemSpacing="8" Class="h-16 rounded-[var(--radius)] border border-[hsl(var(--border))]" id="row" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Vertical grid" />
             <Label Text="Span is the column count. HorizontalItemSpacing and VerticalItemSpacing are the gaps." />
             <CollectionView TItem="string" TGroup="object" ItemsSource="_names" ItemsLayout="ItemsLayout.VerticalGrid" Span="2" HorizontalItemSpacing="12" VerticalItemSpacing="8" Class="rounded-[var(--radius)] border border-[hsl(var(--border))]" id="grid" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Horizontal grid" />
             <Label Text="Span is the row count." />
             <CollectionView TItem="string" TGroup="object" ItemsSource="_names" ItemsLayout="ItemsLayout.HorizontalGrid" Span="2" HorizontalItemSpacing="12" VerticalItemSpacing="8" Class="h-28 rounded-[var(--radius)] border border-[hsl(var(--border))]" id="hgrid" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Snap" />
             <Label Text="Mandatory rests on an item. MandatorySingle does not skip. Alignment is the edge that rests in view." />
             <CollectionView TItem="string" TGroup="object" ItemsSource="_names" ItemSpacing="8" SnapPointsType="SnapPointsType.MandatorySingle" SnapPointsAlignment="SnapPointsAlignment.Start" Class="h-24 rounded-[var(--radius)] border border-[hsl(var(--border))]" id="snap" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Scroll bars" />
             <Label Text="Default shows a bar when the items overflow. Always keeps it. Never hides it and still scrolls." />
             <div class="flex flex-wrap gap-[var(--spacing-lg)]">
@@ -56,19 +55,19 @@
             </div>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Single selection" />
             <Label id="picked" Text="@(_picked ?? "None")" />
             <CollectionView TItem="string" TGroup="object" ItemsSource="_names" ItemSpacing="8" SelectionMode="SelectionMode.Single" SelectedItem="_picked" OnSelected="Pick" Class="rounded-[var(--radius)] border border-[hsl(var(--border))]" id="single" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Multiple selection" />
             <Label id="many-text" Text="@_manyText" />
             <CollectionView TItem="string" TGroup="object" ItemsSource="_names" ItemSpacing="8" SelectionMode="SelectionMode.Multiple" SelectedItems="_many" OnSelectedMany="PickMany" Class="rounded-[var(--radius)] border border-[hsl(var(--border))]" id="many" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Empty" />
             <CollectionView TItem="string" TGroup="object" ItemsSource="_none" Class="rounded-[var(--radius)] border border-[hsl(var(--border))]" id="empty">
                 <EmptyView>
@@ -77,7 +76,7 @@
             </CollectionView>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Header and footer" />
             <CollectionView TItem="string" TGroup="object" ItemsSource="_names" ItemSpacing="8" Class="rounded-[var(--radius)] border border-[hsl(var(--border))]" id="framed">
                 <Header>
@@ -89,7 +88,7 @@
             </CollectionView>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Grouped" />
             <CollectionView TItem="string" TGroup="Bunch" ItemsSource="_cities" IsGrouped="true" ItemSpacing="8" Class="rounded-[var(--radius)] border border-[hsl(var(--border))]" id="grouped">
                 <GroupHeaderTemplate Context="city">
@@ -101,13 +100,13 @@
             </CollectionView>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Reorder" />
             <Label id="rank-text" Text="@_rankText" />
             <CollectionView TItem="string" TGroup="object" ItemsSource="_rank" ItemSpacing="8" CanReorderItems="true" OnReorderCompleted="Ranked" Class="rounded-[var(--radius)] border border-[hsl(var(--border))]" id="reorder" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Mix groups" />
             <Label Text="A drag can move an item into the other group." />
             <CollectionView TItem="string" TGroup="Bunch" ItemsSource="_mix" IsGrouped="true" ItemSpacing="8" CanReorderItems="true" CanMixGroups="true" OnReorderCompleted="Mixed" Class="rounded-[var(--radius)] border border-[hsl(var(--border))]" id="mix">
@@ -118,13 +117,13 @@
             <Label id="mix-text" Text="@_mixText" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Remaining items" />
             <Label id="loads" Text="@($"{_loads} loads")" />
             <CollectionView TItem="string" TGroup="object" ItemsSource="_feed" ItemSpacing="8" RemainingItemsThreshold="2" OnRemainingItemsThresholdReached="LoadMore" Class="h-40 rounded-[var(--radius)] border border-[hsl(var(--border))]" id="feed" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Items updating" />
             <Label Text="KeepScrollOffset keeps the offset. KeepItemsInView shifts when the first item changes. KeepLastItemInView scrolls to the end." />
             <div class="flex flex-wrap gap-[var(--spacing-sm)]">
@@ -137,7 +136,7 @@
             <CollectionView TItem="string" TGroup="object" ItemsSource="_log" ItemSpacing="8" ItemsUpdatingScrollMode="_mode" Class="h-32 rounded-[var(--radius)] border border-[hsl(var(--border))]" id="anchor" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Disabled" />
             <CollectionView TItem="string" TGroup="object" ItemsSource="_names" ItemSpacing="8" SelectionMode="SelectionMode.Single" IsEnabled="false" Class="rounded-[var(--radius)] border border-[hsl(var(--border))]" id="inert" />
         </VStack>

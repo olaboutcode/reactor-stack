@@ -1,56 +1,55 @@
 @page "/border"
-@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
 
 <PageTitle>Border</PageTitle>
 
 <main>
-    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="VStackSpacing.Sm">
+    <VStack Spacing="LayoutSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="1" Text="Border" />
             <Label Text="One child. Stroke reads --border. StrokeThickness is the width in pixels. StrokeShape is the corner radius, and the default reads --radius. Padding reads the theme scale." />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Default" />
             <Border>
                 <BoxView CornerRadius="BoxRadius.Md" Height="3rem">Child</BoxView>
             </Border>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Padding" />
             <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">
-                <VStack Spacing="VStackSpacing.Xs">
+                <VStack Spacing="LayoutSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">None</span>
                     <Border Padding="LayoutSpacing.None">
                         <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">0</BoxView>
                     </Border>
                 </VStack>
-                <VStack Spacing="VStackSpacing.Xs">
+                <VStack Spacing="LayoutSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Xs</span>
                     <Border Padding="LayoutSpacing.Xs">
                         <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">Xs</BoxView>
                     </Border>
                 </VStack>
-                <VStack Spacing="VStackSpacing.Xs">
+                <VStack Spacing="LayoutSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Sm</span>
                     <Border Padding="LayoutSpacing.Sm">
                         <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">Sm</BoxView>
                     </Border>
                 </VStack>
-                <VStack Spacing="VStackSpacing.Xs">
+                <VStack Spacing="LayoutSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Md</span>
                     <Border Padding="LayoutSpacing.Md">
                         <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">Md</BoxView>
                     </Border>
                 </VStack>
-                <VStack Spacing="VStackSpacing.Xs">
+                <VStack Spacing="LayoutSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Lg</span>
                     <Border Padding="LayoutSpacing.Lg">
                         <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">Lg</BoxView>
                     </Border>
                 </VStack>
-                <VStack Spacing="VStackSpacing.Xs">
+                <VStack Spacing="LayoutSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Xl</span>
                     <Border Padding="LayoutSpacing.Xl">
                         <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">Xl</BoxView>
@@ -59,7 +58,7 @@
             </div>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Stroke" />
             <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">
                 <Border Padding="LayoutSpacing.Sm">
@@ -74,28 +73,28 @@
             </div>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Stroke thickness" />
             <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">
-                <VStack Spacing="VStackSpacing.Xs">
+                <VStack Spacing="LayoutSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">0</span>
                     <Border Padding="LayoutSpacing.Sm" StrokeThickness="0">
                         <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">0</BoxView>
                     </Border>
                 </VStack>
-                <VStack Spacing="VStackSpacing.Xs">
+                <VStack Spacing="LayoutSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">1</span>
                     <Border Padding="LayoutSpacing.Sm" StrokeThickness="1">
                         <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">1</BoxView>
                     </Border>
                 </VStack>
-                <VStack Spacing="VStackSpacing.Xs">
+                <VStack Spacing="LayoutSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">2</span>
                     <Border Padding="LayoutSpacing.Sm" StrokeThickness="2">
                         <BoxView CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">2</BoxView>
                     </Border>
                 </VStack>
-                <VStack Spacing="VStackSpacing.Xs">
+                <VStack Spacing="LayoutSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">8</span>
                     <Border Padding="LayoutSpacing.Sm" StrokeThickness="8" Stroke="#0f172a">
                         <BoxView Color="BoxColor.Muted" CornerRadius="BoxRadius.Md" Width="4rem" Height="2.5rem">8</BoxView>
@@ -104,29 +103,29 @@
             </div>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Stroke shape" />
             <Label Text="One length sets every corner. Four lengths are the top-left, top-right, bottom-left, and bottom-right. A number is pixels." />
             <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">
-                <VStack Spacing="VStackSpacing.Xs">
+                <VStack Spacing="LayoutSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Theme</span>
                     <Border Padding="LayoutSpacing.Md">
                         <BoxView Width="5rem" Height="3rem">Md</BoxView>
                     </Border>
                 </VStack>
-                <VStack Spacing="VStackSpacing.Xs">
+                <VStack Spacing="LayoutSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Square</span>
                     <Border Padding="LayoutSpacing.Md" StrokeShape="0">
                         <BoxView Color="BoxColor.Muted" Width="5rem" Height="3rem">0</BoxView>
                     </Border>
                 </VStack>
-                <VStack Spacing="VStackSpacing.Xs">
+                <VStack Spacing="LayoutSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">1.5rem</span>
                     <Border Padding="LayoutSpacing.Md" StrokeShape="1.5rem">
                         <BoxView Color="BoxColor.Foreground" Width="5rem" Height="3rem">Rem</BoxView>
                     </Border>
                 </VStack>
-                <VStack Spacing="VStackSpacing.Xs">
+                <VStack Spacing="LayoutSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Four corners</span>
                     <Border Padding="LayoutSpacing.Md" StrokeShape="1.5rem, 0.25rem, 0.5rem, 0">
                         <BoxView Width="6rem" Height="3rem">Mix</BoxView>
@@ -135,7 +134,7 @@
             </div>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Alignment" />
             <Grid Columns="* *" Rows="* *" Class="h-48">
                 <Border HStart VStart Width="7rem" Height="3.5rem" Padding="LayoutSpacing.Sm">
@@ -153,7 +152,7 @@
             </Grid>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Enabled" />
             <Label Text="IsEnabled false marks the border inert. The default is true." />
             <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">

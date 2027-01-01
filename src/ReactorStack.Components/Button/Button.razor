@@ -1,5 +1,4 @@
 @using Microsoft.AspNetCore.Components.Web
-@using HStackSpacing = ReactorStack.Layout.HStack.StackSpacing
 @using ReactorStack.Controls.ActivityIndicator
 @implements IAsyncDisposable
 @inject IAnime Anime
@@ -14,7 +13,7 @@
     @attributes="AdditionalAttributes">
     @if (Loading)
     {
-        <HStack Spacing="HStackSpacing.Sm" Class="items-center">
+        <HStack Spacing="LayoutSpacing.Sm" Class="items-center">
             <ActivityIndicator IsRunning="true" Color="currentColor" />
             @if (!string.IsNullOrWhiteSpace(Text))
             {

@@ -1,43 +1,42 @@
 @page "/image"
-@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
 
 <PageTitle>Image</PageTitle>
 
 <main>
-    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="VStackSpacing.Sm">
+    <VStack Spacing="LayoutSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="1" Text="Image" />
             <Label Text="Source is a URL. Alt is the accessible name. AspectFit contains the image. AspectFill covers the box. Fill stretches it. Center keeps the image at its own size. IsEnabled false blocks interaction." />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Source" />
             <Image id="mark" Source="image-mark.svg" Alt="A violet field with an orange circle and a white square" Width="12rem" Height="6rem" Class="bg-[hsl(var(--muted))]" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Aspect" />
             <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">
-                <VStack Spacing="VStackSpacing.Xs">
+                <VStack Spacing="LayoutSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">AspectFit</span>
                     <Image id="fit" Source="image-mark.svg" Alt="Contained mark" Aspect="Aspect.AspectFit" Width="12rem" Height="8rem" Class="bg-[hsl(var(--muted))]" />
                 </VStack>
-                <VStack Spacing="VStackSpacing.Xs">
+                <VStack Spacing="LayoutSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">AspectFill</span>
                     <Image id="cover" Source="image-mark.svg" Alt="Covered mark" Aspect="Aspect.AspectFill" Width="12rem" Height="8rem" Class="bg-[hsl(var(--muted))]" />
                 </VStack>
-                <VStack Spacing="VStackSpacing.Xs">
+                <VStack Spacing="LayoutSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Fill</span>
                     <Image id="stretch" Source="image-mark.svg" Alt="Stretched mark" Aspect="Aspect.Fill" Width="12rem" Height="8rem" Class="bg-[hsl(var(--muted))]" />
                 </VStack>
-                <VStack Spacing="VStackSpacing.Xs">
+                <VStack Spacing="LayoutSpacing.Xs">
                     <span class="text-xs text-[hsl(var(--muted-foreground))]">Center</span>
                     <Image id="center" Source="image-mark.svg" Alt="Centered mark" Aspect="Aspect.Center" Width="12rem" Height="8rem" Class="bg-[hsl(var(--muted))]" />
                 </VStack>
             </div>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Enabled" />
             <div class="flex flex-wrap items-start gap-[var(--spacing-lg)]">
                 <Image id="on" Source="image-mark.svg" Alt="On" Width="6rem" Height="4rem" />
@@ -45,7 +44,7 @@
             </div>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Alignment" />
             <Grid Columns="* *" Rows="* *" Class="h-48 bg-[hsl(var(--muted))]">
                 <Image Source="image-mark.svg" Alt="Start" HStart VStart Width="4rem" Height="3rem" />
@@ -55,7 +54,7 @@
             </Grid>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Size" />
             <Image id="wide" Source="image-mark.svg" Alt="Wide mark" Width="12rem" Height="4rem" />
         </VStack>

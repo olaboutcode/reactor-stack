@@ -73,7 +73,7 @@ Spacing and radius defaults are the tables above.
 
 ```razor
 <ThemeProvider Theme="Forest">
-    <VStack Spacing="StackSpacing.Md" Padding="LayoutSpacing.Lg">
+    <VStack Spacing="LayoutSpacing.Md" Padding="LayoutSpacing.Lg">
         <Label Heading="1" Text="Forest" />
         <Button Text="Save" OnClicked="Save" />
     </VStack>

@@ -1,18 +1,17 @@
 @page "/dropdown"
-@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
 
 <PageTitle>Dropdown</PageTitle>
 
 <main>
-    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="VStackSpacing.Sm">
+    <VStack Spacing="LayoutSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="1" Text="Dropdown" />
             <Label Text="A trigger and a dropped view. The trigger can be any content. The dropped view can be any content. Escape and a click outside close it. It opens above the trigger when more room is there. IsEnabled false does not open it." />
             <Label id="closed" Text="@("Closed " + _closed)" />
             <Label id="checks" Text="@("Red " + _red + " Blue " + _blue)" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Trigger" />
             <Dropdown id="note" HStart>
                 <Trigger Context="menu">
@@ -25,7 +24,7 @@
             </Dropdown>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Checks" />
             <Dropdown id="colors" HStart>
                 <Trigger Context="menu">
@@ -38,7 +37,7 @@
             </Dropdown>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Enabled" />
             <Dropdown id="off" IsEnabled="false" HStart>
                 <Trigger Context="menu">
@@ -50,7 +49,7 @@
             </Dropdown>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Alignment" />
             <Grid Columns="* *" Rows="* *" Class="h-40">
                 <Dropdown HStart VStart>
@@ -88,7 +87,7 @@
             </Grid>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Size" />
             <Dropdown id="wide" Width="12rem" Height="4rem">
                 <Trigger Context="menu">

@@ -73,6 +73,8 @@ Extra HTML attributes are forwarded. On `CheckBox`, `Switch`, and `RadioButton` 
 | `Padding` | `None` | A `LayoutSpacing` step. `None` adds no padding class. |
 | `IsClippedToBounds` | `false` | `true` sets `overflow: hidden` on the layout root. |
 
+`LayoutSpacing` is also the gap on `VStack`, `HStack`, and `Grid`. The steps are `None`, `Xs`, `Sm`, `Md`, `Lg`, and `Xl`.
+
 On a scroll view, `IsClippedToBounds` clips the outer frame. The scrollport still scrolls.
 
 `VStack`, `HStack`, `Grid`, `ScrollView`, `FlexLayout`, `AbsoluteLayout`, and `Border` inherit `Layout`. `Border` also declares `Padding` for its own inset.

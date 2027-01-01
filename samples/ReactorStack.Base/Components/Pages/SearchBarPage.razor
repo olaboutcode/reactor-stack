@@ -1,12 +1,9 @@
 @page "/searchbar"
-@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
-@using GridSpacing = ReactorStack.Layout.Grid.GridSpacing
-
 <PageTitle>SearchBar</PageTitle>
 
 <main>
-    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="VStackSpacing.Sm">
+    <VStack Spacing="LayoutSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="1" Text="SearchBar" />
             <Label Text="A search field. Text, Placeholder, MaxLength, IsReadOnly, TextChanged, OnTextChanged, TextColor, FontFamily, FontSize, FontAttributes, CharacterSpacing, TextTransform, and PlaceholderColor come from InputView. @@bind-Text writes the text. OnTextChanged reports the previous text and the next text. HorizontalTextAlignment and VerticalTextAlignment are Start, Center, or End. Unset keeps the text at the start and centered. InputView does not have them. OnSearchButtonPressed runs when Enter is pressed. IsEnabled false disables the field." />
             <Label id="text" Text="@("Text " + _text)" />
@@ -14,31 +11,31 @@
             <Label id="searches" Text="@("Searches " + _searches)" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Search" />
             <SearchBar id="query" @bind-Text="_text" Placeholder="Search" OnTextChanged="TextChanged" OnSearchButtonPressed="Search" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Max length" />
             <SearchBar id="limited" MaxLength="4" Text="@_limited" Placeholder="Four" OnTextChanged="LimitedChanged" />
             <Label id="capped" Text="@("Limited " + _limited)" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Read only" />
             <SearchBar id="locked" IsReadOnly="true" Text="Read only" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Enabled" />
-            <Grid Columns="* *" ColumnSpacing="GridSpacing.Md">
+            <Grid Columns="* *" ColumnSpacing="LayoutSpacing.Md">
                 <SearchBar id="on" Text="On" />
                 <SearchBar id="off" Text="Off" IsEnabled="false" />
             </Grid>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Alignment" />
             <Grid Columns="* *" Rows="* *" Class="h-40">
                 <SearchBar Placeholder="Start" HStart VStart />
@@ -48,7 +45,7 @@
             </Grid>
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Type" />
             <SearchBar id="ink" Text="Ink" Placeholder="Muted" TextColor="#b45309" />
             <SearchBar id="hint" Placeholder="Hint" PlaceholderColor="#0f766e" />
@@ -60,14 +57,14 @@
             <SearchBar id="upper" Text="Upper" TextTransform="TextTransform.Uppercase" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Text alignment" />
             <SearchBar id="align-start" Text="Start" HorizontalTextAlignment="TextAlignment.Start" VerticalTextAlignment="TextAlignment.Start" Height="5rem" />
             <SearchBar id="align-center" Text="Center" HorizontalTextAlignment="TextAlignment.Center" VerticalTextAlignment="TextAlignment.Center" Height="5rem" />
             <SearchBar id="align-end" Text="End" HorizontalTextAlignment="TextAlignment.End" VerticalTextAlignment="TextAlignment.End" Height="5rem" />
         </VStack>
 
-        <VStack Spacing="VStackSpacing.Sm">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="2" Text="Size" />
             <SearchBar id="wide" Placeholder="Wide" Width="12rem" Height="3rem" />
         </VStack>

@@ -2,21 +2,19 @@
 @using ReactorStack.Layout.Border
 @using ReactorStack.Layout.Grid
 @using ReactorStack.Primitives
-@using VStackSpacing = ReactorStack.Layout.VStack.StackSpacing
-@using HStackSpacing = ReactorStack.Layout.HStack.StackSpacing;
 
 <PageTitle>Card</PageTitle>
 
 <main>
-    <VStack Spacing="VStackSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
-        <VStack Spacing="VStackSpacing.Sm">
+    <VStack Spacing="LayoutSpacing.Xl" Class="mx-auto max-w-2xl px-6 py-16">
+        <VStack Spacing="LayoutSpacing.Sm">
             <Label Heading="1" Text="Card" />
             <Label Text="The caller sets the stack, the gap, and the padding from the theme. Outline is transparent, so it sits on a muted band." />
         </VStack>
 
         <Card id="card-default">
-            <VStack Spacing="VStackSpacing.Md" Padding="LayoutSpacing.Md">
-                <CardHeader id="card-header" Columns="*, Auto" RowSpacing="GridSpacing.Md" ColumnSpacing="GridSpacing.Sm">
+            <VStack Spacing="LayoutSpacing.Md" Padding="LayoutSpacing.Md">
+                <CardHeader id="card-header" Columns="*, Auto" RowSpacing="LayoutSpacing.Md" ColumnSpacing="LayoutSpacing.Sm">
                     <CardTitle id="card-title" Text="Default" Heading="3" LineHeight="1" GridColumn="0" GridRow="0" />
                     <CardDescription id="card-description" Text="The fill reads the theme background." TextColor="hsl(var(--muted-foreground))" FontSize="14" GridColumn="0" GridRow="1" />
                     <CardAction id="card-action-slot" GridColumn="1" GridRow="0" GridRowSpan="2" HEnd VStart>
@@ -26,15 +24,15 @@
                 <CardContent id="card-content">
                     <Label Text="The body sits in the content." />
                 </CardContent>
-                <CardFooter id="card-footer" Padding="LayoutSpacing.Sm" Spacing="HStackSpacing.Md" Class="border-t border-[hsl(var(--border))]">
+                <CardFooter id="card-footer" Padding="LayoutSpacing.Sm" Spacing="LayoutSpacing.Md" Class="border-t border-[hsl(var(--border))]">
                     <Label Text="Footer" />
                 </CardFooter>
             </VStack>
         </Card>
         <Border id="card-band" BackgroundColor="hsl(var(--muted))" Padding="LayoutSpacing.Lg" StrokeThickness="0">
             <Card id="card-outline" Variant="CardVariant.Outline">
-                <VStack Spacing="VStackSpacing.Lg" Padding="LayoutSpacing.Lg">
-                    <CardHeader id="card-outline-header" Columns="*, Auto" RowSpacing="GridSpacing.Sm">
+                <VStack Spacing="LayoutSpacing.Lg" Padding="LayoutSpacing.Lg">
+                    <CardHeader id="card-outline-header" Columns="*, Auto" RowSpacing="LayoutSpacing.Sm">
                         <CardTitle id="card-outline-title" Text="Outline" Heading="3" LineHeight="1" GridColumn="0" GridRow="0" />
                         <CardDescription id="card-outline-description" Text="The fill is transparent." TextColor="hsl(var(--muted-foreground))" FontSize="14" GridColumn="0" GridRow="1" />
                     </CardHeader>
