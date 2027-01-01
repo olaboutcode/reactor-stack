@@ -1,7 +1,7 @@
 namespace ReactorStack.Theme;
 
 /// <summary>
-/// Colors, spacing, and radii for a ReactorStack app. ThemeProvider copies the values onto :root.
+/// Colors, spacing, and radii for a ReactorStack app. ThemeProvider copies the values onto its element.
 /// </summary>
 public sealed record AppTheme
 {

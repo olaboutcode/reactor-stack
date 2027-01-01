@@ -27,7 +27,7 @@ Leave out a MauiReactor component that does not make sense on the web. Shells, p
 
 ## Theme
 
-`AppTheme` holds HSL channel strings, a `SpacingPalette`, and a `RadiusPalette`. `ThemeProvider` writes them on `:root`. A component reads a variable with Tailwind, for example `bg-[hsl(var(--primary))]` and `rounded-[var(--radius)]`. `SpacingScale` is the spacing step `None`, `Xs`, `Sm`, `Md`, `Lg`, or `Xl`. `RadiusScale` is the corner step `None`, `Sm`, `Md`, `Lg`, or `Full`. `SizingScale` is the size steps `Sm`, `Md`, `Lg`, and `Icon`. A composed button takes `Size` from that scale.
+`AppTheme` holds HSL channel strings, a `SpacingPalette`, and a `RadiusPalette`. `ThemeProvider` writes them on its element. Descendants inherit them. A component reads a variable with Tailwind, for example `bg-[hsl(var(--primary))]` and `rounded-[var(--radius)]`. `SpacingScale` is the spacing step `None`, `Xs`, `Sm`, `Md`, `Lg`, or `Xl`. `RadiusScale` is the corner step `None`, `Sm`, `Md`, `Lg`, or `Full`. `SizingScale` is the size steps `Sm`, `Md`, `Lg`, and `Icon`. A composed button takes `Size` from that scale.
 
 Color values omit the `hsl()` wrapper. Spacing and radius values are CSS lengths. `--radius` is the medium radius.
 

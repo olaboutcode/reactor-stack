@@ -1,4 +1,5 @@
 using BlazorAnime;
+using ReactorStack.High;
 using ReactorStack.High.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 builder.Services.AddBlazorAnime();
+builder.Services.AddScoped<HighTheme>();
 
 var app = builder.Build();
 

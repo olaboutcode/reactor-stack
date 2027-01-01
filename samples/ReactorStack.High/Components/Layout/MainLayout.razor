@@ -1,6 +1,8 @@
 @inherits LayoutComponentBase
+@implements IDisposable
+@inject HighTheme Themes
 
-<ThemeProvider Theme="AppTheme.Default">
+<ThemeProvider Theme="Themes.Current">
     <div class="min-h-dvh">
         <header class="border-b border-[hsl(var(--border))]">
             <div class="mx-auto flex max-w-2xl flex-wrap items-center gap-[var(--spacing-lg)] px-6 py-4">
@@ -24,3 +26,13 @@
     <a href="." class="reload">Reload</a>
     <span class="dismiss">🗙</span>
 </div>
+
+@code {
+    /// <inheritdoc />
+    protected override void OnInitialized() => Themes.Changed += OnThemeChanged;
+
+    /// <inheritdoc />
+    public void Dispose() => Themes.Changed -= OnThemeChanged;
+
+    private void OnThemeChanged(object? sender, EventArgs e) => _ = InvokeAsync(StateHasChanged);
+}

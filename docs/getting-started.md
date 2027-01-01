@@ -22,7 +22,7 @@ A built Tailwind stylesheet works the same way when it includes the classes the 
 
 ## ThemeProvider
 
-`ThemeProvider` writes the theme onto `:root`. Put it around the content that uses the components. The sample does this in the main layout.
+`ThemeProvider` writes the theme as CSS variables on its element. Descendants inherit them. Put it around the content that uses the components. The sample does this in the main layout.
 
 ```razor
 @using ReactorStack.Theme

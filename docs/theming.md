@@ -1,6 +1,6 @@
 # Theming
 
-`AppTheme` holds the palette, the spacing lengths, and the radii. `ThemeProvider` copies that theme onto `:root`. Components and app markup read the variables. They do not take a theme object of their own. `SpacingScale`, `RadiusScale`, and `SizingScale` are the steps in the same namespace.
+`AppTheme` holds the palette, the spacing lengths, and the radii. `ThemeProvider` copies that theme onto its own element as CSS variables. Descendants inherit them. A nested provider replaces the variables for its children. Components and app markup read the variables. They do not take a theme object of their own. `SpacingScale`, `RadiusScale`, and `SizingScale` are the steps in the same namespace.
 
 ```razor
 @using ReactorStack.Theme
@@ -97,7 +97,7 @@ Spacing and radius defaults are the tables above.
 }
 ```
 
-Replace `Spacing` or `Radius` the same way. Every color, spacing, and radius field is required on a theme built from scratch.
+Replace `Spacing` or `Radius` the same way. Every color, spacing, and radius field is required on a theme built from scratch. The High sample wraps the app in one `ThemeProvider`. The home page switches that theme between the default, a green primary, a roomier spacing, and a larger radius. Button and card follow the same choice.
 
 ## How a component reads a variable
 
