@@ -1,7 +1,13 @@
+@inherits CardSlot
 @implements IAsyncDisposable
 @inject IAnime Anime
 
 <Border
+    Padding="@Padding"
+    GridColumn="@GridColumn"
+    GridRow="@GridRow"
+    GridColumnSpan="@GridColumnSpan"
+    GridRowSpan="@GridRowSpan"
     Class="@CardClass"
     BackgroundColor="@Fill"
     @attributes="AdditionalAttributes"
@@ -10,7 +16,6 @@
 </Border>
 
 @code {
-    private const string LayoutClass = "flex flex-col gap-[var(--spacing-lg)] py-[var(--spacing-lg)] text-[hsl(var(--foreground))]";
 
     private readonly string _target = "rs-" + Guid.NewGuid().ToString("N");
     private Animation? _enter;
@@ -21,24 +26,6 @@
     /// </summary>
     [Parameter]
     public CardVariant Variant { get; set; } = CardVariant.Default;
-
-    /// <summary>
-    /// The header, the content, and the footer.
-    /// </summary>
-    [Parameter]
-    public RenderFragment? ChildContent { get; set; }
-
-    /// <summary>
-    /// Extra Tailwind classes appended after the card classes.
-    /// </summary>
-    [Parameter]
-    public string? Class { get; set; }
-
-    /// <summary>
-    /// Extra attributes written on the border.
-    /// </summary>
-    [Parameter(CaptureUnmatchedValues = true)]
-    public IDictionary<string, object>? AdditionalAttributes { get; set; }
 
     private string Fill => Variant switch
     {
@@ -51,7 +38,7 @@
     {
         get
         {
-            var classes = new List<string> { _target, LayoutClass };
+            var classes = new List<string> { _target };
             if (!_settled)
             {
                 classes.Add("opacity-0");

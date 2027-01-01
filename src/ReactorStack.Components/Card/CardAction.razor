@@ -1,27 +1,79 @@
-<div @attributes="AdditionalAttributes" data-slot="card-action" class="@SlotClass">
+@inherits CardSpaced<ReactorStack.Layout.HStack.StackSpacing>
+
+<HStack
+    Spacing="@Spacing"
+    Padding="@Padding"
+    GridColumn="@GridColumn"
+    GridRow="@GridRow"
+    GridColumnSpan="@GridColumnSpan"
+    GridRowSpan="@GridRowSpan"
+    Center="@Center"
+    HStart="@HStart"
+    HCenter="@HCenter"
+    HEnd="@HEnd"
+    HFill="@HFill"
+    VStart="@VStart"
+    VCenter="@VCenter"
+    VEnd="@VEnd"
+    VFill="@VFill"
+    Class="@Class"
+    @attributes="AdditionalAttributes"
+    data-slot="card-action">
     @ChildContent
-</div>
+</HStack>
 
 @code {
-    private const string Slot = "col-start-2 row-span-2 row-start-1 self-start justify-self-end";
-
     /// <summary>
-    /// A control at the end of the header.
+    /// Place on both axes at the center.
     /// </summary>
     [Parameter]
-    public RenderFragment? ChildContent { get; set; }
+    public bool Center { get; set; }
 
     /// <summary>
-    /// Extra Tailwind classes appended after the action classes.
+    /// Place at the horizontal start.
     /// </summary>
     [Parameter]
-    public string? Class { get; set; }
+    public bool HStart { get; set; }
 
     /// <summary>
-    /// Extra attributes written on the action.
+    /// Place at the horizontal center.
     /// </summary>
-    [Parameter(CaptureUnmatchedValues = true)]
-    public IDictionary<string, object>? AdditionalAttributes { get; set; }
+    [Parameter]
+    public bool HCenter { get; set; }
 
-    private string SlotClass => string.IsNullOrWhiteSpace(Class) ? Slot : Slot + " " + Class.Trim();
+    /// <summary>
+    /// Place at the horizontal end.
+    /// </summary>
+    [Parameter]
+    public bool HEnd { get; set; }
+
+    /// <summary>
+    /// Stretch across the horizontal axis.
+    /// </summary>
+    [Parameter]
+    public bool HFill { get; set; }
+
+    /// <summary>
+    /// Place at the vertical start.
+    /// </summary>
+    [Parameter]
+    public bool VStart { get; set; }
+
+    /// <summary>
+    /// Place at the vertical center.
+    /// </summary>
+    [Parameter]
+    public bool VCenter { get; set; }
+
+    /// <summary>
+    /// Place at the vertical end.
+    /// </summary>
+    [Parameter]
+    public bool VEnd { get; set; }
+
+    /// <summary>
+    /// Stretch across the vertical axis.
+    /// </summary>
+    [Parameter]
+    public bool VFill { get; set; }
 }

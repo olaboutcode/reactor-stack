@@ -1,27 +1,43 @@
-<div @attributes="AdditionalAttributes" data-slot="card-header" class="@SlotClass">
+@inherits CardSlot
+
+<Grid
+    Columns="@Columns"
+    Rows="@Rows"
+    RowSpacing="@RowSpacing"
+    ColumnSpacing="@ColumnSpacing"
+    Padding="@Padding"
+    GridColumn="@GridColumn"
+    GridRow="@GridRow"
+    GridColumnSpan="@GridColumnSpan"
+    GridRowSpan="@GridRowSpan"
+    Class="@Class"
+    @attributes="AdditionalAttributes"
+    data-slot="card-header">
     @ChildContent
-</div>
+</Grid>
 
 @code {
-    private const string Slot = "grid auto-rows-min grid-rows-[auto_auto] items-start gap-[var(--spacing-sm)] px-[var(--spacing-lg)] has-[[data-slot=card-action]]:grid-cols-[1fr_auto]";
-
     /// <summary>
-    /// The title, the description, and the action.
+    /// Column tracks. Leave unset for one star column.
     /// </summary>
     [Parameter]
-    public RenderFragment? ChildContent { get; set; }
+    public string? Columns { get; set; }
 
     /// <summary>
-    /// Extra Tailwind classes appended after the header classes.
+    /// Row tracks. Leave unset and rows stay implicit.
     /// </summary>
     [Parameter]
-    public string? Class { get; set; }
+    public string? Rows { get; set; }
 
     /// <summary>
-    /// Extra attributes written on the header.
+    /// Gap between rows. The default is <see cref="GridSpacing.None"/>.
     /// </summary>
-    [Parameter(CaptureUnmatchedValues = true)]
-    public IDictionary<string, object>? AdditionalAttributes { get; set; }
+    [Parameter]
+    public GridSpacing RowSpacing { get; set; } = GridSpacing.None;
 
-    private string SlotClass => string.IsNullOrWhiteSpace(Class) ? Slot : Slot + " " + Class.Trim();
+    /// <summary>
+    /// Gap between columns. The default is <see cref="GridSpacing.None"/>.
+    /// </summary>
+    [Parameter]
+    public GridSpacing ColumnSpacing { get; set; } = GridSpacing.None;
 }
